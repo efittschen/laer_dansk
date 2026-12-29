@@ -500,23 +500,52 @@ function load(){
 }
 
 /* ---------------- audio ---------------- */
-const SS=window.speechSynthesis||null;let daVoice=null;
+const SS=window.speechSynthesis||null;let daVoice=null,pack=null,packP=null;
 function pickVoice(){if(!SS)return;try{const v=SS.getVoices();daVoice=v.find(x=>/^da([-_]|$)/i.test(x.lang))||null}catch(e){}voiceNote()}
 if(SS){pickVoice();try{SS.addEventListener('voiceschanged',pickVoice)}catch(e){}}
 let toastT=0;function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3500)}
-const audioOK=()=>!!daVoice;
-function voiceNote(){const el=$('voiceNote');if(el)el.textContent=daVoice?'Aktiv: '+daVoice.name:'Keine dänische Stimme gefunden'}
+/* Ersatzstimme: eine Datei mit allen Wörtern als MP3, nur geladen, wenn das Gerät keine dänische Stimme hat.
+   Aufbau: 4 Byte Länge, dann JSON {Text:[Anfang,Länge]}, dann die MP3s. Bleibt fürs Offline-Lernen gespeichert. */
+const VFILE='voice/da-840f7d4a.bin',VCACHE='laerdansk-voice';
+function loadPack(){
+  if(!packP){packP=(async()=>{
+    let c=null,r=null;try{c=await caches.open(VCACHE);r=await c.match(VFILE)}catch(e){}
+    const saved=!!r;if(!r){r=await fetch(VFILE);if(!r.ok)throw new Error('HTTP '+r.status)}
+    try{const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true);pack={b,o:4+n,at:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))}}
+    catch(e){if(saved)await c.delete(VFILE);throw e}
+    if(c&&!saved)try{for(const k of await c.keys())await c.delete(k);await c.put(VFILE,new Response(pack.b))}catch(e){}
+    voiceNote();if(tab==='home'&&$('study').hidden&&!$('hq').value)render();
+  })();packP.catch(()=>{packP=null;voiceNote()});voiceNote()}
+  return packP;
+}
+setTimeout(()=>{if(!daVoice)pickVoice();if(!daVoice)loadPack().catch(()=>{})},2500);
+const AU=new Audio(),HUSH='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';let auURL='';
+function sayFile(text,slow,seq,doneF){
+  const fail=m=>{if(seq!==sayN)return;doneF();toast(m)};
+  const go=()=>{if(seq!==sayN)return;const at=pack.at[text];if(!at)return fail('Vorlesen ging nicht');
+    if(auURL)URL.revokeObjectURL(auURL);auURL=URL.createObjectURL(new Blob([new Uint8Array(pack.b,pack.o+at[0],at[1])],{type:'audio/mpeg'}));
+    /* aufgenommen mit Tempo 0.9; „Langsam“ 0.1–0.6 wird zu 0.5–0.8 */
+    AU.defaultPlaybackRate=slow?0.44+0.6*(S.set.slow||0.2):S.set.rate/0.9;AU.src=auURL;AU.playbackRate=AU.defaultPlaybackRate;AU.onended=doneF;
+    AU.play().catch(()=>fail('Vorlesen ging nicht'))};
+  if(pack)return go();
+  /* iPhone: Ton muss direkt beim Antippen starten, darum erst Stille, dann das Wort */
+  AU.onended=null;AU.src=HUSH;AU.play().catch(()=>{});
+  loadPack().then(go,()=>fail('Keine dänische Stimme gefunden'));
+}
+const audioOK=()=>!!(daVoice||pack);
+function voiceNote(){const el=$('voiceNote');if(el)el.textContent=daVoice?'Aktiv: '+daVoice.name:pack?'Aktiv: Ersatzstimme':packP?'Ersatzstimme wird geladen …':'Keine dänische Stimme gefunden'}
 let sayN=0;
 function say(text,slow,btn){
   if(!text)return;
   const seq=++sayN;
   let doneF=()=>{};
   if(btn){document.querySelectorAll('.busy').forEach(b=>b.classList.remove('busy'));btn.classList.add('busy');const tm=setTimeout(()=>btn.classList.remove('busy'),25000);doneF=()=>{clearTimeout(tm);if(seq===sayN)btn.classList.remove('busy')}}
-  if(!daVoice){doneF();toast('Keine dänische Stimme gefunden');return}
+  AU.pause();if(!daVoice)pickVoice();
+  if(!daVoice)return sayFile(text,slow,seq,doneF);
   try{SS.cancel();
     /* Langsam: Wort für Wort mit eigenem Tempo (Einstellung, Standard 0.2) und Pausen dazwischen */
     const parts=slow?text.split(/\s+/).filter(Boolean):[text],rate=slow?(S.set.slow||0.2):S.set.rate,gap=slow?Math.round(250+300*(0.6-Math.min(0.6,rate))):0;
-    let k=0;const next=()=>{if(seq!==sayN)return;if(k>=parts.length){doneF();return}const u=new SpeechSynthesisUtterance(parts[k++]);u.voice=daVoice;u.lang=daVoice.lang;u.rate=rate;u.onend=()=>setTimeout(next,gap);u.onerror=doneF;SS.speak(u)};
+    let k=0;const next=()=>{if(seq!==sayN)return;if(k>=parts.length){doneF();return}const u=new SpeechSynthesisUtterance(parts[k++]);u.voice=daVoice;u.lang=daVoice.lang;u.rate=rate;u.onend=()=>setTimeout(next,gap);u.onerror=e=>{if(seq===sayN&&!/^(canceled|interrupted|not-allowed)$/.test(e.error))sayFile(text,slow,seq,doneF);else doneF()};SS.speak(u)};
     setTimeout(next,30)}catch(e){doneF();toast('Vorlesen ging nicht')}
 }
 /* ohne Antippen nur, wenn „Automatisch vorlesen“ an ist */

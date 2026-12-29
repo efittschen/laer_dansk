@@ -1,0 +1,8 @@
+da-*.bin holds the spoken words as MP3s. The app downloads it only when a device
+has no Danish voice of its own (see loadPack in index.html).
+
+The speech is computer generated with Piper (https://github.com/OHF-Voice/piper1-gpl)
+and its Danish voice da_DK-talesyntese-medium.
+Voice: https://huggingface.co/rhasspy/piper-voices/tree/main/da/da_DK/talesyntese/medium
+Its model card lists the Danish recordings (Språkbanken, sbr-21) as CC0, and says the
+voice was fine-tuned from Piper's English "lessac" voice.
