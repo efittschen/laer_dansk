@@ -180,16 +180,18 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 #s-book .grad{margin-top:2px}
 .stage{position:relative;overflow:hidden;margin-top:6px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #stIn{position:relative;height:100%}
-.stage .k{position:absolute;overflow:hidden;font-size:calc(13.5px*var(--fs,1));font-weight:600;cursor:pointer;transition:left .55s cubic-bezier(.3,.75,.2,1) var(--dl,0ms),top .55s cubic-bezier(.3,.75,.2,1) var(--dl,0ms),width .55s cubic-bezier(.3,.75,.2,1) var(--dl,0ms),height .55s cubic-bezier(.3,.75,.2,1) var(--dl,0ms),border-radius .55s var(--dl,0ms),opacity .35s var(--dl,0ms),box-shadow .2s}
-.stage .k span{display:block;padding:0 10px;line-height:calc(30px*var(--fs,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .1s}
+.stage .k{position:absolute;overflow:hidden;font-size:calc(13.5px*var(--fs,1));font-weight:600;cursor:pointer;transform-origin:0 0;transition:box-shadow .2s}
+.stage .k span{display:block;padding:0 10px;line-height:calc(30px*var(--fs,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0}
 .stage .k.tile span{opacity:1;transition:opacity .22s calc(var(--dl,0ms) + .34s)}
-.stage .k.gone{opacity:0;pointer-events:none}
+/* one group per chapter: fades as a whole, so a phone animates 11 layers instead of 1200 */
+.stage .lg{transition:opacity .35s .25s}
+.stage .lg.gone{opacity:0;pointer-events:none;transition-delay:0s}
 .stage .k.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .slb{position:absolute;top:2px;font-size:calc(11px*var(--fs,1));color:var(--mut);text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .bk-les .blb{opacity:0}
 .slb.foc{color:var(--ink);font-weight:600;text-align:left;font-size:calc(12px*var(--fs,1))}
-.stage.noanim .k,.stage.noanim .k span,.stage.noanim .slb{transition:none!important}
-@media (prefers-reduced-motion:reduce){.stage .k,.stage .k span,.slb{transition-duration:.01s!important;transition-delay:0s!important}}
+.stage.noanim .k,.stage.noanim .k span,.stage.noanim .lg,.stage.noanim .slb{transition:none!important}
+@media (prefers-reduced-motion:reduce){.stage .k,.stage .k span,.stage .lg,.slb{transition-duration:.01s!important;transition-delay:0s!important}}
 .detail h3{font-size:calc(22px*var(--fs,1));font-weight:600;display:flex;align-items:center;gap:10px;justify-content:space-between}
 .detail .de{font-size:calc(17px*var(--fs,1));margin:2px 0 10px}
 .steps{display:flex;position:relative;margin:14px 0 4px}
@@ -681,13 +683,14 @@ function openWord(i){selWord=i;showDetail(i);$('sheet').hidden=false;document.qu
 function closeWord(){$('sheet').hidden=true;selWord=null;document.querySelectorAll('.k.sel').forEach(b=>b.classList.remove('sel'))}
 function openLesson(li){closeWord();if(tab!=='book'){BK.needReset=true;showTab('book')}else if(BK.mode==='les')resetBook();scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>openLes(li)))}
 /* ---------------- book stage: Buch → Lektion → Abschnitt ---------------- */
-const BK={built:false,needReset:true,mode:'book',cur:null,focus:null,B:null,L:null,H:400,W:0,SL:[],LB:[],els:[]};
+const BK={built:false,needReset:true,mode:'book',cur:null,focus:null,B:null,L:null,H:400,W:0,SL:[],LB:[],LG:[],els:[],at:[],mv:[]};
 const secShort=s=>s==='Einstieg'?'E':s==='Værd at læse'?'V':s==='Extra'?'+':s;
 const tileText=da=>da.replace(/,\s*-.*$/,'');
 function inkOf(e){if(e===null||e==='na')return 'var(--mut)';const t=Math.min(1,Math.log(1+e)/Math.log(31));return t>.3&&t<.66?'#1b1b1f':'#fff'}
 let _cv=null;function twd(t,f){if(!_cv)_cv=document.createElement('canvas').getContext('2d');_cv.font=f+' '+getComputedStyle(document.body).fontFamily;return _cv.measureText(t).width}
 let STOP=20;const setStop=()=>{STOP=Math.round(20*(S.set.fs||1))};
-function ensureEls(){const fr=document.createDocumentFragment();for(let i=BK.els.length;i<N;i++){const d=document.createElement('div');d.className='k';d.dataset.i=i;d.innerHTML=`<span>${esc(tileText(W[i][0]))}</span>`;BK.els[i]=d;fr.appendChild(d)}$('stIn').appendChild(fr);
+function ensureEls(){if(!BK.LG.length){BK.LG=LI.map(()=>{const d=document.createElement('div');d.className='lg';return d});$('stIn').append(...BK.LG)}
+  for(let i=BK.els.length;i<N;i++){const d=document.createElement('div');d.className='k';d.dataset.i=i;d.innerHTML=`<span>${esc(tileText(W[i][0]))}</span>`;BK.els[i]=d;BK.at[i]=null;BK.LG[W[i][2]].appendChild(d)}
   (S.custom||[]).forEach((c,k)=>{const e=BK.els[N0+k];if(e)e.style.display=c.del?'none':''})}
 function buildStage(){if(BK.built){ensureEls();return}BK.built=true;ensureEls();const fr=document.createDocumentFragment();
   BK.LB=LI.map((_,li)=>{const d=document.createElement('div');d.className='slb blb';d.textContent=LSH[li];fr.appendChild(d);return d});$('stIn').appendChild(fr)}
@@ -696,8 +699,24 @@ function stageH(){const st=$('stage'),top=st.getBoundingClientRect().top+scrollY
 function bkBook(){setStop();const w=$('stage').clientWidth,pad=2,aw=w-2*pad,hmax=BK.H-STOP-10,CN=LI.map(a=>a.length);let best=null;
   for(let R=12;R<=160;R++){const u=CN.reduce((a,c)=>a+Math.ceil(c/R),0)+1.25*(CN.length-1),cell=aw/u;if(R*cell<=hmax&&(!best||cell>best.cell+1e-9))best={R,cell}}
   const {R,cell}=best;let x=pad;const g=CN.map(c=>{const cols=Math.ceil(c/R),o={x0:x,w:cols*cell};x+=cols*cell+cell*1.25;return o});return {R,cell,g,top:STOP,fh:R*cell}}
-function placeBook(){const B=BK.B=bkBook(),{R,cell,g,top}=B,sz=cell*.78,rad=Math.max(1.5,cell*.22)+'px';$('stage').style.height=BK.H+'px';
-  LI.forEach((a,li)=>{for(let k=0;k<a.length;k++){const s=BK.els[a[k]].style;s.left=g[li].x0+Math.floor(k/R)*cell+'px';s.top=top+(k%R)*cell+'px';s.width=s.height=sz+'px';s.borderRadius=rad}});
+/* Movement: a square gets its final place and size at once and is then only shifted and scaled there with transform.
+   That runs on the graphics chip; animating left/top/width/height would redo the layout for every frame. */
+function put(i,x,y,w,h,rad){const o=BK.at[i];if(o&&o[0]===x&&o[1]===y&&o[2]===w&&o[3]===h&&o[4]===rad)return;BK.at[i]=[x,y,w,h,rad];
+  const s=BK.els[i].style;s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px';s.borderRadius=rad+'px'}
+const halt=i=>{(BK.mv[i]||[]).forEach(a=>a.cancel());BK.mv[i]=null};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function glide(is,delay,place){if(calm.matches){place();return}let o=null;
+  const from=is.map(i=>{const m=BK.mv[i];if(!m||m[0].playState!=='running')return BK.at[i];
+    o=o||$('stIn').getBoundingClientRect();const q=BK.els[i].getBoundingClientRect();return [q.left-o.left,q.top-o.top,q.width,q.height,BK.at[i][4]]});
+  place();
+  is.forEach((i,n)=>{const a=from[n],b=BK.at[i];halt(i);
+    if(!a||!a[2]||a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3])return;
+    const e=BK.els[i],sx=a[2]/b[2],sy=a[3]/b[3],t={duration:550,delay:delay(i),easing:'cubic-bezier(.3,.75,.2,1)',fill:'backwards'};
+    BK.mv[i]=[e.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px) scale(${sx},${sy})`},{transform:'none'}],t)];
+    /* square <-> word tile: uneven scaling would bend the round corners, so undo it there */
+    if(Math.abs(sx/sy-1)>.05)BK.mv[i].push(e.animate([{borderRadius:`${a[4]/sx}px / ${a[4]/sy}px`},{borderRadius:`${b[4]}px / ${b[4]}px`}],t))})}
+function placeBook(){const B=BK.B=bkBook(),{R,cell,g,top}=B,sz=cell*.78,rad=Math.max(1.5,cell*.22);$('stage').style.height=BK.H+'px';
+  LI.forEach((a,li)=>{for(let k=0;k<a.length;k++)put(a[k],g[li].x0+Math.floor(k/R)*cell,top+(k%R)*cell,sz,sz,rad)});
   BK.LB.forEach((d,li)=>{d.style.left=g[li].x0-4+'px';d.style.width=g[li].w+8-cell*.22+'px'})}
 function bkLes(li,f){setStop();
   const gr=GR[li],w=$('stage').clientWidth,pad=2,aw=w-2*pad,top=STOP,hA=BK.H-top-12,pos={},spans=[];
@@ -719,10 +738,11 @@ function bkLes(li,f){setStop();
   }
   const ranges=spans.map((s,i)=>({a:i?(spans[i-1].x1+s.x0)/2:0,b:i<spans.length-1?(s.x1+spans[i+1].x0)/2:w,bot:s.bot}));
   return {pos,spans,ranges,maxBot:Math.max(...spans.map(s=>s.bot))}}
-function applyLes(how){const li=BK.cur,f=BK.focus,L=BK.L=bkLes(li,f);
-  GR[li].forEach(g=>g.is.forEach((i,j)=>{const p=L.pos[i],e=BK.els[i],s=e.style;
-    s.setProperty('--dl',(how==='open'?Math.min(420,POS[i]*2.8):how==='focus'&&p.tile?Math.min(300,j*12):0)+'ms');
-    s.left=p.x+'px';s.top=p.y+'px';s.width=p.w+'px';s.height=p.h+'px';s.borderRadius=p.r+'px';e.classList.add('mem');e.classList.toggle('tile',!!p.tile)}));
+function applyLes(how){const li=BK.cur,f=BK.focus,L=BK.L=bkLes(li,f),dl={};
+  const place=()=>GR[li].forEach(g=>g.is.forEach((i,j)=>{const p=L.pos[i],e=BK.els[i];
+    dl[i]=how==='open'?Math.min(420,POS[i]*2.8):how==='focus'&&p.tile?Math.min(300,j*12):0;
+    if(p.tile)e.style.setProperty('--dl',dl[i]+'ms');put(i,p.x,p.y,p.w,p.h,p.r);e.classList.toggle('tile',!!p.tile)}));
+  if(how==='none')place();else glide(LI[li],i=>dl[i],place);
   BK.SL.forEach(d=>d.remove());
   BK.SL=GR[li].map((g,gi)=>{const sp=L.spans[gi],d=document.createElement('div'),me=gi===f;d.className='slb'+(me?' foc':'');d.textContent=me?secName(g.s):secShort(g.s);const wd=Math.max(sp.x1-sp.x0,14);d.style.left=(me?sp.x0:(sp.x0+sp.x1)/2-wd/2)+'px';d.style.width=wd+'px';if(f!==null&&!me)d.style.display='none';if(how!=='none')d.style.opacity='0';$('stIn').appendChild(d);return d});
   if(how!=='none')requestAnimationFrame(()=>requestAnimationFrame(()=>BK.SL.forEach(d=>{d.style.transitionDelay='.4s';d.style.opacity=''})));
@@ -731,13 +751,13 @@ function bkHead(){$('s-book').classList.toggle('bk-les',BK.mode==='les');$('book
   if(BK.mode==='book'){let a=0,s=0;for(let li=0;li<LI.length;li++){const q=lesStats(li,view);a+=q.es.length;s+=q.st.length}$('bkTtl').textContent='Buch';$('bkSub').textContent=`${s}/${a} begonnen`}
   else{$('bkTtl').textContent=LES[BK.cur];if(BK.focus===null){const q=lesStats(BK.cur,view);$('bkSub').textContent=`${q.st.length}/${q.es.length} begonnen`}else $('bkSub').textContent=''}}
 function openLes(li){closeWord();BK.mode='les';BK.cur=li;BK.focus=null;
-  LI.forEach((a,lj)=>{if(lj===li)return;for(const i of a){const e=BK.els[i];e.style.setProperty('--dl','0ms');e.classList.add('gone')}});applyLes('open')}
+  BK.LG.forEach((d,lj)=>d.classList.toggle('gone',lj!==li));applyLes('open')}
 function setFocus(f){closeWord();if(scrollY>0)scrollTo({top:0,behavior:'smooth'});BK.focus=f;applyLes('focus')}
 function bkBack(){if(BK.mode!=='les')return;closeWord();if(BK.focus!==null){setFocus(null);return}
   const li=BK.cur;BK.mode='book';BK.cur=null;BK.SL.forEach(d=>d.remove());BK.SL=[];if(scrollY>0)scrollTo({top:0,behavior:'smooth'});
-  BK.els.forEach((e,i)=>{e.style.setProperty('--dl',W[i][2]===li?Math.min(260,(LI[li].length-(POS[i]||0))*1.8)+'ms':'250ms');e.classList.remove('tile','gone','mem')});
-  placeBook();bkHead();renderBelow()}
-function resetBook(){BK.mode='book';BK.cur=null;BK.focus=null;BK.SL.forEach(d=>d.remove());BK.SL=[];const st=$('stage');st.classList.add('noanim');BK.els.forEach(e=>e.classList.remove('tile','gone','mem','sel'));BK.H=stageH();BK.W=st.clientWidth;placeBook();void st.offsetWidth;st.classList.remove('noanim');bkHead()}
+  BK.LG.forEach(d=>d.classList.remove('gone'));LI[li].forEach(i=>BK.els[i].classList.remove('tile'));
+  glide(LI[li],i=>Math.min(260,(LI[li].length-POS[i])*1.8),placeBook);bkHead();renderBelow()}
+function resetBook(){BK.mode='book';BK.cur=null;BK.focus=null;BK.SL.forEach(d=>d.remove());BK.SL=[];const st=$('stage');st.classList.add('noanim');BK.mv.forEach((_,i)=>halt(i));BK.LG.forEach(d=>d.classList.remove('gone'));BK.els.forEach(e=>e.classList.remove('tile','sel'));BK.H=stageH();BK.W=st.clientWidth;placeBook();void st.offsetWidth;st.classList.remove('noanim');bkHead()}
 function renderBelow(){
   $('lesList').innerHTML=LI.map((l,li)=>{const q=lesStats(li,view);
     if(!q.es.length)return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(LES[li])}</span><span class="sm mut">nur Lesetexte</span><b>–</b><span class="chev">›</span></div>`;
