@@ -1,0 +1,1374 @@
+#separator:tab
+#html:false
+#guid column:1
+#tags column:4
+# Word list of the app Lær Dansk. It can also be imported into Anki (File > Import).
+# One word per line with four columns separated by tabs, in this order - ID, Danish, German, tags.
+# The tags are Lesson::Section, plus nur_verstehen for words you only need to understand.
+# Leave the lesson tag out for a word that belongs to no lesson.
+# New word: add a line anywhere and give it the next free ID. Never change or reuse an ID, learning progress is tied to it.
+ld-0001	Hej!	Hallo! (Tschüss!)	Lektion_1::Einstieg
+ld-0002	jeg hedder	ich heiße	Lektion_1::Einstieg
+ld-0003	Dav!	Hallo!	Lektion_1::1
+ld-0004	jeg	ich	Lektion_1::1
+ld-0005	hedde, hed, heddet	heißen	Lektion_1::1
+ld-0006	Hvad hedder du?	Wie heißt du?	Lektion_1::1
+ld-0007	hvad	was	Lektion_1::1
+ld-0008	du	du	Lektion_1::1
+ld-0009	Goddag!	Guten Tag!	Lektion_1::1
+ld-0010	mit navn er	mein Name ist	Lektion_1::1
+ld-0011	mit	mein	Lektion_1::1
+ld-0012	navn, -et, -e	Name	Lektion_1::1
+ld-0013	er	hier: ist	Lektion_1::1
+ld-0014	De	Sie	Lektion_1::1
+ld-0015	og	und	Lektion_1::2
+ld-0016	Hej-hej!	Tschüss!	Lektion_1::3
+ld-0017	god aften	Guten Abend	Lektion_1::3
+ld-0018	farvel	Auf Wiedersehen	Lektion_1::3
+ld-0019	god morgen	Guten Morgen	Lektion_1::3
+ld-0020	han	er	Lektion_1::4
+ld-0021	hun	sie	Lektion_1::4
+ld-0022	jeg bor	ich wohne	Lektion_1::4
+ld-0023	bo, -ede, -et	wohnen	Lektion_1::4
+ld-0024	i	in	Lektion_1::4
+ld-0025	danske byer	dänische Städte	Lektion_1::5
+ld-0026	på danskkurset	im Dänischkurs	Lektion_1::6
+ld-0027	Tak for i aften!	„Danke für den heutigen Abend!“	Lektion_1::6
+ld-0028	Selv tak.	Gleichfalls, ich habe zu danken. („selber danke“)	Lektion_1::6
+ld-0029	nationaliteter	Nationalitäten	Lektion_1::7
+ld-0030	England	England	Lektion_1::7
+ld-0031	Norge	Norwegen	Lektion_1::7
+ld-0032	Frankrig	Frankreich	Lektion_1::7
+ld-0033	Danmark	Dänemark	Lektion_1::7
+ld-0034	Tyskland	Deutschland	Lektion_1::7
+ld-0035	Sverige	Schweden	Lektion_1::7
+ld-0036	Polen	Polen	Lektion_1::7
+ld-0037	Østrig	Österreich	Lektion_1::7
+ld-0038	Schweiz	Schweiz	Lektion_1::7
+ld-0039	Hvor kommer du fra?	Woher kommst du?	Lektion_1::8
+ld-0040	hvor	wo	Lektion_1::8
+ld-0041	komme, kom, kommet	kommen	Lektion_1::8
+ld-0042	fra	aus	Lektion_1::8
+ld-0043	Spanien	Spanien	Lektion_1::8
+ld-0044	Grækenland	Griechenland	Lektion_1::8
+ld-0045	Italien	Italien	Lektion_1::8
+ld-0046	Tyrkiet	die Türkei	Lektion_1::8
+ld-0047	de	sie (3. Pers. Plural)	Lektion_1::9
+ld-0048	også	auch	Lektion_1::9
+ld-0049	ikke	nicht	Lektion_1::9
+ld-0050	tal, -let, –	Zahl	Lektion_1::10
+ld-0051	plus	plus	Lektion_1::10
+ld-0052	minus	minus	Lektion_1::10
+ld-0053	kursets statistik	Kursstatistik	Lektion_1::11
+ld-0054	Ja, det gør jeg.	Ja. („Ja, das tue ich.“)	Lektion_1::11
+ld-0055	ja	ja	Lektion_1::11
+ld-0056	det	das	Lektion_1::11
+ld-0057	gøre, gjorde, gjort	tun, machen	Lektion_1::11
+ld-0058	nej	nein	Lektion_1::11
+ld-0059	Kan du tale dansk?	Sprichst du Dänisch? („Kannst du Dänisch sprechen?“)	Lektion_1::12
+ld-0060	jeg kan, du kan	ich kann, du kannst	Lektion_1::12
+ld-0061	kunne, kunne, kunnet	können	Lektion_1::12
+ld-0062	tale, -te, -t	sprechen	Lektion_1::12
+ld-0063	dansk	Dänisch	Lektion_1::12
+ld-0064	engelsk	Englisch	Lektion_1::12
+ld-0065	fransk	Französisch	Lektion_1::12
+ld-0066	schweizisk	Schweizerisch	Lektion_1::12
+ld-0067	norsk	Norwegisch	Lektion_1::12
+ld-0068	svensk	Schwedisch	Lektion_1::12
+ld-0069	polsk	Polnisch	Lektion_1::12
+ld-0070	tysk	Deutsch	Lektion_1::12
+ld-0071	Ja, det kan jeg godt.	Ja. („Ja, das kann ich.“)	Lektion_1::12
+ld-0072	godt	gut	Lektion_1::12
+ld-0073	Nej, det kan jeg ikke.	Nein. („Nein, das kann ich nicht.“)	Lektion_1::12
+ld-0074	lidt	etwas	Lektion_1::12
+ld-0075	islandsk	Isländisch	Lektion_1::12
+ld-0076	italiensk	Italienisch	Lektion_1::12
+ld-0077	finsk	Finnisch	Lektion_1::12
+ld-0078	min makker	mein/e Partner/in	Lektion_1::13
+ld-0079	heller ikke	auch nicht	Lektion_1::13
+ld-0080	ordstilling, -en, -er	Wortstellung	Lektion_1::14
+ld-0081	Har I noget tilfælles?	Habt Ihr etwas gemeinsam?	Lektion_1::15
+ld-0082	I	ihr (2. Pers. Plural)	Lektion_1::15
+ld-0083	vi	wir	Lektion_1::15
+ld-0084	Vi ses på tirsdag!	Bis Dienstag! („Wir sehen uns nächsten Dienstag“)	Lektion_1::15
+ld-0085	Ja, det gør vi.	Ja. („Ja, das tun wir.“)	Lektion_1::15
+ld-0086	Værd at læse	Lesenswertes	Lektion_1::Værd_at_læse nur_verstehen
+ld-0087	Hvor mange vokaler har det danske alfabet?	Wie viele Vokale hat das dänische Alphabet?	Lektion_1::Værd_at_læse nur_verstehen
+ld-0088	konsonanter	Konsonanten	Lektion_1::Værd_at_læse nur_verstehen
+ld-0089	Hvordan går det?	Wie geht's?	Lektion_2::Einstieg
+ld-0090	hvordan	wie	Lektion_2::Einstieg
+ld-0091	gå, gik, gået	gehen	Lektion_2::Einstieg
+ld-0092	det	hier: es	Lektion_2::Einstieg
+ld-0093	Hvordan går det med dig?	Wie geht es dir? („Wie geht es mit dir?“)	Lektion_2::1
+ld-0094	med	mit	Lektion_2::1
+ld-0095	dig	dir / dich, hier: dir	Lektion_2::1
+ld-0096	så	so	Lektion_2::1
+ld-0097	fint	sehr gut	Lektion_2::1
+ld-0098	Det går meget godt.	Es geht sehr gut.	Lektion_2::1
+ld-0099	meget	sehr	Lektion_2::1
+ld-0100	tak	danke	Lektion_2::2
+ld-0101	Hvad med dig?	Und du? („Was mit dir?“)	Lektion_2::2
+ld-0102	mig	mir / mich, hier: mir	Lektion_2::2
+ld-0103	Hvad er der i vejen?	Was ist los? („Was ist da im Weg?“)	Lektion_2::4
+ld-0104	jeg har	ich habe	Lektion_2::4
+ld-0105	have, havde, haft	haben	Lektion_2::4
+ld-0106	influenza, -en, -er	Grippe	Lektion_2::4
+ld-0107	God bedring!	Gute Besserung!	Lektion_2::4
+ld-0108	Tak skal du have!	Vielen Dank! („Dank sollst du haben“)	Lektion_2::4
+ld-0109	jeg er	ich bin	Lektion_2::4
+ld-0110	være, var, været	sein	Lektion_2::4
+ld-0111	syg, -t, -e	krank	Lektion_2::4
+ld-0112	tømmermænd	Kater (nach Alkoholgenuss)	Lektion_2::4
+ld-0113	forkølet, –, -ede	erkältet	Lektion_2::4
+ld-0114	Tak for sidst!	„Danke für das letzte Mal!“	Lektion_2::7
+ld-0115	fritidsaktiviteter	Freizeitaktivitäten	Lektion_2::7
+ld-0116	svømme, -ede, -et	schwimmen	Lektion_2::7
+ld-0117	cykle, -ede, -et	radfahren	Lektion_2::7
+ld-0118	gå en tur	spazieren gehen	Lektion_2::7
+ld-0119	se fjernsyn	fernsehen	Lektion_2::7
+ld-0120	se, så, set	sehen	Lektion_2::7
+ld-0121	sejle, -ede, -et	segeln	Lektion_2::7
+ld-0122	spille fodbold	Fußball spielen	Lektion_2::7
+ld-0123	spille, -ede, -et	spielen	Lektion_2::7
+ld-0124	læse, -te, -t	lesen	Lektion_2::7
+ld-0125	lave mad	kochen	Lektion_2::7
+ld-0126	lave, -ede, -et	machen	Lektion_2::7
+ld-0127	mad, -en	Essen, Gericht	Lektion_2::7
+ld-0128	lære dansk	Dänisch lernen	Lektion_2::7
+ld-0129	lære, -te, -t	lernen	Lektion_2::7
+ld-0130	danse, -ede, -et	tanzen	Lektion_2::7
+ld-0131	Hvad siger man på dansk?	Was sagt man auf Dänisch?	Lektion_2::8
+ld-0132	på	auf	Lektion_2::8
+ld-0133	på sprogkurset	im Sprachkurs	Lektion_2::9
+ld-0134	Kan du egentlig lide at sejle?	Segelst du eigentlich gern? („Kannst du eigentlich leiden zu segeln?“)	Lektion_2::9
+ld-0135	Peter kan godt lide at sejle.	Peter segelt gern. („Peter kann gut leiden zu segeln“)	Lektion_2::9
+ld-0136	yndlingsinteresser	Lieblingsinteressen	Lektion_2::11
+ld-0137	Det er min veninde.	Das ist meine Freundin.	Lektion_2::12
+ld-0138	min	mein/e/en	Lektion_2::12
+ld-0139	veninde, -n, -r	Freundin	Lektion_2::12
+ld-0140	på campingpladsen	auf dem Campingplatz	Lektion_2::12
+ld-0141	campingplads, -en, -er	Campingplatz	Lektion_2::12
+ld-0142	Hvor er det dejligt vejr!	„Wie ist das Wetter schön!“	Lektion_2::12
+ld-0143	Ja, ikke også?	Ja, nicht wahr?	Lektion_2::12
+ld-0144	ven, -nen, -ner	Freund	Lektion_2::12
+ld-0145	til stranden	an den Strand	Lektion_2::12
+ld-0146	strand, -en, -e	Strand	Lektion_2::12
+ld-0147	Vil I med?	Möchtet ihr mitkommen? („Wollt ihr mit?“)	Lektion_2::12
+ld-0148	Ja, det vil jeg gerne.	Ja, gern. („Ja, das will ich gern.“)	Lektion_2::12
+ld-0149	ville (Präsens: vil), ville, villet	wollen	Lektion_2::12
+ld-0150	kæreste, -n, -r	Freund/in (in einer Beziehung) („Liebste/r“)	Lektion_2::13
+ld-0151	kollega, -en, -er	Kollege/-in	Lektion_2::13
+ld-0152	datter, -en, døtre	Tochter	Lektion_2::13
+ld-0153	kone, -n, -r	Ehefrau	Lektion_2::13
+ld-0154	mand, -en, mænd	Ehemann, Mann	Lektion_2::13
+ld-0155	søn, -nen, -ner	Sohn	Lektion_2::13
+ld-0156	familie, -n, -r	Familie	Lektion_2::13
+ld-0157	fritid, -en, -er	Freizeit	Lektion_2::13
+ld-0158	job, -bet, –	Arbeit, Beruf	Lektion_2::13
+ld-0159	Hvor er personerne?	Wo sind die Personen?	Lektion_2::14
+ld-0160	person, -en, -er	Person	Lektion_2::14
+ld-0161	på kontoret	im Büro	Lektion_2::14
+ld-0162	kontor, -et, -er	Büro	Lektion_2::14
+ld-0163	kursus, -set, -ser	Kurs	Lektion_2::14
+ld-0164	til fest	auf einem Fest	Lektion_2::14
+ld-0165	fest, -en, -er	Fest, Feier	Lektion_2::14
+ld-0166	Tak for invitationen!	Vielen Dank für die Einladung!	Lektion_2::14
+ld-0167	en ny kursist	ein neuer Kursteilnehmer	Lektion_2::14
+ld-0168	ny, -t, -e	neu	Lektion_2::14
+ld-0169	kursist, -en, -er	Kursteilnehmer/in	Lektion_2::14
+ld-0170	Nu er det jeres tur.	Jetzt sind Sie dran.	Lektion_2::15
+ld-0171	vores	unser/e/en	Lektion_2::15
+ld-0172	danskernes sportsaktiviteter	Sportaktivitäten der Dänen	Lektion_2::Værd_at_læse nur_verstehen
+ld-0173	De ti mest populære voksenidrætter. Fordelt på køn.	Die 10 beliebtesten Erwachsenensportarten. Verteilt nach Geschlecht.	Lektion_2::Værd_at_læse nur_verstehen
+ld-0174	kvinder	Frauen	Lektion_2::Værd_at_læse nur_verstehen
+ld-0175	mænd	Männer	Lektion_2::Værd_at_læse nur_verstehen
+ld-0176	motionsløb	Jogging	Lektion_2::Værd_at_læse nur_verstehen
+ld-0177	styrketræning	Krafttraining	Lektion_2::Værd_at_læse nur_verstehen
+ld-0178	vandreture	Wanderungen	Lektion_2::Værd_at_læse nur_verstehen
+ld-0179	svømning	Schwimmen	Lektion_2::Værd_at_læse nur_verstehen
+ld-0180	kondicykel	Trimmfahrrad	Lektion_2::Værd_at_læse nur_verstehen
+ld-0181	landevejscykling	Radtouren	Lektion_2::Værd_at_læse nur_verstehen
+ld-0182	hvor mange	wie viele	Lektion_2::Værd_at_læse nur_verstehen
+ld-0183	procent, -en, -er	Prozent	Lektion_2::Værd_at_læse nur_verstehen
+ld-0184	Jeg skal have en kop kaffe.	Ich nehme eine Tasse Kaffee.	Lektion_3::Einstieg
+ld-0185	skulle (Präsens: skal), skulle, skullet	sollen, müssen, werden	Lektion_3::Einstieg
+ld-0186	kop, -pen, -per	Tasse	Lektion_3::Einstieg
+ld-0187	kaffe, -n	Kaffee	Lektion_3::Einstieg
+ld-0188	på café	im Café	Lektion_3::1
+ld-0189	glas, -set, –	Glas	Lektion_3::1
+ld-0190	appelsinjuice, -n, -r	Orangensaft	Lektion_3::1
+ld-0191	café latte, -n, –	Latte macchiato	Lektion_3::1
+ld-0192	stykke, -t, -r	Stück	Lektion_3::1
+ld-0193	smørrebrød, -et, –	kunstvoll belegte Scheibe Brot	Lektion_3::1
+ld-0194	æg, -get, –	Ei	Lektion_3::1
+ld-0195	reje, -n, -r	Krabbe	Lektion_3::1
+ld-0196	chokoladekage, -n, -r	Schokoladenkuchen	Lektion_3::1
+ld-0197	øl, -len, – / -ler	Bier	Lektion_3::1
+ld-0198	is, -en, –	Eis	Lektion_3::1
+ld-0199	Hvad skal Lene have?	Was nimmt Lene?	Lektion_3::1
+ld-0200	Noget at drikke eller noget at spise?	Etwas zu trinken oder etwas zu essen?	Lektion_3::3
+ld-0201	noget	etwas	Lektion_3::3
+ld-0202	at	zu (mit Infinitiv)	Lektion_3::3
+ld-0203	drikke, drak, drukket	trinken	Lektion_3::3
+ld-0204	spise, -te, -t	essen	Lektion_3::3
+ld-0205	en kop varm chokolade med flødeskum	eine heiße Schokolade mit Sahne	Lektion_3::3
+ld-0206	varm, -t, -e	warm, hier: heiß	Lektion_3::3
+ld-0207	chokolade, -n, -r	Schokolade	Lektion_3::3
+ld-0208	flødeskum, -met	Schlagsahne	Lektion_3::3
+ld-0209	muffin, -en, -s	Muffin	Lektion_3::3
+ld-0210	hvidvin, -en, -e	Weißwein	Lektion_3::3
+ld-0211	vin, -en, -e	Wein	Lektion_3::3
+ld-0212	danskvand, -en, – / -er	Mineralwasser	Lektion_3::3
+ld-0213	sodavand, -en, – / -er	Limonade	Lektion_3::3
+ld-0214	ost, -en, -e	Käse	Lektion_3::3
+ld-0215	sandwich, -en, – / -er	Sandwich	Lektion_3::3
+ld-0216	kylling, -en, -er	Hähnchen	Lektion_3::3
+ld-0217	kande, -n, -r	Kanne	Lektion_3::3
+ld-0218	te, -en, -er	Tee	Lektion_3::3
+ld-0219	burger, -en, -e	Burger	Lektion_3::3
+ld-0220	pommes frites	Pommes frites	Lektion_3::3
+ld-0221	gulerodskage, -n, -r	Mohrrüben- / Karottenkuchen	Lektion_3::3
+ld-0222	fadøl, -len	Bier vom Fass	Lektion_3::3
+ld-0223	wienerbrød, -et, –	Kopenhagener (Kuchen)	Lektion_3::3
+ld-0224	Hvor er det længe siden!	„Wie ist es lange her!“	Lektion_3::4
+ld-0225	nå	na, nun, aha, hm	Lektion_3::4
+ld-0226	men	aber	Lektion_3::4
+ld-0227	kage, -n, -r	Kuchen	Lektion_3::4
+ld-0228	Er det rigtigt?	Wirklich? („Ist das richtig?“)	Lektion_3::4
+ld-0229	rigtig, -t, -e	richtig, wirklich	Lektion_3::4
+ld-0230	elske, -ede, -et	lieben	Lektion_3::4
+ld-0231	okay / ok	okay, o.k.	Lektion_3::4
+ld-0232	Jeg går hen og bestiller.	Ich gehe bestellen. („Ich gehe hin und bestelle.“)	Lektion_3::4
+ld-0233	cappuccino, -en, -er	Cappuccino	Lektion_3::6
+ld-0234	koste, -ede, -et	kosten	Lektion_3::6
+ld-0235	krone, -n, -r	Krone (Währung)	Lektion_3::6
+ld-0236	menukort, -et, –	Speisekarte	Lektion_3::6
+ld-0237	varme drikke	warme Getränke	Lektion_3::6
+ld-0238	espresso, -en, -er	Espresso	Lektion_3::6
+ld-0239	/m = /med	mit	Lektion_3::6
+ld-0240	sødt og godt	„Süßes und Gutes“	Lektion_3::6
+ld-0241	jordbær, -ret, –	Erdbeere	Lektion_3::6
+ld-0242	æblejuice, -n, -r	Apfelsaft	Lektion_3::7
+ld-0243	kolde drikke	kalte Getränke	Lektion_3::7
+ld-0244	vand, -en, – / -er	Wasser (Getränk)	Lektion_3::7
+ld-0245	div. = diverse	diverse	Lektion_3::7
+ld-0246	lille, lille, små	klein	Lektion_3::7
+ld-0247	stor, -t, -e	groß	Lektion_3::7
+ld-0248	flaskeøl, -len	Flaschenbier	Lektion_3::7
+ld-0249	husets hvidvin	Weißwein des Hauses	Lektion_3::7
+ld-0250	hus, -et, -e	Haus	Lektion_3::7
+ld-0251	pr. = per	pro	Lektion_3::7
+ld-0252	frokost, -en, -er	Imbiss	Lektion_3::7
+ld-0253	skinke, -n, -r	Schinken	Lektion_3::7
+ld-0254	hakkebøf, -fen, -fer	Hacksteak	Lektion_3::7
+ld-0255	salat, -en, -er	Salat	Lektion_3::7
+ld-0256	den	er, sie, es (3. Pers. Sing. Utrum)	Lektion_3::7
+ld-0257	det	er, sie, es (3. Pers. Sing. Neutrum)	Lektion_3::7
+ld-0258	værsgo	bitte schön	Lektion_3::8
+ld-0259	Jeg vil gerne have …	Ich möchte …, Ich hätte gern …	Lektion_3::8
+ld-0260	gerne	gern	Lektion_3::8
+ld-0261	Hvad skal det være?	Was möchten Sie? („Was soll es sein?“)	Lektion_3::8
+ld-0262	betale, -te, -t	bezahlen	Lektion_3::8
+ld-0263	sammen	zusammen	Lektion_3::8
+ld-0264	eller	oder	Lektion_3::8
+ld-0265	hver for sig	getrennt („jeder für sich“)	Lektion_3::8
+ld-0266	det bliver	hier: das macht	Lektion_3::8
+ld-0267	blive, blev, blevet	werden	Lektion_3::8
+ld-0268	det hele	das Ganze	Lektion_3::8
+ld-0269	lukket	geschlossen	Lektion_3::8
+ld-0270	åben, -t, åbne	offen	Lektion_3::8
+ld-0271	Hvad hedder det på dansk?	Was heißt das auf Dänisch?	Lektion_3::8
+ld-0272	smage, -te, -t	schmecken	Lektion_3::10
+ld-0273	lækkert	lecker	Lektion_3::10
+ld-0274	kedeligt	langweilig; hier: fade	Lektion_3::10
+ld-0275	Hvordan smager din kaffe?	Wie schmeckt dein Kaffee?	Lektion_3::11
+ld-0276	din / dit	dein, deine	Lektion_3::11
+ld-0277	tjener, -en, -e	Kellner/in	Lektion_3::12
+ld-0278	kommer hen til bordet	kommt an den Tisch	Lektion_3::12
+ld-0279	bord, -et, -e	Tisch	Lektion_3::12
+ld-0280	til kaffen	zum Kaffee	Lektion_3::12
+ld-0281	cola, -en, -er	Cola	Lektion_3::12
+ld-0282	roastbeef, -en, –	Roastbeef	Lektion_3::12
+ld-0283	få, fik, fået	bekommen	Lektion_3::12
+ld-0284	om et øjeblik	gleich („in einem Augenblick“)	Lektion_3::12
+ld-0285	øjeblik, -ket, -ke	Augenblick	Lektion_3::12
+ld-0286	anden, andet, andre	andere/r/s	Lektion_3::12
+ld-0287	bestilling, -en, -er	Bestellung	Lektion_3::12
+ld-0288	Hvem skal have kaffen?	Wer bekommt den Kaffee?	Lektion_3::12
+ld-0289	hvem	wer	Lektion_3::12
+ld-0290	Den er til mig.	Den bekomme ich. („Der ist für mich“)	Lektion_3::12
+ld-0291	senere	später	Lektion_3::12
+ld-0292	rigtig godt	wirklich gut / richtig klasse	Lektion_3::12
+ld-0293	smage, -te, -t	hier: probieren	Lektion_3::12
+ld-0294	Det var en skam.	Schade! („Das war schade.“)	Lektion_3::12
+ld-0295	Ja, det var det.	Ja.	Lektion_3::12
+ld-0296	Hvor vil I gå hen?	Wohin wollt ihr gehen?	Lektion_3::13
+ld-0297	kun	nur	Lektion_3::13
+ld-0298	ristet, ristede	geröstet	Lektion_3::Værd_at_læse nur_verstehen
+ld-0299	med det hele	„mit allem“	Lektion_3::Værd_at_læse nur_verstehen
+ld-0300	passagererne	die Passagiere	Lektion_3::Værd_at_læse nur_verstehen
+ld-0301	stillet	gestillt	Lektion_3::Værd_at_læse nur_verstehen
+ld-0302	deres sult	ihren Hunger	Lektion_3::Værd_at_læse nur_verstehen
+ld-0303	på mange måder	auf viele Arten	Lektion_3::Værd_at_læse nur_verstehen
+ld-0304	når	wenn	Lektion_3::Værd_at_læse nur_verstehen
+ld-0305	lufthavn	Flughafen	Lektion_3::Værd_at_læse nur_verstehen
+ld-0306	nu	jetzt	Lektion_3::Værd_at_læse nur_verstehen
+ld-0307	en ægte pølsemand	ein echter „Wurstmann“	Lektion_3::Værd_at_læse nur_verstehen
+ld-0308	pølsevogn	„Wurstwagen“	Lektion_3::Værd_at_læse nur_verstehen
+ld-0309	som	hier: wie	Lektion_3::Værd_at_læse nur_verstehen
+ld-0310	står	steht	Lektion_3::Værd_at_læse nur_verstehen
+ld-0311	måske	vielleicht	Lektion_3::Værd_at_læse nur_verstehen
+ld-0312	umiddelbart	unmittelbar	Lektion_3::Værd_at_læse nur_verstehen
+ld-0313	forventer	erwartet	Lektion_3::Værd_at_læse nur_verstehen
+ld-0314	imidlertid	hier: jedoch	Lektion_3::Værd_at_læse nur_verstehen
+ld-0315	efterspurgt	nachgefragt	Lektion_3::Værd_at_læse nur_verstehen
+ld-0316	muligheden for …	die Möglichkeit zu …	Lektion_3::Værd_at_læse nur_verstehen
+ld-0317	derfor	darum	Lektion_3::Værd_at_læse nur_verstehen
+ld-0318	i samarbejde	in Zusammenarbeit	Lektion_3::Værd_at_læse nur_verstehen
+ld-0319	samtidig	gleichzeitig	Lektion_3::Værd_at_læse nur_verstehen
+ld-0320	Jeg står op klokken syv.	Ich stehe um sieben Uhr auf.	Lektion_4::Einstieg
+ld-0321	stå op	aufstehen	Lektion_4::Einstieg
+ld-0322	stå, stod, stået	stehen	Lektion_4::Einstieg
+ld-0323	op	auf, hinauf	Lektion_4::Einstieg
+ld-0324	klokke, -n, -r	Uhr	Lektion_4::Einstieg
+ld-0325	hverdag, -en, -e	Alltag	Lektion_4::1
+ld-0326	være på arbejde	auf / bei / in der Arbeit sein	Lektion_4::1
+ld-0327	arbejde, -t, -r	Arbeit	Lektion_4::1
+ld-0328	tage brusebad	duschen („ein Brausebad nehmen“)	Lektion_4::1
+ld-0329	tage, tog, taget	nehmen	Lektion_4::1
+ld-0330	brusebad, -et, -e	Dusche	Lektion_4::1
+ld-0331	sove, sov, sovet	schlafen	Lektion_4::1
+ld-0332	morgenmad, -en	Frühstück	Lektion_4::1
+ld-0333	købe ind	einkaufen	Lektion_4::1
+ld-0334	købe, købte, købt	kaufen	Lektion_4::1
+ld-0335	gå i seng	ins Bett gehen	Lektion_4::1
+ld-0336	seng, -en, -e	Bett	Lektion_4::1
+ld-0337	avis, -en, -er	Zeitung	Lektion_4::1
+ld-0338	først	zuerst	Lektion_4::1
+ld-0339	derefter	danach	Lektion_4::1
+ld-0340	så	dann	Lektion_4::1
+ld-0341	mandag, -en, -e	Montag	Lektion_4::1
+ld-0342	tirsdag, -en, -e	Dienstag	Lektion_4::1
+ld-0343	onsdag, -en, -e	Mittwoch	Lektion_4::1
+ld-0344	torsdag, -en, -e	Donnerstag	Lektion_4::1
+ld-0345	fredag, -en, -e	Freitag	Lektion_4::1
+ld-0346	lærer, -en, -e	Lehrer/in	Lektion_4::3
+ld-0347	om morgenen	morgens	Lektion_4::3
+ld-0348	morgen, -en, -er	Morgen	Lektion_4::3
+ld-0349	tage på arbejde	zur Arbeit gehen / fahren	Lektion_4::3
+ld-0350	til	hier: bis	Lektion_4::3
+ld-0351	ca. (= cirka)	zirka	Lektion_4::3
+ld-0352	om eftermiddagen	nachmittags	Lektion_4::3
+ld-0353	eftermiddag, -en, -e	Nachmittag	Lektion_4::3
+ld-0354	sin, sit, sine	sein/e/en, ihr/e/n	Lektion_4::3
+ld-0355	dyrke sport	Sport treiben	Lektion_4::3
+ld-0356	dyrke, -ede, -et	hier: (be)treiben	Lektion_4::3
+ld-0357	sport, -en	Sport	Lektion_4::3
+ld-0358	sen, -t, -e	spät	Lektion_4::3
+ld-0359	håndværker, -en, -e	Handwerker/in	Lektion_4::3
+ld-0360	holde pause	Pause machen	Lektion_4::3
+ld-0361	holde, holdt, holdt	halten	Lektion_4::3
+ld-0362	frokostpause, -n, -r	Mittagspause	Lektion_4::3
+ld-0363	efter	nach	Lektion_4::3
+ld-0364	hjem	nach Hause	Lektion_4::3
+ld-0365	om aftenen	abends	Lektion_4::3
+ld-0366	aften, -en, -er	Abend	Lektion_4::3
+ld-0367	bog, -en, bøger	Buch	Lektion_4::3
+ld-0368	tidlig, -t, -e	früh	Lektion_4::3
+ld-0369	om formiddagen	vormittags	Lektion_4::3
+ld-0370	formiddag, -en, -e	Vormittag	Lektion_4::3
+ld-0371	Hvordan ser din dag ud?	Wie sieht dein Tag aus?	Lektion_4::4
+ld-0372	Hvem er det?	Wer ist das?	Lektion_4::5
+ld-0373	pensionist, -en, -er	Rentner/in	Lektion_4::5
+ld-0374	landmand	Landwirt/in, Bauer / Bäuerin	Lektion_4::5
+ld-0375	taxachauffør, -en, -er	Taxifahrer/in	Lektion_4::5
+ld-0376	journalist, -en, -er	Journalist/in	Lektion_4::5
+ld-0377	kvart, -en, -er	Viertel	Lektion_4::6
+ld-0378	over	hier: nach	Lektion_4::6
+ld-0379	minut, -tet, -ter	Minute	Lektion_4::6
+ld-0380	i	hier: vor	Lektion_4::6
+ld-0381	halv	halb	Lektion_4::6
+ld-0382	for eksempel	zum Beispiel	Lektion_4::6
+ld-0383	Hvad er klokken?	Wie spät ist es? („Was ist die Uhr?“)	Lektion_4::7
+ld-0384	hvornår	wann	Lektion_4::8
+ld-0385	Jeg står aldrig tidligt op.	Ich stehe nie früh auf.	Lektion_4::9
+ld-0386	aldrig	nie, niemals	Lektion_4::9
+ld-0387	tit	oft	Lektion_4::9
+ld-0388	altid	immer	Lektion_4::9
+ld-0389	somme tider	manchmal	Lektion_4::9
+ld-0390	næsten	fast	Lektion_4::9
+ld-0391	banko	Bingo	Lektion_4::10
+ld-0392	i weekenden	am Wochenende	Lektion_4::11
+ld-0393	weekend, -en, -er	Wochenende	Lektion_4::11
+ld-0394	arbejde, -ede, -et	arbeiten	Lektion_4::11
+ld-0395	have, -n, -r	Garten	Lektion_4::11
+ld-0396	løbe, løb, løbet	laufen, joggen	Lektion_4::11
+ld-0397	gæst, -en, -er	Besuch, Gast	Lektion_4::11
+ld-0398	i biografen	ins Kino	Lektion_4::11
+ld-0399	biograf, -en, -er	Kino	Lektion_4::11
+ld-0400	på restaurant	ins Restaurant	Lektion_4::11
+ld-0401	restaurant, -en, -er	Restaurant	Lektion_4::11
+ld-0402	ser mine venner	treffe meine Freunde	Lektion_4::11
+ld-0403	spille kort	Karten spielen	Lektion_4::11
+ld-0404	kort, -et, –	(Spiel-)Karte	Lektion_4::11
+ld-0405	slappe af, -ede, -et	sich entspannen, ausruhen	Lektion_4::11
+ld-0406	bedre	besser, hier: lieber	Lektion_4::12
+ld-0407	bedst	am besten, hier: am liebsten	Lektion_4::12
+ld-0408	lørdag, -en, -e	Samstag	Lektion_4::12
+ld-0409	søndag, -en, -e	Sonntag	Lektion_4::12
+ld-0410	Det synes jeg ikke.	Das finde ich nicht.	Lektion_4::13
+ld-0411	synes, syntes, syntes	meinen, finden, scheinen	Lektion_4::13
+ld-0412	dejlig, -t, -e	schön, herrlich	Lektion_4::13
+ld-0413	tage	hier: fahren	Lektion_4::13
+ld-0414	jo	ja, doch	Lektion_4::13
+ld-0415	god, -t, -e	gut	Lektion_4::13
+ld-0416	idé, -en, -er	Idee	Lektion_4::13
+ld-0417	på stranden	am Strand	Lektion_4::13
+ld-0418	ude	draußen	Lektion_4::13
+ld-0419	natur, -en	Natur	Lektion_4::13
+ld-0420	Vesterhav, -et	Nordsee („Westmeer“)	Lektion_4::13
+ld-0421	længe	lange	Lektion_4::13
+ld-0422	når	wenn	Lektion_4::13
+ld-0423	altså	hier: also wirklich	Lektion_4::13
+ld-0424	sidde, sad, siddet	sitzen	Lektion_4::13
+ld-0425	ved	bei, an	Lektion_4::13
+ld-0426	brændeovn, -en, -e	Kaminofen	Lektion_4::13
+ld-0427	bare	bloß, nur	Lektion_4::13
+ld-0428	blive	hier: bleiben	Lektion_4::13
+ld-0429	hjemme	zu Hause	Lektion_4::13
+ld-0430	måske	vielleicht	Lektion_4::13
+ld-0431	rejse, -te, -t	reisen	Lektion_4::13
+ld-0432	tro, -ede, -et	glauben, vermuten	Lektion_4::13
+ld-0433	Kom godt hjem.	Komm / Kommen Sie gut nach Hause.	Lektion_4::14
+ld-0434	Tak i lige måde.	Danke, gleichfalls.	Lektion_4::14
+ld-0435	optimal, -t, -e	optimal	Lektion_4::15
+ld-0436	Skoler i Danmark	Schulen in Dänemark	Lektion_4::Værd_at_læse nur_verstehen
+ld-0437	kostskole	Internat	Lektion_4::Værd_at_læse nur_verstehen
+ld-0438	senest	spätestens	Lektion_4::Værd_at_læse nur_verstehen
+ld-0439	værelseskammerat	Mitbewohner auf dem Zimmer	Lektion_4::Værd_at_læse nur_verstehen
+ld-0440	rydde op	aufräumen	Lektion_4::Værd_at_læse nur_verstehen
+ld-0441	på jeres værelse	auf euren Zimmern	Lektion_4::Værd_at_læse nur_verstehen
+ld-0442	møder	hier: erscheinen	Lektion_4::Værd_at_læse nur_verstehen
+ld-0443	første undervisningstime	erste Unterrichtsstunde	Lektion_4::Værd_at_læse nur_verstehen
+ld-0444	nogle	einige	Lektion_4::Værd_at_læse nur_verstehen
+ld-0445	fortælletime	Erzählstunde	Lektion_4::Værd_at_læse nur_verstehen
+ld-0446	mødes	sich treffen	Lektion_4::Værd_at_læse nur_verstehen
+ld-0447	fællessamling	Versammlung	Lektion_4::Værd_at_læse nur_verstehen
+ld-0448	der er	es gibt	Lektion_4::Værd_at_læse nur_verstehen
+ld-0449	fællesspisning	gemeinsames Essen	Lektion_4::Værd_at_læse nur_verstehen
+ld-0450	her	hier	Lektion_4::Værd_at_læse nur_verstehen
+ld-0451	hvis	falls, wenn	Lektion_4::Værd_at_læse nur_verstehen
+ld-0452	brev	Brief	Lektion_4::Værd_at_læse nur_verstehen
+ld-0453	hygge sig	es sich gemütlich machen	Lektion_4::Værd_at_læse nur_verstehen
+ld-0454	igen	wieder, erneut	Lektion_4::Værd_at_læse nur_verstehen
+ld-0455	undervisning	Unterricht	Lektion_4::Værd_at_læse nur_verstehen
+ld-0456	lektier	Hausaufgabe	Lektion_4::Værd_at_læse nur_verstehen
+ld-0457	fritime	Freistunde	Lektion_4::Værd_at_læse nur_verstehen
+ld-0458	aftensmad	Abendbrot	Lektion_4::Værd_at_læse nur_verstehen
+ld-0459	valgfag	Wahlfach	Lektion_4::Værd_at_læse nur_verstehen
+ld-0460	linjefag	Fach einer gewählten Spezialisierung	Lektion_4::Værd_at_læse nur_verstehen
+ld-0461	udefra	von außerhalb	Lektion_4::Værd_at_læse nur_verstehen
+ld-0462	elever	Schüler	Lektion_4::Værd_at_læse nur_verstehen
+ld-0463	hver	jede/r	Lektion_4::Værd_at_læse nur_verstehen
+ld-0464	gør lidt rent	ein bisschen sauber machen	Lektion_4::Værd_at_læse nur_verstehen
+ld-0465	inden	bevor	Lektion_4::Værd_at_læse nur_verstehen
+ld-0466	i deres hus	in ihrem Haus	Lektion_4::Værd_at_læse nur_verstehen
+ld-0467	lyset	das Licht	Lektion_4::Værd_at_læse nur_verstehen
+ld-0468	slukket	ausgeschaltet	Lektion_4::Værd_at_læse nur_verstehen
+ld-0469	rundstykke, -t, -r	Brötchen	Lektion_5::Einstieg
+ld-0470	Indkøb til morgenmad	Einkauf für das Frühstück	Lektion_5::1
+ld-0471	indkøb, -et, –	Einkauf	Lektion_5::1
+ld-0472	smør, -ret	Butter	Lektion_5::1
+ld-0473	mælk, -en	Milch	Lektion_5::1
+ld-0474	marmelade, -n, -r	Marmelade	Lektion_5::1
+ld-0475	appelsin, -en, -er	Orange	Lektion_5::1
+ld-0476	tomat, -en, -er	Tomate	Lektion_5::1
+ld-0477	mysli, -en, -er	Müsli	Lektion_5::1
+ld-0478	brød, -et, –	Brot	Lektion_5::1
+ld-0479	agurk, -en, -er	Gurke	Lektion_5::1
+ld-0480	æble, -t, -r	Apfel	Lektion_5::1
+ld-0481	Hvad betyder fløde på tysk?	Was bedeutet „fløde“ auf Deutsch?	Lektion_5::1
+ld-0482	betyde, betød, betydet	bedeuten	Lektion_5::1
+ld-0483	Det ved jeg ikke.	Das weiß ich nicht.	Lektion_5::1
+ld-0484	vide, vidste, vidst	wissen	Lektion_5::1
+ld-0485	jeg plejer at spise …	ich esse meistens … („ich pflege … zu essen“)	Lektion_5::2
+ld-0486	pleje, -ede, -et	pflegen, gewohnt sein	Lektion_5::2
+ld-0487	handle, -ede, -et	handeln, einkaufen	Lektion_5::3
+ld-0488	i en specialforretning	in einem Spezialgeschäft	Lektion_5::3
+ld-0489	forretning, -en, -er	Geschäft	Lektion_5::3
+ld-0490	hos bageren	beim Bäcker	Lektion_5::3
+ld-0491	hos	bei	Lektion_5::3
+ld-0492	hos grønthandleren	beim Gemüsehändler	Lektion_5::3
+ld-0493	hos slagteren	beim Schlachter	Lektion_5::3
+ld-0494	hos købmanden	beim Kaufmann („Tante-Emma-Laden“)	Lektion_5::3
+ld-0495	i supermarkedet	im Supermarkt	Lektion_5::3
+ld-0496	supermarked, -et, -er	Supermarkt	Lektion_5::3
+ld-0497	i helsekostforretningen	im Bioladen	Lektion_5::3
+ld-0498	på grønttorvet	auf dem (Gemüse-)Markt	Lektion_5::3
+ld-0499	indkøbsseddel, -en, -sedler	Einkaufszettel	Lektion_5::3
+ld-0500	kød, -et	Fleisch	Lektion_5::3
+ld-0501	kalkun, -en, -er	Pute	Lektion_5::3
+ld-0502	evtl. = eventuel	eventuell	Lektion_5::3
+ld-0503	flæskesteg, -en, -e	Schweinebraten	Lektion_5::3
+ld-0504	pålæg, -get, –	Aufschnitt, Brotbelag	Lektion_5::3
+ld-0505	leverpostej, -en, -er	Leberpastete	Lektion_5::3
+ld-0506	flødeost, -en, -e	Rahmkäse	Lektion_5::3
+ld-0507	fløde, -n	Sahne	Lektion_5::3
+ld-0508	frugt, -en, -er	Obst	Lektion_5::3
+ld-0509	pære, -n, -r	Birne	Lektion_5::3
+ld-0510	banan, -en, -er	Banane	Lektion_5::3
+ld-0511	vindrue, -n, -r	Weintraube	Lektion_5::3
+ld-0512	grøn(t)sag, -en, -er	Gemüse	Lektion_5::3
+ld-0513	løg, -et, –	Zwiebel	Lektion_5::3
+ld-0514	ært, -en, -er	Erbse	Lektion_5::3
+ld-0515	bønne, -n, -r	Bohne	Lektion_5::3
+ld-0516	kartoffel, -en / -flen, kartofler	Kartoffel	Lektion_5::3
+ld-0517	sukker, -et, -kre	Zucker	Lektion_5::3
+ld-0518	mel, -et	Mehl	Lektion_5::3
+ld-0519	ris, -en, –	Reis	Lektion_5::3
+ld-0520	pasta, -en, -er	Pasta	Lektion_5::3
+ld-0521	fisk, -en, –	Fisch	Lektion_5::3
+ld-0522	sild, -en, –	Hering	Lektion_5::3
+ld-0523	Hvad mangler Dorte og Bo?	Was fehlt Dorte und Bo?	Lektion_5::4
+ld-0524	mangle, -ede, -et	fehlen	Lektion_5::4
+ld-0525	ellers	sonst (noch)	Lektion_5::4
+ld-0526	Hvad har vi brug for?	Was brauchen wir?	Lektion_5::4
+ld-0527	have brug for	brauchen, benötigen	Lektion_5::4
+ld-0528	At gætte indkøbslister	Einkaufslisten erraten	Lektion_5::5
+ld-0529	pakke, -n, -r	Paket, Packung	Lektion_5::6
+ld-0530	tebrev, -et, -e	Teebeutel	Lektion_5::6
+ld-0531	mellemlagret	mittelalt (Käse)	Lektion_5::6
+ld-0532	havregryn	Haferflocken	Lektion_5::6
+ld-0533	majs, -en, –	Mais	Lektion_5::6
+ld-0534	skinkesalat, -en, -er	Schinkensalat	Lektion_5::6
+ld-0535	champignon, -en, -er	Champignon	Lektion_5::6
+ld-0536	bakke, -n, -r	hier: Schale	Lektion_5::6
+ld-0537	pose, -n, -r	Tüte	Lektion_5::6
+ld-0538	dåse, -n, -r	Dose	Lektion_5::6
+ld-0539	kasse, -n, -r	Kasten	Lektion_5::6
+ld-0540	flaske, -n, -r	Flasche	Lektion_5::6
+ld-0541	bæger, -et, -e / bægre	Becher	Lektion_5::6
+ld-0542	gram, -met, –	Gramm	Lektion_5::6
+ld-0543	kilo, -et, –	Kilo	Lektion_5::6
+ld-0544	liter, -en, –	Liter	Lektion_5::6
+ld-0545	hvor mange	wie viele	Lektion_5::7
+ld-0546	mange	viele	Lektion_5::7
+ld-0547	hvor meget	wie viel	Lektion_5::7
+ld-0548	meget	hier: viel	Lektion_5::7
+ld-0549	nogle	einige (hier im Sinne von: überhaupt welche)	Lektion_5::7
+ld-0550	grønthandler, -en, -e	Gemüsehändler/in	Lektion_5::8
+ld-0551	Hvad skulle det være?	Was darf es sein?	Lektion_5::8
+ld-0552	Ellers andet?	Sonst noch etwas?	Lektion_5::8
+ld-0553	Var der ellers andet?	Darf es noch etwas sein?	Lektion_5::8
+ld-0554	selvfølgelig	selbstverständlich	Lektion_5::8
+ld-0555	hvad slags	welche Sorte, was für ein	Lektion_5::8
+ld-0556	slags, -en, –	Art, Sorte	Lektion_5::8
+ld-0557	Så gerne.	Ja, gern.	Lektion_5::8
+ld-0558	se ud, så, set	aussehen	Lektion_5::8
+ld-0559	Ja, tak.	Ja, bitte. / Ja, gerne.	Lektion_5::8
+ld-0560	frisk, –, -e	frisch	Lektion_5::8
+ld-0561	avocado, -en, -er	Avocado	Lektion_5::8
+ld-0562	bundt, -et, -er	Bund	Lektion_5::8
+ld-0563	persille, -n	Petersilie	Lektion_5::8
+ld-0564	Det var det hele.	Das ist alles. („Das war das Ganze“)	Lektion_5::8
+ld-0565	øre, -n, –	Öre (Währungseinheit)	Lektion_5::8
+ld-0566	tilbage	zurück	Lektion_5::8
+ld-0567	spise til middag	zu Mittag / zu Abend essen (warme Mahlzeit)	Lektion_5::11
+ld-0568	middag, -en, -e	warme Hauptmahlzeit	Lektion_5::11
+ld-0569	lasagne, -n, -r	Lasagne	Lektion_5::11
+ld-0570	tomatsovs, -en, -er / -e	Tomatensoße	Lektion_5::11
+ld-0571	sovs, -en, -er / -e	Soße	Lektion_5::11
+ld-0572	lammekotelet, -ten, -ter	Lammkotelett	Lektion_5::11
+ld-0573	spinat, -en	Spinat	Lektion_5::11
+ld-0574	frikadelle, -n, -r	Frikadelle	Lektion_5::11
+ld-0575	brun sovs	braune Soße	Lektion_5::11
+ld-0576	hakket kød	Hackfleisch	Lektion_5::11
+ld-0577	Det skal jeg nok.	Das mache ich.	Lektion_5::11
+ld-0578	Prøv lige at se.	Schau mal. („Versuch mal zu schauen.“)	Lektion_5::11
+ld-0579	på tilbud	im Angebot	Lektion_5::11
+ld-0580	tilbud, -(d)et, –	Angebot	Lektion_5::11
+ld-0581	billig, -t, -e	billig, preiswert	Lektion_5::11
+ld-0582	egentlig	eigentlich	Lektion_5::11
+ld-0583	på vejen	auf dem Weg	Lektion_5::11
+ld-0584	vej, -en, -e	Weg	Lektion_5::11
+ld-0585	dyr, -t, -e	teuer	Lektion_5::12
+ld-0586	rimelig, -t, -e	angemessen	Lektion_5::12
+ld-0587	lidt for kedeligt	etwas zu langweilig	Lektion_5::13
+ld-0588	for	hier: zu	Lektion_5::13
+ld-0589	lyde, lød, lydt	klingen	Lektion_5::13
+ld-0590	kartoffelgratin, -en, -er	Kartoffelgratin	Lektion_5::13
+ld-0591	laksefilet, -en, -er	Lachsfilet	Lektion_5::13
+ld-0592	rødkål, -en, –	Rotkohl	Lektion_5::13
+ld-0593	græsk	griechisch	Lektion_5::13
+ld-0594	at spise sundt	gesunde Ernährung („gesund essen“)	Lektion_5::Værd_at_læse nur_verstehen
+ld-0595	De 10 kostråd	Die 10 Ernährungstipps	Lektion_5::Værd_at_læse nur_verstehen
+ld-0596	varieret	abwechslungsreich	Lektion_5::Værd_at_læse nur_verstehen
+ld-0597	ikke for meget	nicht zu viel	Lektion_5::Værd_at_læse nur_verstehen
+ld-0598	mere	mehr	Lektion_5::Værd_at_læse nur_verstehen
+ld-0599	i alt	insgesamt	Lektion_5::Værd_at_læse nur_verstehen
+ld-0600	vælg	wähl	Lektion_5::Værd_at_læse nur_verstehen
+ld-0601	mindst	mindestens	Lektion_5::Værd_at_læse nur_verstehen
+ld-0602	magert	mageres	Lektion_5::Værd_at_læse nur_verstehen
+ld-0603	mejeriprodukter	Milchprodukte	Lektion_5::Værd_at_læse nur_verstehen
+ld-0604	skummetmælk	Magermilch	Lektion_5::Værd_at_læse nur_verstehen
+ld-0605	kærnemælk	Buttermilch	Lektion_5::Værd_at_læse nur_verstehen
+ld-0606	mættet	gesättigt	Lektion_5::Værd_at_læse nur_verstehen
+ld-0607	fedt	Fett	Lektion_5::Værd_at_læse nur_verstehen
+ld-0608	planteolie	Pflanzenöl	Lektion_5::Værd_at_læse nur_verstehen
+ld-0609	flydende	flüssige	Lektion_5::Værd_at_læse nur_verstehen
+ld-0610	blød	weich	Lektion_5::Værd_at_læse nur_verstehen
+ld-0611	salt	Salz	Lektion_5::Værd_at_læse nur_verstehen
+ld-0612	i stedet for	anstatt	Lektion_5::Værd_at_læse nur_verstehen
+ld-0613	Marsbar	Mars-Riegel	Lektion_5::Værd_at_læse nur_verstehen
+ld-0614	lakrids	Lakritze	Lektion_5::Værd_at_læse nur_verstehen
+ld-0615	snitte	Schnitte	Lektion_5::Værd_at_læse nur_verstehen
+ld-0616	Hvad skal du lave i weekenden?	Was machst du nächstes Wochenende?	Lektion_6::Einstieg
+ld-0617	i weekenden	hier: nächstes Wochenende	Lektion_6::Einstieg
+ld-0618	ugeplan, -en, -er	Wochenplan	Lektion_6::1
+ld-0619	uge, -n, -r	Woche	Lektion_6::1
+ld-0620	plan, -en, -er	Plan	Lektion_6::1
+ld-0621	besøge, -te, -t	besuchen	Lektion_6::1
+ld-0622	mor, -en, mødre	Mutter	Lektion_6::1
+ld-0623	far, -en, fædre	Vater	Lektion_6::1
+ld-0624	for	für	Lektion_6::1
+ld-0625	ham	ihn / ihm	Lektion_6::1
+ld-0626	ringe til, -ede, -et	anrufen	Lektion_6::1
+ld-0627	grille, -ede, -et	grillen	Lektion_6::1
+ld-0628	på mandag	nächsten Montag	Lektion_6::2
+ld-0629	ikke noget særligt	nichts Besonderes	Lektion_6::3
+ld-0630	noget særligt	etwas Besonderes	Lektion_6::3
+ld-0631	i næste uge	nächste Woche	Lektion_6::3
+ld-0632	i morgen	morgen	Lektion_6::3
+ld-0633	i overmorgen	übermorgen	Lektion_6::3
+ld-0634	om torsdagen	donnerstags	Lektion_6::3
+ld-0635	Ja, mon ikke.	Ja, und ob.	Lektion_6::3
+ld-0636	nogenlunde	einigermaßen	Lektion_6::3
+ld-0637	have travlt	viel zu tun haben, im Stress sein	Lektion_6::3
+ld-0638	travl, -t, -e	geschäftig, beschäftigt, emsig	Lektion_6::3
+ld-0639	arbejde over	Überstunden machen	Lektion_6::3
+ld-0640	ferie, -n, -r	Urlaub	Lektion_6::3
+ld-0641	ud at rejse	verreisen	Lektion_6::3
+ld-0642	cykeltur, -en, -e	Fahrradtour	Lektion_6::3
+ld-0643	male, -ede, -et	malen, streichen	Lektion_6::3
+ld-0644	stue, -n, -r	Wohnzimmer	Lektion_6::3
+ld-0645	Det har jeg villet gøre i lang tid.	Das habe ich schon lange vor.	Lektion_6::3
+ld-0646	dag, -en, -e	Tag	Lektion_6::3
+ld-0647	lappe, -ede, -et	flicken	Lektion_6::3
+ld-0648	cykel, -klen, -kler	Fahrrad	Lektion_6::3
+ld-0649	pakke, -ede, -et	packen	Lektion_6::3
+ld-0650	og sådan noget	und so etwas	Lektion_6::3
+ld-0651	nok	hier: vermutlich	Lektion_6::3
+ld-0652	hver	jede/r/n	Lektion_6::3
+ld-0653	glæde sig til noget	sich auf etwas freuen	Lektion_6::3
+ld-0654	glæde sig, -ede, -et	sich freuen	Lektion_6::3
+ld-0655	mødes	sich treffen	Lektion_6::3
+ld-0656	ringes ved	sich anrufen → „Wir telefonieren.“	Lektion_6::3
+ld-0657	om to uger	in zwei Wochen	Lektion_6::3
+ld-0658	Vi snakkes ved!	Wir bleiben in Kontakt!, Bis bald!	Lektion_6::3
+ld-0659	snakke, -ede, -et	sprechen, reden	Lektion_6::3
+ld-0660	God fornøjelse!	Viel Spaß!	Lektion_6::3
+ld-0661	makker, -en, -e	Partner/in	Lektion_6::4
+ld-0662	i teatret	ins Theater	Lektion_6::6
+ld-0663	teater, teatret, teatre	Theater	Lektion_6::6
+ld-0664	på værtshus	in die Kneipe	Lektion_6::6
+ld-0665	værtshus, -et, -e	Kneipe	Lektion_6::6
+ld-0666	til koncert	in ein Konzert	Lektion_6::6
+ld-0667	koncert, -en, -er	Konzert	Lektion_6::6
+ld-0668	til fest	auf ein Fest	Lektion_6::7
+ld-0669	på diskotek	in die Diskothek	Lektion_6::7
+ld-0670	diskotek, -et, -er	Diskothek	Lektion_6::7
+ld-0671	på indkøb	zum Einkaufen	Lektion_6::7
+ld-0672	på museum	ins Museum	Lektion_6::7
+ld-0673	museum, museet, museer	Museum	Lektion_6::7
+ld-0674	i byen	in die Stadt	Lektion_6::7
+ld-0675	by, -en, -er	Stadt	Lektion_6::7
+ld-0676	i skoven	in den Wald	Lektion_6::7
+ld-0677	skov, -en, -e	Wald	Lektion_6::7
+ld-0678	i operaen	in die Oper	Lektion_6::7
+ld-0679	opera, -en, -er	Oper	Lektion_6::7
+ld-0680	i haven	in den Garten	Lektion_6::7
+ld-0681	til dansk	zum Dänisch(kurs)	Lektion_6::7
+ld-0682	til fødselsdag	zum Geburtstag	Lektion_6::7
+ld-0683	fødselsdag, -en, -e	Geburtstag	Lektion_6::7
+ld-0684	time, -n, -r	Stunde	Lektion_6::8
+ld-0685	desværre	leider	Lektion_6::8
+ld-0686	træt, –, -te	müde	Lektion_6::8
+ld-0687	gang, -en, -e	Mal	Lektion_6::8
+ld-0688	Skål!	Prost!	Lektion_6::8
+ld-0689	aftale, -en, -er	Verabredung	Lektion_6::9
+ld-0690	telefon, -en, -er	Telefon	Lektion_6::9
+ld-0691	ringe, -ede, -et	klingeln	Lektion_6::9
+ld-0692	der	hier: da	Lektion_6::9
+ld-0693	Der skal jeg ikke noget.	Da habe ich nichts vor.	Lektion_6::9
+ld-0694	Hvad tid?	Um wieviel Uhr?	Lektion_6::9
+ld-0695	tid, -en, -er	Zeit	Lektion_6::9
+ld-0696	ud at spise	Essen gehen	Lektion_6::9
+ld-0697	Nå ja, det er også rigtigt.	Ach ja, das stimmt.	Lektion_6::9
+ld-0698	ved 20-tiden	so gegen acht	Lektion_6::9
+ld-0699	fantastisk, –, -e	phantastisch	Lektion_6::9
+ld-0700	være heldig med noget	Glück haben	Lektion_6::9
+ld-0701	vejr, -et, –	Wetter	Lektion_6::9
+ld-0702	I næste uge går der en dansk film i biografen.	Nächste Woche läuft ein dänischer Film im Kino.	Lektion_6::10
+ld-0703	gå	hier: laufen (in Bezug auf Filme)	Lektion_6::10
+ld-0704	film, -en, –	Film	Lektion_6::10
+ld-0705	undskyld	Entschuldigung	Lektion_6::10
+ld-0706	forstå, forstod, forstået	verstehen	Lektion_6::10
+ld-0707	Vil du godt tale lidt langsommere?	Würdest du bitte etwas langsamer sprechen?	Lektion_6::10
+ld-0708	interesse, -n, -r	Interesse	Lektion_6::11
+ld-0709	være interesseret i noget	an etwas interessiert sein / sich für etwas interessieren	Lektion_6::11
+ld-0710	amerikansk	amerikanisch	Lektion_6::11
+ld-0711	dogmefilm	Dogmafilm	Lektion_6::11
+ld-0712	kunst, -en, -er	Kunst	Lektion_6::11
+ld-0713	politik, -ken, -ker	Politik	Lektion_6::11
+ld-0714	musik, -ken	Musik	Lektion_6::11
+ld-0715	litteratur, -en, -er	Literatur	Lektion_6::11
+ld-0716	historie, -n, -r	Geschichte	Lektion_6::11
+ld-0717	Det gider jeg ikke.	Dazu habe ich keine Lust.	Lektion_6::12
+ld-0718	gide, gad, gidet	mögen	Lektion_6::12
+ld-0719	hellere	lieber	Lektion_6::12
+ld-0720	optage	aufnehmen	Lektion_6::12
+ld-0721	lige	gerade, eben, gleich	Lektion_6::12
+ld-0722	kigge, -ede, -et	schauen	Lektion_6::12
+ld-0723	udstilling, -en, -er	Ausstellung	Lektion_6::12
+ld-0724	spændende	hier: interessant	Lektion_6::12
+ld-0725	have lyst til noget	Lust zu etwas haben	Lektion_6::12
+ld-0726	lyst, -en, -er	Lust	Lektion_6::12
+ld-0727	at	dass	Lektion_6::12
+ld-0728	spørge, spurgte, spurgt	fragen	Lektion_6::12
+ld-0729	før	bevor	Lektion_6::12
+ld-0730	helst	am liebsten	Lektion_6::12
+ld-0731	Må jeg godt låne din kuglepen?	Kannst du mir deinen Kugelschreiber leihen? („Darf ich bitte deinen Kugelschreiber leihen?“)	Lektion_6::12
+ld-0732	måtte (Präsens: må), måtte, måttet	dürfen, müssen	Lektion_6::12
+ld-0733	låne, -te, -t	leihen	Lektion_6::12
+ld-0734	kuglepen, -nen, -ne	Kugelschreiber	Lektion_6::12
+ld-0735	interessant, –, -e	interessant	Lektion_6::13
+ld-0736	sjov, -t, -e	lustig, spaßig	Lektion_6::13
+ld-0737	fælles	gemeinsam	Lektion_6::14
+ld-0738	Italiensk for begyndere	Italienisch für Anfänger	Lektion_6::Værd_at_læse nur_verstehen
+ld-0739	Idioterne	Idioten („Die Idioten“)	Lektion_6::Værd_at_læse nur_verstehen
+ld-0740	Elsker dig for evigt	„Liebe dich für immer“	Lektion_6::Værd_at_læse nur_verstehen
+ld-0741	Et rigtigt menneske	Ein echter Mensch	Lektion_6::Værd_at_læse nur_verstehen
+ld-0742	Mifunes sidste sang	Mifune („Mifunes letztes Lied“)	Lektion_6::Værd_at_læse nur_verstehen
+ld-0743	En kærlighedshistorie	Kira („Eine Liebesgeschichte“)	Lektion_6::Værd_at_læse nur_verstehen
+ld-0744	kyskhedsløftet	das Keuschheitsgebot	Lektion_6::Værd_at_læse nur_verstehen
+ld-0745	love	versprechen	Lektion_6::Værd_at_læse nur_verstehen
+ld-0746	underkaste	unterwerfen	Lektion_6::Værd_at_læse nur_verstehen
+ld-0747	regelsæt	Regeln	Lektion_6::Værd_at_læse nur_verstehen
+ld-0748	optagelserne	die Aufnahmen	Lektion_6::Værd_at_læse nur_verstehen
+ld-0749	foregå	stattfinden, sich ereignen	Lektion_6::Værd_at_læse nur_verstehen
+ld-0750	må ikke tilføres	dürfen nicht hinzugefügt werden	Lektion_6::Værd_at_læse nur_verstehen
+ld-0751	nødvendig	notwendig	Lektion_6::Værd_at_læse nur_verstehen
+ld-0752	lyden	der Ton	Lektion_6::Værd_at_læse nur_verstehen
+ld-0753	adskilt fra billedet	getrennt vom Bild	Lektion_6::Værd_at_læse nur_verstehen
+ld-0754	omvendt	umgekehrt	Lektion_6::Værd_at_læse nur_verstehen
+ld-0755	med mindre	es sei denn	Lektion_6::Værd_at_læse nur_verstehen
+ld-0756	optagestedet	der Aufnahmeort	Lektion_6::Værd_at_læse nur_verstehen
+ld-0757	båret	getragen	Lektion_6::Værd_at_læse nur_verstehen
+ld-0758	opnås	erreicht werden, erzielt werden	Lektion_6::Værd_at_læse nur_verstehen
+ld-0759	hånden	die Hand	Lektion_6::Værd_at_læse nur_verstehen
+ld-0760	tilladt	erlaubt	Lektion_6::Værd_at_læse nur_verstehen
+ld-0761	farvefilm	Farbfilm	Lektion_6::Værd_at_læse nur_verstehen
+ld-0762	lyssætning	Beleuchtung	Lektion_6::Værd_at_læse nur_verstehen
+ld-0763	våben	Waffen	Lektion_6::Værd_at_læse nur_verstehen
+ld-0764	i sidste uge	letzte Woche	Lektion_7::Einstieg
+ld-0765	i går	gestern	Lektion_7::1
+ld-0766	bare	hier: einfach	Lektion_7::1
+ld-0767	være i godt humør	gute Laune haben	Lektion_7::1
+ld-0768	gå galt	schief gehen	Lektion_7::1
+ld-0769	helt	hier: total	Lektion_7::1
+ld-0770	starte, -ede, -et	anfangen	Lektion_7::1
+ld-0771	der er / der var	es gibt / es gab	Lektion_7::1
+ld-0772	kold, -t, -e	kalt	Lektion_7::1
+ld-0773	vand, -et, -e	Wasser (Stoff)	Lektion_7::1
+ld-0774	uden	ohne	Lektion_7::1
+ld-0775	morgensur, -t, -e	„Morgenmuffel“	Lektion_7::1
+ld-0776	dårlig, -t, -e	schlecht	Lektion_7::1
+ld-0777	punkteret, –, -ede	platt / geplatzt	Lektion_7::1
+ld-0778	køre, -te, -t	fahren	Lektion_7::1
+ld-0779	bus, -sen, -ser	Bus	Lektion_7::1
+ld-0780	i stedet for	stattdessen	Lektion_7::1
+ld-0781	komme for sent	zu spät kommen	Lektion_7::1
+ld-0782	hel, -t, -e	ganz, voll	Lektion_7::1
+ld-0783	endelig	endlich	Lektion_7::1
+ld-0784	igen	wieder	Lektion_7::1
+ld-0785	færdig, -t, -e	fertig	Lektion_7::1
+ld-0786	da	als	Lektion_7::1
+ld-0787	begynde, -te, -t	beginnen, anfangen	Lektion_7::1
+ld-0788	glemme, glemte, glemt	vergessen	Lektion_7::1
+ld-0789	ovn, -en, -e	Ofen	Lektion_7::1
+ld-0790	resultat, -et, -er	Resultat	Lektion_7::1
+ld-0791	brænde på, -te, -t	anbrennen	Lektion_7::1
+ld-0792	beslutte, -ede, -et	beschließen	Lektion_7::1
+ld-0793	bestille, -te, -t	bestellen	Lektion_7::1
+ld-0794	pizza, -en, -er	Pizza	Lektion_7::1
+ld-0795	alligevel	trotzdem, dennoch	Lektion_7::1
+ld-0796	hyggelig, -t, -e	gemütlich	Lektion_7::1
+ld-0797	en hel del	eine ganze Menge	Lektion_7::1
+ld-0798	vaske op, -ede, -et	abwaschen	Lektion_7::4
+ld-0799	høre, -te, -t	hören	Lektion_7::4
+ld-0800	radio, -en, -er	Radio	Lektion_7::4
+ld-0801	for tre dage siden	vor drei Tagen	Lektion_7::5
+ld-0802	for … siden	vor (Zeitangabe)	Lektion_7::5
+ld-0803	måned, -en, -er	Monat	Lektion_7::5
+ld-0804	i eftermiddags	heute Nachmittag (Vergangenheit)	Lektion_7::5
+ld-0805	i forgårs	vorgestern	Lektion_7::5
+ld-0806	i går aftes	gestern Abend	Lektion_7::5
+ld-0807	i morges	heute Morgen (Vergangenheit)	Lektion_7::5
+ld-0808	sidste	letzte	Lektion_7::5
+ld-0809	nu	jetzt	Lektion_7::5
+ld-0810	tidspunkt, -et, -er	Zeitpunkt	Lektion_7::6
+ld-0811	sidst	zuletzt	Lektion_7::6
+ld-0812	sove over sig	verschlafen	Lektion_7::6
+ld-0813	skrive, skrev, skrevet	schreiben	Lektion_7::6
+ld-0814	email, -en, -s	E-Mail	Lektion_7::6
+ld-0815	brev, -et, -e	Brief	Lektion_7::6
+ld-0816	gøre rent	sauber machen	Lektion_7::6
+ld-0817	i tirsdags	letzten Dienstag	Lektion_7::7
+ld-0818	bagefter	hinterher, nachher	Lektion_7::7
+ld-0819	fordi	weil	Lektion_7::7
+ld-0820	hvorfor	warum	Lektion_7::8
+ld-0821	Det gør ikke noget.	Das macht nichts.	Lektion_7::8
+ld-0822	hjertelig, -t, -e	herzlich	Lektion_7::10
+ld-0823	tillykke	Glückwunsch	Lektion_7::10
+ld-0824	barnedåb, -en	Kindstaufe	Lektion_7::10
+ld-0825	bryllup, -pet, -per	Hochzeit	Lektion_7::10
+ld-0826	tusind, -et, -er / –	Tausend	Lektion_7::10
+ld-0827	konfirmation, -en, -er	Konfirmation	Lektion_7::11
+ld-0828	bil, -en, -er	Auto	Lektion_7::11
+ld-0829	sommerhus, -et, -e	Ferienhaus	Lektion_7::11
+ld-0830	Kære	Liebe/r (in Briefanreden)	Lektion_7::11
+ld-0831	håbe, -ede, -et	hoffen	Lektion_7::11
+ld-0832	kærlig, -t, -e	herzlich, lieb	Lektion_7::11
+ld-0833	hilsen, hils(e)nen, hils(e)ner	Gruß	Lektion_7::11
+ld-0834	forældre	Eltern	Lektion_7::12
+ld-0835	holde sølvbryllup	Silberhochzeit feiern	Lektion_7::12
+ld-0836	menneske, -t, -r	Mensch	Lektion_7::12
+ld-0837	hans	sein/e/en	Lektion_7::12
+ld-0838	søskende	Geschwister	Lektion_7::12
+ld-0839	nabo, -en, -er	Nachbar/in	Lektion_7::12
+ld-0840	bekendt, -en, -e	Bekannte/r	Lektion_7::12
+ld-0841	allerede	schon, bereits	Lektion_7::12
+ld-0842	sølvbryllupspar, -ret, –	Silberhochzeitspaar	Lektion_7::12
+ld-0843	vække, -ede, -et	wecken	Lektion_7::12
+ld-0844	sang, -en, -e	Lied, hier: Gesang	Lektion_7::12
+ld-0845	holde fest	feiern	Lektion_7::12
+ld-0846	på en kro	in einem (Dorf)wirtshaus	Lektion_7::12
+ld-0847	ret	ziemlich	Lektion_7::12
+ld-0848	lang tid	lange	Lektion_7::12
+ld-0849	som	hier: die, welche (Relativpronomen)	Lektion_7::12
+ld-0850	tale, -n, -r	Rede	Lektion_7::12
+ld-0851	ind i mellem	zwischendurch	Lektion_7::12
+ld-0852	synge, sang, sunget	singen	Lektion_7::12
+ld-0853	nat, -ten, nætter	Nacht	Lektion_7::12
+ld-0854	dansker, -en, -e	Dänin / Däne	Lektion_7::12
+ld-0855	være god til noget	etwas gut können	Lektion_7::12
+ld-0856	gentage	wiederholen	Lektion_7::12
+ld-0857	kongelig	königlich	Lektion_7::Værd_at_læse nur_verstehen
+ld-0858	brudevalsen	der Brautwalzer	Lektion_7::Værd_at_læse nur_verstehen
+ld-0859	sted	Ort, Stelle	Lektion_7::Værd_at_læse nur_verstehen
+ld-0860	kongeskibet	das königliche Schiff	Lektion_7::Værd_at_læse nur_verstehen
+ld-0861	der	Relativpronomen: die, sonst: dort	Lektion_7::Værd_at_læse nur_verstehen
+ld-0862	vielsen	die Trauung	Lektion_7::Værd_at_læse nur_verstehen
+ld-0863	tydeligt rørt	deutlich gerührt	Lektion_7::Værd_at_læse nur_verstehen
+ld-0864	ved alteret	am Altar	Lektion_7::Værd_at_læse nur_verstehen
+ld-0865	karettur	Kutschfahrt	Lektion_7::Værd_at_læse nur_verstehen
+ld-0866	igennem	durch	Lektion_7::Værd_at_læse nur_verstehen
+ld-0867	gader	Straßen	Lektion_7::Værd_at_læse nur_verstehen
+ld-0868	omkring	etwa	Lektion_7::Værd_at_læse nur_verstehen
+ld-0869	hylde	huldigen	Lektion_7::Værd_at_læse nur_verstehen
+ld-0870	både … og	sowohl … als auch	Lektion_7::Værd_at_læse nur_verstehen
+ld-0871	flag	Flagge, Fahne	Lektion_7::Værd_at_læse nur_verstehen
+ld-0872	kom i gang	hier: beginnen	Lektion_7::Værd_at_læse nur_verstehen
+ld-0873	en smule forsinket	etwas verspätet	Lektion_7::Værd_at_læse nur_verstehen
+ld-0874	bød velkommen	hieß willkommen	Lektion_7::Værd_at_læse nur_verstehen
+ld-0875	taget	das Dach	Lektion_7::Værd_at_læse nur_verstehen
+ld-0876	lette	sich heben	Lektion_7::Værd_at_læse nur_verstehen
+ld-0877	sammenlignede	verglich	Lektion_7::Værd_at_læse nur_verstehen
+ld-0878	mødet	das Treffen, die Begegnung	Lektion_7::Værd_at_læse nur_verstehen
+ld-0879	kærlighed	Liebe	Lektion_7::Værd_at_læse nur_verstehen
+ld-0880	ord	Worte	Lektion_7::Værd_at_læse nur_verstehen
+ld-0881	tårerne	die Tränen	Lektion_7::Værd_at_læse nur_verstehen
+ld-0882	kinder	Wangen / Backen	Lektion_7::Værd_at_læse nur_verstehen
+ld-0883	ifølge …	… zufolge / laut …	Lektion_7::Værd_at_læse nur_verstehen
+ld-0884	inden	vor	Lektion_7::Værd_at_læse nur_verstehen
+ld-0885	nåede	schafften	Lektion_7::Værd_at_læse nur_verstehen
+ld-0886	smil på læberne	Lächeln auf den Lippen	Lektion_7::Værd_at_læse nur_verstehen
+ld-0887	mens	während	Lektion_7::Værd_at_læse nur_verstehen
+ld-0888	klappede	klatschten	Lektion_7::Værd_at_læse nur_verstehen
+ld-0889	fyrværkeri	Feuerwerk	Lektion_7::Værd_at_læse nur_verstehen
+ld-0890	tur, -en, -e	hier: Reise	Lektion_8::Einstieg
+ld-0891	hotelferie	Hotelurlaub	Lektion_8::1
+ld-0892	storby, -en, -er	Großstadt	Lektion_8::1
+ld-0893	charterferie	Pauschalreise	Lektion_8::1
+ld-0894	sommerhusferie	Ferienhausurlaub	Lektion_8::1
+ld-0895	aktiv, -t, -e	aktiv	Lektion_8::1
+ld-0896	barn, -et, børn	Kind	Lektion_8::1
+ld-0897	deres	ihr/e/en	Lektion_8::1
+ld-0898	forskellig, -t, -e	unterschiedlich, verschieden	Lektion_8::1
+ld-0899	udenfor	draußen	Lektion_8::1
+ld-0900	bade, -ede, -et	baden	Lektion_8::1
+ld-0901	holde ferie	Urlaub machen	Lektion_8::1
+ld-0902	tage på shoppingtur	Einkaufsbummel machen, shoppen	Lektion_8::1
+ld-0903	forfærdelig, -t, -e	entsetzlich, furchtbar	Lektion_8::2
+ld-0904	trænge til noget, -te, -t	etwas brauchen	Lektion_8::2
+ld-0905	ligge, lå, ligget	liegen	Lektion_8::2
+ld-0906	kombinere, -ede, -et	verbinden, kombinieren	Lektion_8::2
+ld-0907	regne, -ede, -et	regnen	Lektion_8::2
+ld-0908	hele tiden	die ganze Zeit	Lektion_8::2
+ld-0909	ikke særlig	nicht besonders	Lektion_8::2
+ld-0910	alligevel	hier: sowieso	Lektion_8::2
+ld-0911	for varmt	zu warm	Lektion_8::2
+ld-0912	op til	bis zu	Lektion_8::2
+ld-0913	40-graders varme	40 Grad Hitze	Lektion_8::2
+ld-0914	grad, -en, -er	Grad	Lektion_8::2
+ld-0915	varme, -n	Wärme, Hitze	Lektion_8::2
+ld-0916	dernede	da / dort unten	Lektion_8::2
+ld-0917	Det er længe siden.	Das / Es ist lange her.	Lektion_8::2
+ld-0918	jazzfestival, -en, -er	Jazzfestival	Lektion_8::2
+ld-0919	endnu	noch	Lektion_8::2
+ld-0920	anden	zweite	Lektion_8::2
+ld-0921	leje, -ede, -et	mieten	Lektion_8::2
+ld-0922	om	über	Lektion_8::2
+ld-0923	snart	bald	Lektion_8::2
+ld-0924	overstå	überstehen	Lektion_8::2
+ld-0925	over	über	Lektion_8::3
+ld-0926	hundrede, -t, -r	Hundert	Lektion_8::3
+ld-0927	bestille, -te, -t	hier: buchen	Lektion_8::4
+ld-0928	hotelværelse, -t, -r	Hotelzimmer	Lektion_8::4
+ld-0929	enkeltværelse, -t, -r	Einzelzimmer	Lektion_8::4
+ld-0930	dobbeltværelse, -t, -r	Doppelzimmer	Lektion_8::4
+ld-0931	morgenbuffet, -en, -er	Frühstücksbüfett	Lektion_8::4
+ld-0932	hotel, -let, -ler	Hotel	Lektion_8::4
+ld-0933	egen, eget, egne	eigen	Lektion_8::4
+ld-0934	bad, -et, -e	Bad	Lektion_8::4
+ld-0935	Der er du heldig.	Da haben Sie / hast du Glück.	Lektion_8::4
+ld-0936	ledig, -t, -e	frei, unbesetzt	Lektion_8::4
+ld-0937	værelse, -t, -r	Zimmer	Lektion_8::4
+ld-0938	periode, -n, -r	Zeitraum	Lektion_8::4
+ld-0939	Vil du ikke godt sende mig …?	Würdest du mir bitte … schicken?	Lektion_8::4
+ld-0940	sende, -te, -t	schicken	Lektion_8::4
+ld-0941	brochure, -n, -r	Broschüre	Lektion_8::4
+ld-0942	information, -en, -er	Information	Lektion_8::4
+ld-0943	facilitet, -en, -er	Einrichtung, Ausstattung	Lektion_8::4
+ld-0944	pris, -en, -er	Preis	Lektion_8::4
+ld-0945	Må jeg bede om …?	Darf ich um … bitten?	Lektion_8::4
+ld-0946	bede, bad, bedt	bitten	Lektion_8::4
+ld-0947	adresse, -n, -r	Adresse	Lektion_8::4
+ld-0948	få fat i noget	hier: etwas verstehen, mitkriegen	Lektion_8::4
+ld-0949	gade, -n, -r	Straße	Lektion_8::4
+ld-0950	Det var så lidt.	Dafür nicht. / Keine Ursache. („Das war so wenig.“)	Lektion_8::4
+ld-0951	fin, -t, -e	fein, gut, prima	Lektion_8::6
+ld-0952	nr. = nummer, numret, numre	Nummer	Lektion_8::6
+ld-0953	soverum, -met, –	Schlafraum	Lektion_8::6
+ld-0954	soveplads, -en, -er	Schlafplatz	Lektion_8::6
+ld-0955	køkken, -et, -er	Küche	Lektion_8::6
+ld-0956	opvaskemaskine, -n, -r	Geschirrspülmaschine	Lektion_8::6
+ld-0957	vaskemaskine, -n, -r	Waschmaschine	Lektion_8::6
+ld-0958	køleskab, -et, -er	Kühlschrank	Lektion_8::6
+ld-0959	mikro(bølge)ovn, -en, -e	Mikrowelle	Lektion_8::6
+ld-0960	bageovn, -en, -e	Backofen	Lektion_8::6
+ld-0961	kaffemaskine, -n, -r	Kaffeemaschine	Lektion_8::6
+ld-0962	parabol, -en / -et, -er	Parabol	Lektion_8::6
+ld-0963	sauna, -en, -er	Sauna	Lektion_8::6
+ld-0964	solarium, -riet, -rier	Solarium	Lektion_8::6
+ld-0965	internet, -tet	Internet	Lektion_8::6
+ld-0966	overdækket terrasse, -n, -r	überdachte Terrasse	Lektion_8::6
+ld-0967	afstand, -en, -e	Abstand, Entfernung	Lektion_8::6
+ld-0968	købmand	Kaufmann	Lektion_8::6
+ld-0969	cykeludlejning, -en, -er	Fahrradverleih	Lektion_8::6
+ld-0970	golfbane, -n, -r	Golfplatz	Lektion_8::6
+ld-0971	barneseng, -en, -e	Kinderbett	Lektion_8::6
+ld-0972	husdyr, -et, –	Haustier	Lektion_8::6
+ld-0973	tillade, tillod, tilladt	erlauben, gestatten, zulassen	Lektion_8::6
+ld-0974	swimmingpool, -en, -s	Schwimmbecken	Lektion_8::6
+ld-0975	høj, -t, -e	hoch, groß	Lektion_8::6
+ld-0976	barnestol, -en, -e	Kinderstuhl	Lektion_8::6
+ld-0977	udsigt over havet	Meeresblick, Aussicht aufs Meer	Lektion_8::6
+ld-0978	udsigt, -en, -er	Aussicht	Lektion_8::6
+ld-0979	hav, -et	Meer, die See	Lektion_8::6
+ld-0980	legeplads, -en, -er	Spielplatz	Lektion_8::6
+ld-0981	havegrill, -en, -er	(Garten-)Grill	Lektion_8::6
+ld-0982	video, -en, -er	Video	Lektion_8::6
+ld-0983	svømmehal, -len, -ler	Schwimmhalle	Lektion_8::6
+ld-0984	pejs, -en, -e	Kamin	Lektion_8::6
+ld-0985	vigtig, -t, -e	wichtig	Lektion_8::7
+ld-0986	hvor langt	wie weit	Lektion_8::7
+ld-0987	i nærheden	in der Nähe	Lektion_8::7
+ld-0988	område, -t, -r	Gebiet, Bereich, Gelände	Lektion_8::9
+ld-0989	spørgsmål, -et, –	Frage	Lektion_8::9
+ld-0990	om	ob	Lektion_8::9
+ld-0991	På forhånd tak.	Vielen Dank im Voraus.	Lektion_8::9
+ld-0992	venlig, -t, -e	freundlich	Lektion_8::9
+ld-0993	Hils derhjemme!	Grüß zu Hause!	Lektion_8::10
+ld-0994	hilse, -te, -t	grüßen	Lektion_8::10
+ld-0995	færge, -n, -r	Fähre	Lektion_8::11
+ld-0996	fly, -et, –	Flugzeug	Lektion_8::11
+ld-0997	taxa, -en, -er	Taxi	Lektion_8::11
+ld-0998	tog, -et, -e	Zug	Lektion_8::11
+ld-0999	skifte, -ede, -et	umsteigen	Lektion_8::12
+ld-1000	enkeltbillet	Fahrkarte (eine Fahrt)	Lektion_8::12
+ld-1001	returbillet	Hin- und Rückfahrkarte	Lektion_8::12
+ld-1002	billet, -ten, -ter	Fahrkarte, Eintrittskarte	Lektion_8::12
+ld-1003	afgå	abfahren	Lektion_8::12
+ld-1004	undervejs	unterwegs	Lektion_8::12
+ld-1005	udskrive, -skrev, -skrevet	drucken	Lektion_8::12
+ld-1006	rejseplan, -en, -er	Reiseplan	Lektion_8::12
+ld-1007	ankomst, -en, -er	Ankunft	Lektion_8::12
+ld-1008	afgang, -en, -e	Abfahrt	Lektion_8::12
+ld-1009	spor, -et, –	Gleis	Lektion_8::12
+ld-1010	lige ud	geradeaus	Lektion_8::13
+ld-1011	til højre	nach rechts	Lektion_8::13
+ld-1012	højre	rechts	Lektion_8::13
+ld-1013	til venstre	nach links	Lektion_8::13
+ld-1014	venstre	links	Lektion_8::13
+ld-1015	spørge om vej	nach dem Weg fragen	Lektion_8::14
+ld-1016	turistinformation, -en, -er	Fremdenverkehrsinformation	Lektion_8::14
+ld-1017	der / dér	dort	Lektion_8::14
+ld-1018	sige, sagde, sagt	sagen	Lektion_8::14
+ld-1019	langt	weit	Lektion_8::14
+ld-1020	tage, tog, taget	hier: dauern	Lektion_8::14
+ld-1021	tier, -en, -e	Zehner (Buslinie)	Lektion_8::14
+ld-1022	lige	genau	Lektion_8::14
+ld-1023	foran	vor	Lektion_8::14
+ld-1024	hjælp, -en, –	Hilfe	Lektion_8::14
+ld-1025	station, -en, -er	Bahnhof, Station	Lektion_8::14
+ld-1026	hovedbanegård, -en, -e	Hauptbahnhof	Lektion_8::14
+ld-1027	parkeringsplads, -en, -er	Parkplatz	Lektion_8::14
+ld-1028	God ferie!	Schönen Urlaub!	Lektion_8::15
+ld-1029	hvis	wenn, falls	Lektion_8::Værd_at_læse nur_verstehen
+ld-1030	sprog	Sprache	Lektion_8::Værd_at_læse nur_verstehen
+ld-1031	benytte	benutzen	Lektion_8::Værd_at_læse nur_verstehen
+ld-1032	blade	Zeitschriften	Lektion_8::Værd_at_læse nur_verstehen
+ld-1033	udover	außer	Lektion_8::Værd_at_læse nur_verstehen
+ld-1034	lette	leichte	Lektion_8::Værd_at_læse nur_verstehen
+ld-1035	både … og	sowohl … als auch	Lektion_8::Værd_at_læse nur_verstehen
+ld-1036	voksne	Erwachsene	Lektion_8::Værd_at_læse nur_verstehen
+ld-1037	masser af oplevelser	viele Erlebnisse	Lektion_8::Værd_at_læse nur_verstehen
+ld-1038	for alle aldre	für alle Altersstufen	Lektion_8::Værd_at_læse nur_verstehen
+ld-1039	lånerkort	Bibliotheksausweis	Lektion_8::Værd_at_læse nur_verstehen
+ld-1040	hente	holen, hier: runterladen	Lektion_8::Værd_at_læse nur_verstehen
+ld-1041	tilmeldingsblanketten	das Anmeldeformular	Lektion_8::Værd_at_læse nur_verstehen
+ld-1042	måder	Arten	Lektion_8::Værd_at_læse nur_verstehen
+ld-1043	udlånssteder	Ausleihorte	Lektion_8::Værd_at_læse nur_verstehen
+ld-1044	på landet	auf dem Land	Lektion_8::Værd_at_læse nur_verstehen
+ld-1045	besøg	Besuch	Lektion_8::Værd_at_læse nur_verstehen
+ld-1046	udenfor	außerhalb	Lektion_8::Værd_at_læse nur_verstehen
+ld-1047	øvrige	übrigen	Lektion_8::Værd_at_læse nur_verstehen
+ld-1048	pakkelåner	Fernentleiher („Paketentleiher“)	Lektion_8::Værd_at_læse nur_verstehen
+ld-1049	søster, -en, søstre	Schwester	Lektion_9::1
+ld-1050	her	hier	Lektion_9::1
+ld-1051	boule	Boule	Lektion_9::1
+ld-1052	samle, -ede, -et	sammeln	Lektion_9::1
+ld-1053	sten, -en, -e	Stein	Lektion_9::1
+ld-1054	rav, -et	Bernstein	Lektion_9::1
+ld-1055	møde, -te, -t	treffen	Lektion_9::1
+ld-1056	på deres alder	in ihrem Alter	Lektion_9::1
+ld-1057	alder, -en, aldre	Alter	Lektion_9::1
+ld-1058	lege, -ede, -et	spielen	Lektion_9::1
+ld-1059	svær, -t, -e	schwierig	Lektion_9::1
+ld-1060	overtale nogen til noget	jemanden zu etwas überreden	Lektion_9::1
+ld-1061	overtale	überreden	Lektion_9::1
+ld-1062	cykle rundt	mit dem Fahrrad herumfahren	Lektion_9::1
+ld-1063	rundt	um … herum, umher	Lektion_9::1
+ld-1064	nogensinde	jemals	Lektion_9::1
+ld-1065	idyllisk, –, -e	idyllisch	Lektion_9::1
+ld-1066	gammel, -t, gamle	alt	Lektion_9::1
+ld-1067	smuk, -t, -ke	schön, hübsch	Lektion_9::1
+ld-1068	tage billeder	fotografieren	Lektion_9::1
+ld-1069	billede, -t, -r	Bild, Foto	Lektion_9::1
+ld-1070	mere	mehr	Lektion_9::1
+ld-1071	derhjemme	zu Hause	Lektion_9::1
+ld-1072	busrejse, -n, -r	Busreise	Lektion_9::2
+ld-1073	rejse, -n, -r	Reise	Lektion_9::2
+ld-1074	campingferie	Campingurlaub	Lektion_9::2
+ld-1075	tage på Interrail	eine Interrailtour machen	Lektion_9::2
+ld-1076	gennem	durch	Lektion_9::2
+ld-1077	tage solbad	sich sonnen	Lektion_9::2
+ld-1078	solbad, -et, -e	Sonnenbad	Lektion_9::2
+ld-1079	ligge i telt	zelten	Lektion_9::2
+ld-1080	telt, -et, -e	Zelt	Lektion_9::2
+ld-1081	jeres	euer, eure/n	Lektion_9::3
+ld-1082	strandferie	Strandurlaub	Lektion_9::3
+ld-1083	landskab, -et, -er	Landschaft	Lektion_9::3
+ld-1084	henne	hin (statisch)	Lektion_9::4
+ld-1085	nord for	nördlich von	Lektion_9::5
+ld-1086	øst for	östlich von	Lektion_9::5
+ld-1087	syd for	südlich von	Lektion_9::5
+ld-1088	vest for	westlich von	Lektion_9::5
+ld-1089	bestemt, –, -e	bestimmt	Lektion_9::6
+ld-1090	fortid, -en, -er	Vergangenheit	Lektion_9::6
+ld-1091	ubestemt, –, -e	unbestimmt	Lektion_9::6
+ld-1092	år, -et, –	Jahr	Lektion_9::6
+ld-1093	stå på ski	skilaufen	Lektion_9::7
+ld-1094	bondegård, -en, -e	Bauernhof	Lektion_9::7
+ld-1095	sydfynsk øhav	Dänische Südsee	Lektion_9::7
+ld-1096	Atlanterhavet	der Atlantik	Lektion_9::7
+ld-1097	den lille havfrue	die kleine Meerjungfrau	Lektion_9::7
+ld-1098	hvor længe	wie lange	Lektion_9::7
+ld-1099	hvad for en, hvad for et, hvad for nogen	welches, welcher, welche („was für ein“)	Lektion_9::7
+ld-1100	vendespil, -let, –	Memory	Lektion_9::8
+ld-1101	Man kunne tro, I holdt ferie forskellige steder.	Man könnte glauben, dass ihr an unterschiedlichen Orten Urlaub gemacht habt.	Lektion_9::9
+ld-1102	sted, -et, -er	Ort, Stelle	Lektion_9::9
+ld-1103	blandet	gemischt	Lektion_9::9
+ld-1104	blande, -ede, -et	mischen	Lektion_9::9
+ld-1105	ting, -en, –	Ding, Sache	Lektion_9::9
+ld-1106	flot, –, -te	schick, toll, großartig	Lektion_9::9
+ld-1107	bykerne, -n, -r	Stadtkern	Lektion_9::9
+ld-1108	badestrand, -en, -e	Badestrand	Lektion_9::9
+ld-1109	alt for mange	viel zu viele	Lektion_9::9
+ld-1110	turist, -en, -er	Tourist	Lektion_9::9
+ld-1111	skuffet, –, -ede	enttäuscht	Lektion_9::9
+ld-1112	slem, -t, -me	schlimm, übel, böse	Lektion_9::9
+ld-1113	i begyndelsen	am Anfang	Lektion_9::9
+ld-1114	begyndelse, -n, -r	Beginn, Anfang	Lektion_9::9
+ld-1115	arkitektur, -en, -er	Architektur	Lektion_9::9
+ld-1116	selv	selbst	Lektion_9::9
+ld-1117	gågade, -n, -r	Fußgängerzone	Lektion_9::9
+ld-1118	butik, -ken, -ker	Laden, Geschäft	Lektion_9::9
+ld-1119	solskinsvejr, -et	Sonnenschein	Lektion_9::9
+ld-1120	frem for alt	vor allem	Lektion_9::9
+ld-1121	klippe, -n, -r	Fels, Klippe	Lektion_9::9
+ld-1122	imponerende	imposant	Lektion_9::9
+ld-1123	båd, -en, -e	Boot	Lektion_9::9
+ld-1124	nyde, nød, nydt	genießen	Lektion_9::9
+ld-1125	mod	gegen, nach, hier: auf	Lektion_9::9
+ld-1126	i orden	in Ordnung	Lektion_9::9
+ld-1127	godt nok	zwar	Lektion_9::9
+ld-1128	sød, -t, -e	süß, lieb, nett, reizend	Lektion_9::9
+ld-1129	skøn, -t, -ne	schön, herrlich	Lektion_9::10
+ld-1130	grunde	Gründe	Lektion_9::Værd_at_læse nur_verstehen
+ld-1131	kendt	bekannt	Lektion_9::Værd_at_læse nur_verstehen
+ld-1132	fordelt	verteilt	Lektion_9::Værd_at_læse nur_verstehen
+ld-1133	øen	die Insel	Lektion_9::Værd_at_læse nur_verstehen
+ld-1134	ønskes	gewünscht wird	Lektion_9::Værd_at_læse nur_verstehen
+ld-1135	plantet	gepflanzt	Lektion_9::Værd_at_læse nur_verstehen
+ld-1136	dyreliv	Tierleben	Lektion_9::Værd_at_læse nur_verstehen
+ld-1137	små	kleine	Lektion_9::Værd_at_læse nur_verstehen
+ld-1138	skovsøer	Waldseen	Lektion_9::Værd_at_læse nur_verstehen
+ld-1139	moser	Moore	Lektion_9::Værd_at_læse nur_verstehen
+ld-1140	røgede	geräucherte	Lektion_9::Værd_at_læse nur_verstehen
+ld-1141	kommer man ikke uden om	kommt man nicht drum herum	Lektion_9::Værd_at_læse nur_verstehen
+ld-1142	røgerier	Räuchereien	Lektion_9::Værd_at_læse nur_verstehen
+ld-1143	bygningsværker	Bauwerke	Lektion_9::Værd_at_læse nur_verstehen
+ld-1144	1600-tallet	17. Jahrhundert	Lektion_9::Værd_at_læse nur_verstehen
+ld-1145	borgen	die Burg	Lektion_9::Værd_at_læse nur_verstehen
+ld-1146	opgivet	aufgegeben	Lektion_9::Værd_at_læse nur_verstehen
+ld-1147	hentede	holte	Lektion_9::Værd_at_læse nur_verstehen
+ld-1148	byggematerialer	Baumaterialien	Lektion_9::Værd_at_læse nur_verstehen
+ld-1149	advokat, -en, -er	Rechtsanwalt / -anwältin	Lektion_10::1
+ld-1150	salgsassistent, -en, -er	Verkäufer/in	Lektion_10::1
+ld-1151	hjemmegående	Hausfrau / -mann	Lektion_10::1
+ld-1152	kok, -ken, -ke	Koch / Köchin	Lektion_10::1
+ld-1153	kontorassistent, -en, -er	Büroangestellte/r	Lektion_10::1
+ld-1154	læge, -n, -r	Arzt / Ärztin	Lektion_10::1
+ld-1155	sygeplejerske, -n, -r	Krankenschwester (Berufsbezeichnung auch für Männer)	Lektion_10::1
+ld-1156	arbejdsløs	Arbeitslose/r	Lektion_10::1
+ld-1157	buschauffør, -en, -er	Busfahrer/in	Lektion_10::1
+ld-1158	mekaniker, -en, -e	Mechaniker/in	Lektion_10::1
+ld-1159	IT-ingeniør, -en, -er	Informatiker/in	Lektion_10::1
+ld-1160	politibetjent, -en, -e	Polizist/in	Lektion_10::1
+ld-1161	studerende	Studierende/r	Lektion_10::1
+ld-1162	revisor, -en, -er	Buchprüfer/in, Revisor/in	Lektion_10::1
+ld-1163	tale i telefon	telefonieren	Lektion_10::2
+ld-1164	på et hospital	in einem Krankenhaus	Lektion_10::2
+ld-1165	hospital, -et, -er	Krankenhaus	Lektion_10::2
+ld-1166	tegne, -ede, -et	zeichnen, hier: entwerfen	Lektion_10::2
+ld-1167	sælge, solgte, solgt	verkaufen	Lektion_10::2
+ld-1168	reparere, -ede, -et	reparieren	Lektion_10::2
+ld-1169	søge, -te, -t	suchen	Lektion_10::2
+ld-1170	læse, -te, -t	hier: studieren	Lektion_10::2
+ld-1171	på universitetet	an der Universität	Lektion_10::2
+ld-1172	universitet, -et, -er	Universität	Lektion_10::2
+ld-1173	undervise, -te, -t	unterrichten	Lektion_10::2
+ld-1174	udvikle, -ede, -et	entwickeln	Lektion_10::2
+ld-1175	program, -met, -mer	Programm	Lektion_10::2
+ld-1176	rapport, -en, -er	Bericht	Lektion_10::2
+ld-1177	i en bank	in einer Bank	Lektion_10::2
+ld-1178	bank, -en, -er	Bank	Lektion_10::2
+ld-1179	i en butik	in einem Geschäft / Laden	Lektion_10::2
+ld-1180	i en forretning	in einem Geschäft / Laden	Lektion_10::2
+ld-1181	i et firma	in einer Firma	Lektion_10::2
+ld-1182	firma, -et, -er	Firma	Lektion_10::2
+ld-1183	på en fabrik	in einer Fabrik	Lektion_10::2
+ld-1184	fabrik, -ken, -ker	Fabrik	Lektion_10::2
+ld-1185	på et værksted	in einer Werkstatt	Lektion_10::2
+ld-1186	værksted, -et, -er	Werkstatt	Lektion_10::2
+ld-1187	på en skole	in einer Schule	Lektion_10::2
+ld-1188	skole, -n, -r	Schule	Lektion_10::2
+ld-1189	politi, -et	Polizei	Lektion_10::2
+ld-1190	opgave, -n, -r	Aufgabe	Lektion_10::2
+ld-1191	fastansat, -en, -te	Festangestellte/r	Lektion_10::3
+ld-1192	arkitekt, -en, -er	Architekt/in	Lektion_10::3
+ld-1193	grafiker, -en, -e	Grafiker/in	Lektion_10::3
+ld-1194	installatør, -en, -er	Installateur/in	Lektion_10::3
+ld-1195	kort, –, -e	kurz	Lektion_10::3
+ld-1196	uddannelse, -n, -r	Ausbildung	Lektion_10::3
+ld-1197	mellemlang, -t, -e	mittellang	Lektion_10::3
+ld-1198	lang, -t, -e	lang	Lektion_10::3
+ld-1199	freelancer, -en, -e	Freiberufler/in	Lektion_10::3
+ld-1200	selvstændig, -t, -e	selbständig	Lektion_10::3
+ld-1201	deltidsjob, -bet, –	Teilzeitarbeit	Lektion_10::3
+ld-1202	fleksibel, -t, fleksible	flexibel	Lektion_10::3
+ld-1203	fast, –, -e	fest	Lektion_10::3
+ld-1204	alene	alleine	Lektion_10::3
+ld-1205	skiftende	wechselnd	Lektion_10::3
+ld-1206	gartner, -en, -e	Gärtner/in	Lektion_10::3
+ld-1207	udendørs	im Freien	Lektion_10::3
+ld-1208	regnvejr, -et, –	Regenwetter	Lektion_10::3
+ld-1209	gætte, -ede, -et	(er)raten	Lektion_10::4
+ld-1210	virksomhed, -en, -er	Firma, Unternehmen	Lektion_10::5
+ld-1211	fremstille, -ede, -et	herstellen	Lektion_10::5
+ld-1212	legetøj, -et	Spielzeug	Lektion_10::5
+ld-1213	producere, -ede, -et	produzieren	Lektion_10::5
+ld-1214	fjernsyn, -et, –	Fernseher	Lektion_10::5
+ld-1215	sko, -en, –	Schuh	Lektion_10::5
+ld-1216	mejeriprodukter	Milchprodukte	Lektion_10::5
+ld-1217	produkt, -et, -er	Produkt	Lektion_10::5
+ld-1218	levere, -ede, -et	liefern	Lektion_10::5
+ld-1219	kommunikationsteknologi, -en, -er	Kommunikationstechnologie	Lektion_10::5
+ld-1220	medarbejder, -en, -e	Mitarbeiter/in	Lektion_10::6
+ld-1221	produktionsafdeling	Produktionsabteilung	Lektion_10::6
+ld-1222	afdeling, -en, -er	Abteilung	Lektion_10::6
+ld-1223	administrerende direktør	verwaltende/r Direktor/in	Lektion_10::6
+ld-1224	regnskabsafdeling, -en, -er	Buchhaltung	Lektion_10::6
+ld-1225	produktionschef, -en, -er	Produktionsleiter/in	Lektion_10::6
+ld-1226	indkøbsassistent, -en, -er	Einkaufsmitarbeiter/in	Lektion_10::6
+ld-1227	salgsafdeling	Verkaufsabteilung	Lektion_10::6
+ld-1228	marketing(s)assistent, -en, -er	Marketingmitarbeiter/in	Lektion_10::6
+ld-1229	lagerchef, -en, -er	Lagerleiter/in	Lektion_10::6
+ld-1230	personalekonsulent, -en, -er	Personalberater/in	Lektion_10::6
+ld-1231	reklame, -n, -r	Reklame, Werbung	Lektion_10::6
+ld-1232	råvare, -n, -r	Rohstoff	Lektion_10::6
+ld-1233	kontrollere, -ede, -et	kontrollieren	Lektion_10::6
+ld-1234	regnskab, -et, -er	Buchführung, Rechenschaft	Lektion_10::6
+ld-1235	lede, -ede / -te, ledt	leiten	Lektion_10::6
+ld-1236	være ansvarlig for noget	für etwas verantwortlich sein	Lektion_10::6
+ld-1237	produktion, -en, -er	Produktion	Lektion_10::6
+ld-1238	administrativ, -t, -e	Verwaltungs-…	Lektion_10::6
+ld-1239	organisere, -ede, -et	organisieren	Lektion_10::6
+ld-1240	lager, -et, lag(e)re	Lager	Lektion_10::6
+ld-1241	juniorsælger, -en, -e	Juniorverkäufer/in	Lektion_10::7
+ld-1242	stilling, -en, -er	Stellung, Stelle, Position	Lektion_10::7
+ld-1243	marketing(s)afdeling	Marketingabteilung	Lektion_10::7
+ld-1244	på besøg	zu Besuch	Lektion_10::8
+ld-1245	besøg, -et, –	Besuch	Lektion_10::8
+ld-1246	flytte, -ede, -et	umziehen	Lektion_10::8
+ld-1247	herovre	hier (drüben)	Lektion_10::8
+ld-1248	personaleafdeling	Personalabteilung	Lektion_10::8
+ld-1249	stadigvæk	immer noch	Lektion_10::8
+ld-1250	være glad for noget	sich über etwas freuen, etwas gerne haben	Lektion_10::8
+ld-1251	projekt, -et, -er	Projekt	Lektion_10::8
+ld-1252	afvekslende	abwechslungsreich	Lektion_10::8
+ld-1253	indenfor	innerhalb	Lektion_10::8
+ld-1254	reklamebranche, -n, -r	Werbebranche	Lektion_10::8
+ld-1255	ansøgning, -en, -er	Bewerbung	Lektion_10::8
+ld-1256	være træt af noget	etwas überdrüssig / müde sein	Lektion_10::8
+ld-1257	jobsamtale, -n, -r	Vorstellungsgespräch	Lektion_10::8
+ld-1258	Hav det godt!	Mach's gut!	Lektion_10::8
+ld-1259	hvor tit	wie oft	Lektion_10::10
+ld-1260	privat, –, -e	privat	Lektion_10::10
+ld-1261	mobiltelefon, -en, -er	Handy, Mobiltelefon	Lektion_10::10
+ld-1262	smartphone, -n, -s	Smartphone	Lektion_10::10
+ld-1263	bruge, -te, -t	benutzen	Lektion_10::10
+ld-1264	træffe, traf, truffet	treffen, hier: kann ich sprechen	Lektion_10::11
+ld-1265	hjælpe, hjalp, hjulpet	helfen	Lektion_10::11
+ld-1266	stille om, -ede, -et	umstellen, verbinden	Lektion_10::11
+ld-1267	optaget	besetzt	Lektion_10::11
+ld-1268	vente, -ede, -et	warten	Lektion_10::11
+ld-1269	til møde	in einer Besprechung	Lektion_10::12
+ld-1270	møde, -t, -r	Besprechung, Sitzung	Lektion_10::12
+ld-1271	lige nu	gerade jetzt	Lektion_10::12
+ld-1272	på en konference	auf einer Konferenz	Lektion_10::12
+ld-1273	konference, -n, -r	Konferenz	Lektion_10::12
+ld-1274	give, gav, givet	geben	Lektion_10::13
+ld-1275	besked, -en, -er	Mitteilung, Bescheid	Lektion_10::13
+ld-1276	haste, -ede, -et	eilen	Lektion_10::13
+ld-1277	få fat i nogen	jemanden erreichen	Lektion_10::13
+ld-1278	sige noget om noget	etwas über etwas sagen	Lektion_10::13
+ld-1279	hurtig, -t, -e	schnell	Lektion_10::13
+ld-1280	mulig, -t, -e	möglich	Lektion_10::13
+ld-1281	lægge, lagde, lagt	legen, hier: hinterlassen	Lektion_10::13
+ld-1282	Velbekomme.	Gern geschehen.	Lektion_10::13
+ld-1283	CV	Lebenslauf, Curriculum vitae	Lektion_10::Værd_at_læse nur_verstehen
+ld-1284	født	geboren	Lektion_10::Værd_at_læse nur_verstehen
+ld-1285	erhverserfaring	Berufserfahrung, beruflicher Hintergrund	Lektion_10::Værd_at_læse nur_verstehen
+ld-1286	elev	Schüler	Lektion_10::Værd_at_læse nur_verstehen
+ld-1287	ansvar	Verantwortung	Lektion_10::Værd_at_læse nur_verstehen
+ld-1288	værnepligt	Wehrdienst	Lektion_10::Værd_at_læse nur_verstehen
+ld-1289	flydende	fließend	Lektion_10::Værd_at_læse nur_verstehen
+ld-1290	skrift	Schrift	Lektion_10::Værd_at_læse nur_verstehen
+ld-1291	kendskab	Kenntnisse	Lektion_10::Værd_at_læse nur_verstehen
+ld-1292	lilleputholdet	das Kinderfußballteam	Lektion_10::Værd_at_læse nur_verstehen
+ld-1293	jul, -en, -e	Weihnachten	Jul::1
+ld-1294	julepynt, -en, -er	Weihnachtsschmuck	Jul::1
+ld-1295	julehjerte, -t, -r	Weihnachtsherz	Jul::1
+ld-1296	julestjerne, -n, -r	Weihnachtsstern	Jul::1
+ld-1297	juletræ, -et, -er	Weihnachtsbaum	Jul::1
+ld-1298	kræmmerhus, -et, -e	spitze Tüte (dänischer Weihnachtsschmuck)	Jul::1
+ld-1299	nisse, -n, -r	Kobold, Wichtel	Jul::1
+ld-1300	glædelig jul	frohe Weihnachten	Jul::2 nur_verstehen
+ld-1301	i tiden op til jul	Vorweihnachtszeit	Jul::2 nur_verstehen
+ld-1302	i forretningerne	in den Geschäften	Jul::2 nur_verstehen
+ld-1303	sild	Hering	Jul::2 nur_verstehen
+ld-1304	varm leverpostej	warme Leberpastete	Jul::2 nur_verstehen
+ld-1305	retter	Gerichte	Jul::2 nur_verstehen
+ld-1306	børnene	die Kinder	Jul::2 nur_verstehen
+ld-1307	tænder hver dag et lys	zündet jeden Tag eine Kerze an	Jul::2 nur_verstehen
+ld-1308	opdelt	aufgeteilt	Jul::2 nur_verstehen
+ld-1309	de sidste ting	die letzten Dinge	Jul::2 nur_verstehen
+ld-1310	gløgg	Glühwein	Jul::2 nur_verstehen
+ld-1311	holder man familiefest	feiert man Familienfest	Jul::2 nur_verstehen
+ld-1312	gås, and eller flæskesteg	Gans, Ente oder Schweinebraten	Jul::2 nur_verstehen
+ld-1313	risalamande	Mandelreis	Jul::2 nur_verstehen
+ld-1314	gemt	versteckt	Jul::2 nur_verstehen
+ld-1315	julemanden med gaverne	der Weihnachtsmann mit den Geschenken	Jul::2 nur_verstehen
+ld-1316	helligdage	Feiertage	Jul::2 nur_verstehen
+ld-1317	loftet	der Dachboden	Jul::3 nur_verstehen
+ld-1318	julegrød	Weihnachtsgrütze	Jul::3 nur_verstehen
+ld-1319	er så glad	ist so froh	Jul::3 nur_verstehen
+ld-1320	små rotter	kleine Ratten	Jul::3 nur_verstehen
+ld-1321	skotter	verstohlen blicken	Jul::3 nur_verstehen
+ld-1322	julegodter	Weihnachtsnaschereien	Jul::3 nur_verstehen
+ld-1323	truer med sin store ske	droht mit seinem großen Löffel	Jul::3 nur_verstehen
+ld-1324	ingen vil jeg dele med	mit niemandem möchte ich teilen	Jul::3 nur_verstehen
+ld-1325	svanser	schwänzeln	Jul::3 nur_verstehen
+ld-1326	standser	anhalten, stehen bleiben	Jul::3 nur_verstehen
+ld-1327	en lille hidsigprop	ein kleiner Hitzkopf	Jul::3 nur_verstehen
+ld-1328	med sin krop	mit seinem Körper	Jul::3 nur_verstehen
+ld-1329	henter katten	die Katze holen	Jul::3 nur_verstehen
+ld-1330	når	wenn	Jul::3 nur_verstehen
+ld-1331	bange	ängstlich	Jul::3 nur_verstehen
+ld-1332	Må jeg bede om småkagerne?	Darf ich um die Kekse bitten?	Jul::3 nur_verstehen
+ld-1333	sankthans	Mittsommer	Sankthans::Einstieg
+ld-1334	naboerne	die Nachbarn	Sankthans::1 nur_verstehen
+ld-1335	bonde	Bauer / Bäuerin	Sankthans::1 nur_verstehen
+ld-1336	solen skinnede	die Sonne schien	Sankthans::1 nur_verstehen
+ld-1337	ingen kunne huske	niemand konnte sich erinnern	Sankthans::1 nur_verstehen
+ld-1338	uden regntøj og gummistøvler	ohne Regenzeug und Gummistiefel	Sankthans::1 nur_verstehen
+ld-1339	efterhånden	nach und nach	Sankthans::1 nur_verstehen
+ld-1340	tændte vi bålet	zündeten wir das Lagerfeuer an	Sankthans::1 nur_verstehen
+ld-1341	fløj hylende	flog heulend	Sankthans::1 nur_verstehen
+ld-1342	den signede jul	das gesegnete Weihnachtsfest	Sankthans::3 nur_verstehen
+ld-1343	om våren (poet.)	im Frühjahr	Sankthans::3 nur_verstehen
+ld-1344	mark	Feld, Acker	Sankthans::3 nur_verstehen
+ld-1345	hilsende triller	grüßendes Gezwitscher	Sankthans::3 nur_verstehen
+ld-1346	lov	Gesetz	Sankthans::3 nur_verstehen
+ld-1347	høst	Ernte	Sankthans::3 nur_verstehen
+ld-1348	i lade	in der Scheune	Sankthans::3 nur_verstehen
+ld-1349	hver sky	jede Wolke	Sankthans::3 nur_verstehen
+ld-1350	velsignelsen	Segen	Sankthans::3 nur_verstehen
+ld-1351	kvæget i spand	das Vieh im Geschirr	Sankthans::3 nur_verstehen
+ld-1352	til flittige hænder	für fleißige Hände	Sankthans::3 nur_verstehen
+ld-1353	pløjer og haver og tromler	pflügen und eggen und walzen	Sankthans::3 nur_verstehen
+ld-1354	koen	die Kuh	Sankthans::3 nur_verstehen
+ld-1355	i kløveren gumler	im Klee kauen	Sankthans::3 nur_verstehen
+ld-1356	ungdom	Jugend	Sankthans::3 nur_verstehen
+ld-1357	engen	die Wiese	Sankthans::3 nur_verstehen
+ld-1358	tumler	tummeln, toben	Sankthans::3 nur_verstehen
+ld-1359	sværdet	das Schwert	Sankthans::3 nur_verstehen
+ld-1360	fjende	Feind	Sankthans::3 nur_verstehen
+ld-1361	ufredens ånd	Geist des Unfriedens	Sankthans::3 nur_verstehen
+ld-1362	fædrenes gravhøje	Grabhügel der Vorväter	Sankthans::3 nur_verstehen
+ld-1363	sogn	Gemeinde	Sankthans::3 nur_verstehen
+ld-1364	glædesblus	Freudenflamme	Sankthans::3 nur_verstehen
+ld-1365	tvivlende	zweifelnd	Sankthans::3 nur_verstehen

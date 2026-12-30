@@ -11,7 +11,13 @@
 <meta name="apple-mobile-web-app-title" content="Lær Dansk">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#131316" media="(prefers-color-scheme:dark)">
+<script>
+/* The words are in vocab.txt; fetched here so they load alongside the page. The saved theme is set early to avoid a flash. */
+const VOCAB=fetch('vocab.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()});VOCAB.catch(()=>{});
+try{const t=JSON.parse(localStorage.getItem('gloser-proto-v1')).set.theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
 <style>
+.boot>*{visibility:hidden}
 @font-face{font-family:"Fira Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/fira-sans-400.woff2) format("woff2")}
 @font-face{font-family:"Fira Sans";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/fira-sans-500.woff2) format("woff2")}
 @font-face{font-family:"Fira Sans";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fira-sans-600.woff2) format("woff2")}
@@ -38,7 +44,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="boot">
 
 <style>
 .top{display:flex;align-items:center;gap:8px;height:36px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));font-size:calc(14px*var(--fs,1));border-bottom:1px solid var(--line)}
@@ -108,8 +114,25 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 .cwf .chk input{width:20px;height:20px}
 .cwrec{margin-top:14px;font-size:calc(14px*var(--fs,1));color:var(--ok);line-height:1.6}
 .shta{display:block;width:100%;min-height:150px;font-size:calc(14px*var(--fs,1));padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);box-sizing:border-box;margin:8px 0;font-family:inherit}
-.improw{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:calc(15px*var(--fs,1))}
-.improw small{color:var(--mut);white-space:nowrap}.improw small.ok{color:var(--ok);font-weight:600}
+.fchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fchips button{border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:12px;padding:8px 4px 9px;min-height:44px;font-size:min(calc(13px*var(--fs,1)),3.7vw,17px);line-height:1.25;white-space:nowrap}
+.fchips b{display:block;font-size:calc(19px*var(--fs,1));font-weight:600;color:var(--ink)}.fchips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}.fchips [aria-pressed=true] b{color:inherit}
+.wlbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}.wlbar select{padding:8px 34px 8px 12px;border:1px solid var(--line);border-radius:10px;font-size:max(16px,calc(14px*var(--fs,1)));min-height:44px;max-width:62%}.wlbar .bbtn{min-height:44px;padding:4px 16px}
+.wlrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-height:56px}#wlTop+#wlList .wlrow:first-child{margin-top:8px}
+.wlrow i{flex:none;width:12px;height:12px;border-radius:4px}.wlrow span{flex:1;min-width:0;overflow-wrap:anywhere}.wlrow b{font-weight:600}.wlrow small{display:block;color:var(--mut);font-size:calc(13px*var(--fs,1))}.wlrow .when{flex:none;white-space:nowrap}
+.wlh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:16px 0 8px}.wlh h3{font-size:calc(16px*var(--fs,1));font-weight:600}.wlh h3 small{color:var(--mut);font-weight:400;margin-left:4px}.cwdel.add{color:var(--acc);font-weight:600}
+.wlact{position:sticky;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 -16px;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line)}.wlact[hidden]{display:none}.wlact .btn{flex:1 1 auto}
+.pk{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:calc(15px*var(--fs,1));line-height:1.3;cursor:pointer}
+.pk span{flex:1;min-width:0;overflow-wrap:anywhere}.pk small{color:var(--mut);font-size:calc(13px*var(--fs,1));font-weight:400;white-space:nowrap}
+.pkh{font-weight:600;background:var(--soft);border:0;border-radius:10px;padding:8px 10px 8px 0;margin-top:6px}.pk.off{opacity:.55;cursor:default}
+.stick{position:sticky;bottom:-18px;z-index:1;background:var(--bg);margin:0 -18px -22px;padding:12px 18px 18px;border-top:1px solid var(--line);border-radius:0 0 22px 22px}
+.stick .chk{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:calc(15px*var(--fs,1))}
+.cwles{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:calc(15px*var(--fs,1));color:var(--mut)}
+.cwles select{padding:8px 34px 8px 10px;border:1px solid var(--line);border-radius:10px;font-size:calc(15px*var(--fs,1))}
+.bbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;min-height:36px;font-size:calc(14px*var(--fs,1));margin-left:6px}
+#bkSub .bbtn:first-child{margin-left:0}@media (max-width:374px){.bbtn{font-size:14px;padding:4px 9px}.bk-les #bkBack{width:22px}}
+.bbtn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+.btn.on{background:var(--acck);border-color:var(--acc);color:var(--acc);font-weight:600}.btn:disabled{opacity:.45;cursor:default}
 .sbox{margin:0 0 26px}
 .sin{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:0 6px 0 14px;height:50px}
 .sin svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;flex:none}
@@ -175,8 +198,8 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 .bbar{display:flex;align-items:center;gap:6px;min-height:38px;margin:2px 0 0}
 #bkBack{border:0;background:none;padding:0;color:var(--acc);font-size:calc(30px*var(--fs,1));line-height:1;width:0;opacity:0;overflow:hidden;transition:width .3s,opacity .3s;text-align:left}
 .bk-les #bkBack{width:30px;opacity:1}
-#bkTtl{font-size:calc(19px*var(--fs,1));font-weight:600;white-space:nowrap}
-#bkSub{margin-left:auto;font-size:calc(13px*var(--fs,1));color:var(--mut);white-space:nowrap}
+#bkTtl{font-size:calc(19px*var(--fs,1));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bkSub{flex:none;margin-left:auto;font-size:calc(13px*var(--fs,1));color:var(--mut);white-space:nowrap}
 #s-book .grad{margin-top:2px}
 .stage{position:relative;overflow:hidden;margin-top:6px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #stIn{position:relative;height:100%}
@@ -186,6 +209,13 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 /* one group per chapter: fades as a whole, so a phone animates 11 layers instead of 1200 */
 .stage .lg{transition:opacity .35s .25s}
 .stage .lg.gone{opacity:0;pointer-events:none;transition-delay:0s}
+.stage .k.nx{box-shadow:inset 0 0 0 1.5px var(--acc)}.stage .k.tile.nx:not(.sel){box-shadow:inset 0 0 0 2.5px var(--acc)}
+.stage .k.hold{opacity:.3}.stage .k.tile.hold{opacity:.55}.stage.pick .k.tile.st{opacity:.35}
+.stage .k.hold span:before{content:"";display:inline-block;width:.24em;height:.78em;border:solid currentColor;border-width:0 .24em;margin-right:.5em}
+/* pause and play */
+.ic{flex:none;width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.22em;margin-right:.35em}
+.paused{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;padding:8px 8px 8px 12px;border-radius:14px;background:var(--warnk);color:var(--warn);font-size:calc(18px*var(--fs,1));font-weight:600}.paused .btn{margin-left:auto;padding:9px 11px}
+.wlrow>.ic{width:18px;height:18px;margin:0 -3px;color:var(--warn)}.cwdel .ic{width:20px;height:20px;margin:0;vertical-align:middle}
 .stage .k.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .slb{position:absolute;top:2px;font-size:calc(11px*var(--fs,1));color:var(--mut);text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .bk-les .blb{opacity:0}
@@ -198,7 +228,7 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 .steps:before{content:"";position:absolute;left:var(--se);right:var(--se);top:14px;height:2px;background:var(--line)}
 .snode{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:calc(14px*var(--fs,1));text-align:center;line-height:1.25}
 .snode i{width:30px;height:30px;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center;color:#fff;margin-bottom:2px}
-.snode.off i{color:var(--mut)}
+.snode.off i{color:var(--mut)}.snode .ic{width:14px;height:14px;margin:0}
 .snode small{color:var(--mut);font-size:calc(12.5px*var(--fs,1))}
 .lesrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em 1em;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:calc(14px*var(--fs,1))}
 .stk{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--new)}
@@ -237,9 +267,12 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
     <div class="sin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="hq" type="search" placeholder="Wort suchen" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Wort nachschlagen"><button id="hqx" class="sx" hidden aria-label="Suche leeren">×</button></div>
     <div id="hres" aria-live="polite"></div>
   </div>
-  <div class="sect"><h2>Eigene Wörter</h2><span class="sm mut" id="cwCount"></span></div>
-  <div class="tools"><button class="btn pri" data-cw="add">+ Wort</button><button class="btn" data-cw="share">Teilen</button><button class="btn" data-cw="imp">Übernehmen</button></div>
-  <div id="cwList" style="margin-top:8px"></div>
+  <div class="sect" style="align-items:center"><h2>Meine Wörter</h2><button class="btn pri" data-cw="add">+ Wort</button></div>
+  <div class="fchips" id="wlF" role="group" aria-label="Filter"></div>
+  <div class="wlbar"><select id="wlL" aria-label="Lektion"></select><button class="bbtn" id="wlSel">Auswählen</button></div>
+  <div id="wlTop"></div>
+  <div id="wlList"></div>
+  <div id="wlAct" class="wlact" hidden></div>
 </section>
 <div id="sheet" class="sheet" hidden><div class="sheetbg" data-close></div><div class="sheetin" role="dialog" aria-modal="true" aria-label="Wort"><button class="sheetx" data-close aria-label="Schließen">×</button><div class="sheetbody"><div id="detail" class="detail"></div></div></div></div>
 
@@ -260,6 +293,8 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:calc(24px*var(--fs,1));height:calc(24px*var(--fs,1));border:2px solid var(--mut);border-radius:7px;background:var(--bg);display:inline-grid;place-content:center;cursor:pointer;margin:0}
 input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
 input[type=checkbox]:checked::after{content:"";width:calc(11px*var(--fs,1));height:calc(6px*var(--fs,1));border:solid var(--onacc);border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg)}
+input[type=checkbox]:indeterminate{background:var(--acc);border-color:var(--acc)}
+input[type=checkbox]:indeterminate::after{content:"";width:calc(11px*var(--fs,1));height:3px;background:var(--onacc)}
 input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 input[type=range]{accent-color:var(--acc)}
 .set input[type=range]{width:9em;accent-color:var(--acc)}
@@ -285,9 +320,11 @@ input[type=range]{accent-color:var(--acc)}
     <label>Tagesziel (Antworten)<input type="number" id="setGoal" min="10" max="500" step="10"></label>
     <label>Höchstens neue Wörter pro Tag<input type="number" id="setNew" min="0" max="100" step="1"></label>
     <label><span>Kursive Wörter aus Lesetexten</span><input type="checkbox" id="setPassive"></label>
+    <label><span>Deutsche Antworten aufdecken statt tippen</span><input type="checkbox" id="setFlip"></label>
   </div>
   <div class="set">
-    <h2>Aussprache</h2>
+    <h2>Ton und Aussprache</h2>
+    <label>Ton bei richtiger Antwort<input type="checkbox" id="setPing"></label>
     <label>Automatisch vorlesen<input type="checkbox" id="setAuto"></label>
     <label>Sprechtempo<input type="range" id="setRate" min="0.6" max="1.2" step="0.05"></label>
     <label>Tempo „Langsam“<input type="range" id="setSlow" min="0.1" max="0.6" step="0.05"></label>
@@ -334,6 +371,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .chip.ok{background:var(--okk);color:var(--ok)}
 .chip.rep{background:var(--warnk);color:var(--warn)}
 .info{background:var(--okk);border-radius:18px;padding:14px 16px 16px}
+.know{font-weight:600;font-size:calc(17px*var(--fs,1));text-align:center;margin:18px 0 -2px}
 .infot{color:var(--ok);font-weight:600;font-size:calc(14px*var(--fs,1));margin-bottom:4px}
 .firstbar{background:var(--g3);color:#fff;font-size:calc(13px*var(--fs,1));font-weight:600;border-radius:8px;padding:6px 10px;margin-top:8px}
 .acts .rate{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:8px 6px}
@@ -360,6 +398,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .sol .de{font-size:calc(16px*var(--fs,1));margin-top:2px}
 .mine{font-size:calc(14px*var(--fs,1));margin-top:6px;color:var(--mut)}
 .mine s{color:var(--red)}
+.fb .bbtn{display:block;margin:10px 0 2px;padding:4px 16px;min-height:44px}
 .ans{margin-top:16px}
 .ans input{width:100%;font-size:calc(20px*var(--fs,1));padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);outline:none}
 .ans input:focus{border-color:var(--ink)}
@@ -370,6 +409,9 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .keys button{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:calc(20px*var(--fs,1))}
 .acts{display:flex;gap:10px;margin-top:12px}
 .acts .btn{flex:1}
+/* four buttons: one row, or two and two where they would get too narrow */
+.acts.four{flex-wrap:wrap}
+.acts.four .btn{flex:1 1 clamp(calc(25% - 8px),calc((224px*var(--fs,1) + 30px - 100%)*999),calc(50% - 5px))}
 .hint{font-size:calc(13px*var(--fs,1));color:var(--mut);margin-top:8px;min-height:18px}
 .done{text-align:center;padding-top:40px}
 .done b.big{display:block;font-size:calc(56px*var(--fs,1));color:var(--acc);font-weight:700;line-height:1}
@@ -393,13 +435,32 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
   </div>
 </div>
 
-<script id="data" type="application/json">{"les":["Lektion 1","Lektion 2","Lektion 3","Lektion 4","Lektion 5","Lektion 6","Lektion 7","Lektion 8","Lektion 9","Lektion 10","Jul","Sankthans"],"w":[["Hej!","Hallo! (Tschüss!)",0,"Einstieg",0],["jeg hedder","ich heiße",0,"Einstieg",0],["Dav!","Hallo!",0,"1",0],["jeg","ich",0,"1",0],["hedde, hed, heddet","heißen",0,"1",0],["Hvad hedder du?","Wie heißt du?",0,"1",0],["hvad","was",0,"1",0],["du","du",0,"1",0],["Goddag!","Guten Tag!",0,"1",0],["mit navn er","mein Name ist",0,"1",0],["mit","mein",0,"1",0],["navn, -et, -e","Name",0,"1",0],["er","hier: ist",0,"1",0],["De","Sie",0,"1",0],["og","und",0,"2",0],["Hej-hej!","Tschüss!",0,"3",0],["god aften","Guten Abend",0,"3",0],["farvel","Auf Wiedersehen",0,"3",0],["god morgen","Guten Morgen",0,"3",0],["han","er",0,"4",0],["hun","sie",0,"4",0],["jeg bor","ich wohne",0,"4",0],["bo, -ede, -et","wohnen",0,"4",0],["i","in",0,"4",0],["danske byer","dänische Städte",0,"5",0],["på danskkurset","im Dänischkurs",0,"6",0],["Tak for i aften!","„Danke für den heutigen Abend!“",0,"6",0],["Selv tak.","Gleichfalls, ich habe zu danken. („selber danke“)",0,"6",0],["nationaliteter","Nationalitäten",0,"7",0],["England","England",0,"7",0],["Norge","Norwegen",0,"7",0],["Frankrig","Frankreich",0,"7",0],["Danmark","Dänemark",0,"7",0],["Tyskland","Deutschland",0,"7",0],["Sverige","Schweden",0,"7",0],["Polen","Polen",0,"7",0],["Østrig","Österreich",0,"7",0],["Schweiz","Schweiz",0,"7",0],["Hvor kommer du fra?","Woher kommst du?",0,"8",0],["hvor","wo",0,"8",0],["komme, kom, kommet","kommen",0,"8",0],["fra","aus",0,"8",0],["Spanien","Spanien",0,"8",0],["Grækenland","Griechenland",0,"8",0],["Italien","Italien",0,"8",0],["Tyrkiet","die Türkei",0,"8",0],["de","sie (3. Pers. Plural)",0,"9",0],["også","auch",0,"9",0],["ikke","nicht",0,"9",0],["tal, -let, –","Zahl",0,"10",0],["plus","plus",0,"10",0],["minus","minus",0,"10",0],["kursets statistik","Kursstatistik",0,"11",0],["Ja, det gør jeg.","Ja. („Ja, das tue ich.“)",0,"11",0],["ja","ja",0,"11",0],["det","das",0,"11",0],["gøre, gjorde, gjort","tun, machen",0,"11",0],["nej","nein",0,"11",0],["Kan du tale dansk?","Sprichst du Dänisch? („Kannst du Dänisch sprechen?“)",0,"12",0],["jeg kan, du kan","ich kann, du kannst",0,"12",0],["kunne, kunne, kunnet","können",0,"12",0],["tale, -te, -t","sprechen",0,"12",0],["dansk","Dänisch",0,"12",0],["engelsk","Englisch",0,"12",0],["fransk","Französisch",0,"12",0],["schweizisk","Schweizerisch",0,"12",0],["norsk","Norwegisch",0,"12",0],["svensk","Schwedisch",0,"12",0],["polsk","Polnisch",0,"12",0],["tysk","Deutsch",0,"12",0],["Ja, det kan jeg godt.","Ja. („Ja, das kann ich.“)",0,"12",0],["godt","gut",0,"12",0],["Nej, det kan jeg ikke.","Nein. („Nein, das kann ich nicht.“)",0,"12",0],["lidt","etwas",0,"12",0],["islandsk","Isländisch",0,"12",0],["italiensk","Italienisch",0,"12",0],["finsk","Finnisch",0,"12",0],["min makker","mein/e Partner/in",0,"13",0],["heller ikke","auch nicht",0,"13",0],["ordstilling, -en, -er","Wortstellung",0,"14",0],["Har I noget tilfælles?","Habt Ihr etwas gemeinsam?",0,"15",0],["I","ihr (2. Pers. Plural)",0,"15",0],["vi","wir",0,"15",0],["Vi ses på tirsdag!","Bis Dienstag! („Wir sehen uns nächsten Dienstag“)",0,"15",0],["Ja, det gør vi.","Ja. („Ja, das tun wir.“)",0,"15",0],["Værd at læse","Lesenswertes",0,"Værd at læse",1],["Hvor mange vokaler har det danske alfabet?","Wie viele Vokale hat das dänische Alphabet?",0,"Værd at læse",1],["konsonanter","Konsonanten",0,"Værd at læse",1],["Hvordan går det?","Wie geht's?",1,"Einstieg",0],["hvordan","wie",1,"Einstieg",0],["gå, gik, gået","gehen",1,"Einstieg",0],["det","hier: es",1,"Einstieg",0],["Hvordan går det med dig?","Wie geht es dir? („Wie geht es mit dir?“)",1,"1",0],["med","mit",1,"1",0],["dig","dir / dich, hier: dir",1,"1",0],["så","so",1,"1",0],["fint","sehr gut",1,"1",0],["Det går meget godt.","Es geht sehr gut.",1,"1",0],["meget","sehr",1,"1",0],["tak","danke",1,"2",0],["Hvad med dig?","Und du? („Was mit dir?“)",1,"2",0],["mig","mir / mich, hier: mir",1,"2",0],["Hvad er der i vejen?","Was ist los? („Was ist da im Weg?“)",1,"4",0],["jeg har","ich habe",1,"4",0],["have, havde, haft","haben",1,"4",0],["influenza, -en, -er","Grippe",1,"4",0],["God bedring!","Gute Besserung!",1,"4",0],["Tak skal du have!","Vielen Dank! („Dank sollst du haben“)",1,"4",0],["jeg er","ich bin",1,"4",0],["være, var, været","sein",1,"4",0],["syg, -t, -e","krank",1,"4",0],["tømmermænd","Kater (nach Alkoholgenuss)",1,"4",0],["forkølet, –, -ede","erkältet",1,"4",0],["Tak for sidst!","„Danke für das letzte Mal!“",1,"7",0],["fritidsaktiviteter","Freizeitaktivitäten",1,"7",0],["svømme, -ede, -et","schwimmen",1,"7",0],["cykle, -ede, -et","radfahren",1,"7",0],["gå en tur","spazieren gehen",1,"7",0],["se fjernsyn","fernsehen",1,"7",0],["se, så, set","sehen",1,"7",0],["sejle, -ede, -et","segeln",1,"7",0],["spille fodbold","Fußball spielen",1,"7",0],["spille, -ede, -et","spielen",1,"7",0],["læse, -te, -t","lesen",1,"7",0],["lave mad","kochen",1,"7",0],["lave, -ede, -et","machen",1,"7",0],["mad, -en","Essen, Gericht",1,"7",0],["lære dansk","Dänisch lernen",1,"7",0],["lære, -te, -t","lernen",1,"7",0],["danse, -ede, -et","tanzen",1,"7",0],["Hvad siger man på dansk?","Was sagt man auf Dänisch?",1,"8",0],["på","auf",1,"8",0],["på sprogkurset","im Sprachkurs",1,"9",0],["Kan du egentlig lide at sejle?","Segelst du eigentlich gern? („Kannst du eigentlich leiden zu segeln?“)",1,"9",0],["Peter kan godt lide at sejle.","Peter segelt gern. („Peter kann gut leiden zu segeln“)",1,"9",0],["yndlingsinteresser","Lieblingsinteressen",1,"11",0],["Det er min veninde.","Das ist meine Freundin.",1,"12",0],["min","mein/e/en",1,"12",0],["veninde, -n, -r","Freundin",1,"12",0],["på campingpladsen","auf dem Campingplatz",1,"12",0],["campingplads, -en, -er","Campingplatz",1,"12",0],["Hvor er det dejligt vejr!","„Wie ist das Wetter schön!“",1,"12",0],["Ja, ikke også?","Ja, nicht wahr?",1,"12",0],["ven, -nen, -ner","Freund",1,"12",0],["til stranden","an den Strand",1,"12",0],["strand, -en, -e","Strand",1,"12",0],["Vil I med?","Möchtet ihr mitkommen? („Wollt ihr mit?“)",1,"12",0],["Ja, det vil jeg gerne.","Ja, gern. („Ja, das will ich gern.“)",1,"12",0],["ville (Präsens: vil), ville, villet","wollen",1,"12",0],["kæreste, -n, -r","Freund/in (in einer Beziehung) („Liebste/r“)",1,"13",0],["kollega, -en, -er","Kollege/-in",1,"13",0],["datter, -en, døtre","Tochter",1,"13",0],["kone, -n, -r","Ehefrau",1,"13",0],["mand, -en, mænd","Ehemann, Mann",1,"13",0],["søn, -nen, -ner","Sohn",1,"13",0],["familie, -n, -r","Familie",1,"13",0],["fritid, -en, -er","Freizeit",1,"13",0],["job, -bet, –","Arbeit, Beruf",1,"13",0],["Hvor er personerne?","Wo sind die Personen?",1,"14",0],["person, -en, -er","Person",1,"14",0],["på kontoret","im Büro",1,"14",0],["kontor, -et, -er","Büro",1,"14",0],["kursus, -set, -ser","Kurs",1,"14",0],["til fest","auf einem Fest",1,"14",0],["fest, -en, -er","Fest, Feier",1,"14",0],["Tak for invitationen!","Vielen Dank für die Einladung!",1,"14",0],["en ny kursist","ein neuer Kursteilnehmer",1,"14",0],["ny, -t, -e","neu",1,"14",0],["kursist, -en, -er","Kursteilnehmer/in",1,"14",0],["Nu er det jeres tur.","Jetzt sind Sie dran.",1,"15",0],["vores","unser/e/en",1,"15",0],["danskernes sportsaktiviteter","Sportaktivitäten der Dänen",1,"Værd at læse",1],["De ti mest populære voksenidrætter. Fordelt på køn.","Die 10 beliebtesten Erwachsenensportarten. Verteilt nach Geschlecht.",1,"Værd at læse",1],["kvinder","Frauen",1,"Værd at læse",1],["mænd","Männer",1,"Værd at læse",1],["motionsløb","Jogging",1,"Værd at læse",1],["styrketræning","Krafttraining",1,"Værd at læse",1],["vandreture","Wanderungen",1,"Værd at læse",1],["svømning","Schwimmen",1,"Værd at læse",1],["kondicykel","Trimmfahrrad",1,"Værd at læse",1],["landevejscykling","Radtouren",1,"Værd at læse",1],["hvor mange","wie viele",1,"Værd at læse",1],["procent, -en, -er","Prozent",1,"Værd at læse",1],["Jeg skal have en kop kaffe.","Ich nehme eine Tasse Kaffee.",2,"Einstieg",0],["skulle (Präsens: skal), skulle, skullet","sollen, müssen, werden",2,"Einstieg",0],["kop, -pen, -per","Tasse",2,"Einstieg",0],["kaffe, -n","Kaffee",2,"Einstieg",0],["på café","im Café",2,"1",0],["glas, -set, –","Glas",2,"1",0],["appelsinjuice, -n, -r","Orangensaft",2,"1",0],["café latte, -n, –","Latte macchiato",2,"1",0],["stykke, -t, -r","Stück",2,"1",0],["smørrebrød, -et, –","kunstvoll belegte Scheibe Brot",2,"1",0],["æg, -get, –","Ei",2,"1",0],["reje, -n, -r","Krabbe",2,"1",0],["chokoladekage, -n, -r","Schokoladenkuchen",2,"1",0],["øl, -len, – / -ler","Bier",2,"1",0],["is, -en, –","Eis",2,"1",0],["Hvad skal Lene have?","Was nimmt Lene?",2,"1",0],["Noget at drikke eller noget at spise?","Etwas zu trinken oder etwas zu essen?",2,"3",0],["noget","etwas",2,"3",0],["at","zu (mit Infinitiv)",2,"3",0],["drikke, drak, drukket","trinken",2,"3",0],["spise, -te, -t","essen",2,"3",0],["en kop varm chokolade med flødeskum","eine heiße Schokolade mit Sahne",2,"3",0],["varm, -t, -e","warm, hier: heiß",2,"3",0],["chokolade, -n, -r","Schokolade",2,"3",0],["flødeskum, -met","Schlagsahne",2,"3",0],["muffin, -en, -s","Muffin",2,"3",0],["hvidvin, -en, -e","Weißwein",2,"3",0],["vin, -en, -e","Wein",2,"3",0],["danskvand, -en, – / -er","Mineralwasser",2,"3",0],["sodavand, -en, – / -er","Limonade",2,"3",0],["ost, -en, -e","Käse",2,"3",0],["sandwich, -en, – / -er","Sandwich",2,"3",0],["kylling, -en, -er","Hähnchen",2,"3",0],["kande, -n, -r","Kanne",2,"3",0],["te, -en, -er","Tee",2,"3",0],["burger, -en, -e","Burger",2,"3",0],["pommes frites","Pommes frites",2,"3",0],["gulerodskage, -n, -r","Mohrrüben- / Karottenkuchen",2,"3",0],["fadøl, -len","Bier vom Fass",2,"3",0],["wienerbrød, -et, –","Kopenhagener (Kuchen)",2,"3",0],["Hvor er det længe siden!","„Wie ist es lange her!“",2,"4",0],["nå","na, nun, aha, hm",2,"4",0],["men","aber",2,"4",0],["kage, -n, -r","Kuchen",2,"4",0],["Er det rigtigt?","Wirklich? („Ist das richtig?“)",2,"4",0],["rigtig, -t, -e","richtig, wirklich",2,"4",0],["elske, -ede, -et","lieben",2,"4",0],["okay / ok","okay, o.k.",2,"4",0],["Jeg går hen og bestiller.","Ich gehe bestellen. („Ich gehe hin und bestelle.“)",2,"4",0],["cappuccino, -en, -er","Cappuccino",2,"6",0],["koste, -ede, -et","kosten",2,"6",0],["krone, -n, -r","Krone (Währung)",2,"6",0],["menukort, -et, –","Speisekarte",2,"6",0],["varme drikke","warme Getränke",2,"6",0],["espresso, -en, -er","Espresso",2,"6",0],["/m = /med","mit",2,"6",0],["sødt og godt","„Süßes und Gutes“",2,"6",0],["jordbær, -ret, –","Erdbeere",2,"6",0],["æblejuice, -n, -r","Apfelsaft",2,"7",0],["kolde drikke","kalte Getränke",2,"7",0],["vand, -en, – / -er","Wasser (Getränk)",2,"7",0],["div. = diverse","diverse",2,"7",0],["lille, lille, små","klein",2,"7",0],["stor, -t, -e","groß",2,"7",0],["flaskeøl, -len","Flaschenbier",2,"7",0],["husets hvidvin","Weißwein des Hauses",2,"7",0],["hus, -et, -e","Haus",2,"7",0],["pr. = per","pro",2,"7",0],["frokost, -en, -er","Imbiss",2,"7",0],["skinke, -n, -r","Schinken",2,"7",0],["hakkebøf, -fen, -fer","Hacksteak",2,"7",0],["salat, -en, -er","Salat",2,"7",0],["den","er, sie, es (3. Pers. Sing. Utrum)",2,"7",0],["det","er, sie, es (3. Pers. Sing. Neutrum)",2,"7",0],["værsgo","bitte schön",2,"8",0],["Jeg vil gerne have …","Ich möchte …, Ich hätte gern …",2,"8",0],["gerne","gern",2,"8",0],["Hvad skal det være?","Was möchten Sie? („Was soll es sein?“)",2,"8",0],["betale, -te, -t","bezahlen",2,"8",0],["sammen","zusammen",2,"8",0],["eller","oder",2,"8",0],["hver for sig","getrennt („jeder für sich“)",2,"8",0],["det bliver","hier: das macht",2,"8",0],["blive, blev, blevet","werden",2,"8",0],["det hele","das Ganze",2,"8",0],["lukket","geschlossen",2,"8",0],["åben, -t, åbne","offen",2,"8",0],["Hvad hedder det på dansk?","Was heißt das auf Dänisch?",2,"8",0],["smage, -te, -t","schmecken",2,"10",0],["lækkert","lecker",2,"10",0],["kedeligt","langweilig; hier: fade",2,"10",0],["Hvordan smager din kaffe?","Wie schmeckt dein Kaffee?",2,"11",0],["din / dit","dein, deine",2,"11",0],["tjener, -en, -e","Kellner/in",2,"12",0],["kommer hen til bordet","kommt an den Tisch",2,"12",0],["bord, -et, -e","Tisch",2,"12",0],["til kaffen","zum Kaffee",2,"12",0],["cola, -en, -er","Cola",2,"12",0],["roastbeef, -en, –","Roastbeef",2,"12",0],["få, fik, fået","bekommen",2,"12",0],["om et øjeblik","gleich („in einem Augenblick“)",2,"12",0],["øjeblik, -ket, -ke","Augenblick",2,"12",0],["anden, andet, andre","andere/r/s",2,"12",0],["bestilling, -en, -er","Bestellung",2,"12",0],["Hvem skal have kaffen?","Wer bekommt den Kaffee?",2,"12",0],["hvem","wer",2,"12",0],["Den er til mig.","Den bekomme ich. („Der ist für mich“)",2,"12",0],["senere","später",2,"12",0],["rigtig godt","wirklich gut / richtig klasse",2,"12",0],["smage, -te, -t","hier: probieren",2,"12",0],["Det var en skam.","Schade! („Das war schade.“)",2,"12",0],["Ja, det var det.","Ja.",2,"12",0],["Hvor vil I gå hen?","Wohin wollt ihr gehen?",2,"13",0],["kun","nur",2,"13",0],["ristet, ristede","geröstet",2,"Værd at læse",1],["med det hele","„mit allem“",2,"Værd at læse",1],["passagererne","die Passagiere",2,"Værd at læse",1],["stillet","gestillt",2,"Værd at læse",1],["deres sult","ihren Hunger",2,"Værd at læse",1],["på mange måder","auf viele Arten",2,"Værd at læse",1],["når","wenn",2,"Værd at læse",1],["lufthavn","Flughafen",2,"Værd at læse",1],["nu","jetzt",2,"Værd at læse",1],["en ægte pølsemand","ein echter „Wurstmann“",2,"Værd at læse",1],["pølsevogn","„Wurstwagen“",2,"Værd at læse",1],["som","hier: wie",2,"Værd at læse",1],["står","steht",2,"Værd at læse",1],["måske","vielleicht",2,"Værd at læse",1],["umiddelbart","unmittelbar",2,"Værd at læse",1],["forventer","erwartet",2,"Værd at læse",1],["imidlertid","hier: jedoch",2,"Værd at læse",1],["efterspurgt","nachgefragt",2,"Værd at læse",1],["muligheden for …","die Möglichkeit zu …",2,"Værd at læse",1],["derfor","darum",2,"Værd at læse",1],["i samarbejde","in Zusammenarbeit",2,"Værd at læse",1],["samtidig","gleichzeitig",2,"Værd at læse",1],["Jeg står op klokken syv.","Ich stehe um sieben Uhr auf.",3,"Einstieg",0],["stå op","aufstehen",3,"Einstieg",0],["stå, stod, stået","stehen",3,"Einstieg",0],["op","auf, hinauf",3,"Einstieg",0],["klokke, -n, -r","Uhr",3,"Einstieg",0],["hverdag, -en, -e","Alltag",3,"1",0],["være på arbejde","auf / bei / in der Arbeit sein",3,"1",0],["arbejde, -t, -r","Arbeit",3,"1",0],["tage brusebad","duschen („ein Brausebad nehmen“)",3,"1",0],["tage, tog, taget","nehmen",3,"1",0],["brusebad, -et, -e","Dusche",3,"1",0],["sove, sov, sovet","schlafen",3,"1",0],["morgenmad, -en","Frühstück",3,"1",0],["købe ind","einkaufen",3,"1",0],["købe, købte, købt","kaufen",3,"1",0],["gå i seng","ins Bett gehen",3,"1",0],["seng, -en, -e","Bett",3,"1",0],["avis, -en, -er","Zeitung",3,"1",0],["først","zuerst",3,"1",0],["derefter","danach",3,"1",0],["så","dann",3,"1",0],["mandag, -en, -e","Montag",3,"1",0],["tirsdag, -en, -e","Dienstag",3,"1",0],["onsdag, -en, -e","Mittwoch",3,"1",0],["torsdag, -en, -e","Donnerstag",3,"1",0],["fredag, -en, -e","Freitag",3,"1",0],["lærer, -en, -e","Lehrer/in",3,"3",0],["om morgenen","morgens",3,"3",0],["morgen, -en, -er","Morgen",3,"3",0],["tage på arbejde","zur Arbeit gehen / fahren",3,"3",0],["til","hier: bis",3,"3",0],["ca. (= cirka)","zirka",3,"3",0],["om eftermiddagen","nachmittags",3,"3",0],["eftermiddag, -en, -e","Nachmittag",3,"3",0],["sin, sit, sine","sein/e/en, ihr/e/n",3,"3",0],["dyrke sport","Sport treiben",3,"3",0],["dyrke, -ede, -et","hier: (be)treiben",3,"3",0],["sport, -en","Sport",3,"3",0],["sen, -t, -e","spät",3,"3",0],["håndværker, -en, -e","Handwerker/in",3,"3",0],["holde pause","Pause machen",3,"3",0],["holde, holdt, holdt","halten",3,"3",0],["frokostpause, -n, -r","Mittagspause",3,"3",0],["efter","nach",3,"3",0],["hjem","nach Hause",3,"3",0],["om aftenen","abends",3,"3",0],["aften, -en, -er","Abend",3,"3",0],["bog, -en, bøger","Buch",3,"3",0],["tidlig, -t, -e","früh",3,"3",0],["om formiddagen","vormittags",3,"3",0],["formiddag, -en, -e","Vormittag",3,"3",0],["Hvordan ser din dag ud?","Wie sieht dein Tag aus?",3,"4",0],["Hvem er det?","Wer ist das?",3,"5",0],["pensionist, -en, -er","Rentner/in",3,"5",0],["landmand","Landwirt/in, Bauer / Bäuerin",3,"5",0],["taxachauffør, -en, -er","Taxifahrer/in",3,"5",0],["journalist, -en, -er","Journalist/in",3,"5",0],["kvart, -en, -er","Viertel",3,"6",0],["over","hier: nach",3,"6",0],["minut, -tet, -ter","Minute",3,"6",0],["i","hier: vor",3,"6",0],["halv","halb",3,"6",0],["for eksempel","zum Beispiel",3,"6",0],["Hvad er klokken?","Wie spät ist es? („Was ist die Uhr?“)",3,"7",0],["hvornår","wann",3,"8",0],["Jeg står aldrig tidligt op.","Ich stehe nie früh auf.",3,"9",0],["aldrig","nie, niemals",3,"9",0],["tit","oft",3,"9",0],["altid","immer",3,"9",0],["somme tider","manchmal",3,"9",0],["næsten","fast",3,"9",0],["banko","Bingo",3,"10",0],["i weekenden","am Wochenende",3,"11",0],["weekend, -en, -er","Wochenende",3,"11",0],["arbejde, -ede, -et","arbeiten",3,"11",0],["have, -n, -r","Garten",3,"11",0],["løbe, løb, løbet","laufen, joggen",3,"11",0],["gæst, -en, -er","Besuch, Gast",3,"11",0],["i biografen","ins Kino",3,"11",0],["biograf, -en, -er","Kino",3,"11",0],["på restaurant","ins Restaurant",3,"11",0],["restaurant, -en, -er","Restaurant",3,"11",0],["ser mine venner","treffe meine Freunde",3,"11",0],["spille kort","Karten spielen",3,"11",0],["kort, -et, –","(Spiel-)Karte",3,"11",0],["slappe af, -ede, -et","sich entspannen, ausruhen",3,"11",0],["bedre","besser, hier: lieber",3,"12",0],["bedst","am besten, hier: am liebsten",3,"12",0],["lørdag, -en, -e","Samstag",3,"12",0],["søndag, -en, -e","Sonntag",3,"12",0],["Det synes jeg ikke.","Das finde ich nicht.",3,"13",0],["synes, syntes, syntes","meinen, finden, scheinen",3,"13",0],["dejlig, -t, -e","schön, herrlich",3,"13",0],["tage","hier: fahren",3,"13",0],["jo","ja, doch",3,"13",0],["god, -t, -e","gut",3,"13",0],["idé, -en, -er","Idee",3,"13",0],["på stranden","am Strand",3,"13",0],["ude","draußen",3,"13",0],["natur, -en","Natur",3,"13",0],["Vesterhav, -et","Nordsee („Westmeer“)",3,"13",0],["længe","lange",3,"13",0],["når","wenn",3,"13",0],["altså","hier: also wirklich",3,"13",0],["sidde, sad, siddet","sitzen",3,"13",0],["ved","bei, an",3,"13",0],["brændeovn, -en, -e","Kaminofen",3,"13",0],["bare","bloß, nur",3,"13",0],["blive","hier: bleiben",3,"13",0],["hjemme","zu Hause",3,"13",0],["måske","vielleicht",3,"13",0],["rejse, -te, -t","reisen",3,"13",0],["tro, -ede, -et","glauben, vermuten",3,"13",0],["Kom godt hjem.","Komm / Kommen Sie gut nach Hause.",3,"14",0],["Tak i lige måde.","Danke, gleichfalls.",3,"14",0],["optimal, -t, -e","optimal",3,"15",0],["Skoler i Danmark","Schulen in Dänemark",3,"Værd at læse",1],["kostskole","Internat",3,"Værd at læse",1],["senest","spätestens",3,"Værd at læse",1],["værelseskammerat","Mitbewohner auf dem Zimmer",3,"Værd at læse",1],["rydde op","aufräumen",3,"Værd at læse",1],["på jeres værelse","auf euren Zimmern",3,"Værd at læse",1],["møder","hier: erscheinen",3,"Værd at læse",1],["første undervisningstime","erste Unterrichtsstunde",3,"Værd at læse",1],["nogle","einige",3,"Værd at læse",1],["fortælletime","Erzählstunde",3,"Værd at læse",1],["mødes","sich treffen",3,"Værd at læse",1],["fællessamling","Versammlung",3,"Værd at læse",1],["der er","es gibt",3,"Værd at læse",1],["fællesspisning","gemeinsames Essen",3,"Værd at læse",1],["her","hier",3,"Værd at læse",1],["hvis","falls, wenn",3,"Værd at læse",1],["brev","Brief",3,"Værd at læse",1],["hygge sig","es sich gemütlich machen",3,"Værd at læse",1],["igen","wieder, erneut",3,"Værd at læse",1],["undervisning","Unterricht",3,"Værd at læse",1],["lektier","Hausaufgabe",3,"Værd at læse",1],["fritime","Freistunde",3,"Værd at læse",1],["aftensmad","Abendbrot",3,"Værd at læse",1],["valgfag","Wahlfach",3,"Værd at læse",1],["linjefag","Fach einer gewählten Spezialisierung",3,"Værd at læse",1],["udefra","von außerhalb",3,"Værd at læse",1],["elever","Schüler",3,"Værd at læse",1],["hver","jede/r",3,"Værd at læse",1],["gør lidt rent","ein bisschen sauber machen",3,"Værd at læse",1],["inden","bevor",3,"Værd at læse",1],["i deres hus","in ihrem Haus",3,"Værd at læse",1],["lyset","das Licht",3,"Værd at læse",1],["slukket","ausgeschaltet",3,"Værd at læse",1],["rundstykke, -t, -r","Brötchen",4,"Einstieg",0],["Indkøb til morgenmad","Einkauf für das Frühstück",4,"1",0],["indkøb, -et, –","Einkauf",4,"1",0],["smør, -ret","Butter",4,"1",0],["mælk, -en","Milch",4,"1",0],["marmelade, -n, -r","Marmelade",4,"1",0],["appelsin, -en, -er","Orange",4,"1",0],["tomat, -en, -er","Tomate",4,"1",0],["mysli, -en, -er","Müsli",4,"1",0],["brød, -et, –","Brot",4,"1",0],["agurk, -en, -er","Gurke",4,"1",0],["æble, -t, -r","Apfel",4,"1",0],["Hvad betyder fløde på tysk?","Was bedeutet „fløde“ auf Deutsch?",4,"1",0],["betyde, betød, betydet","bedeuten",4,"1",0],["Det ved jeg ikke.","Das weiß ich nicht.",4,"1",0],["vide, vidste, vidst","wissen",4,"1",0],["jeg plejer at spise …","ich esse meistens … („ich pflege … zu essen“)",4,"2",0],["pleje, -ede, -et","pflegen, gewohnt sein",4,"2",0],["handle, -ede, -et","handeln, einkaufen",4,"3",0],["i en specialforretning","in einem Spezialgeschäft",4,"3",0],["forretning, -en, -er","Geschäft",4,"3",0],["hos bageren","beim Bäcker",4,"3",0],["hos","bei",4,"3",0],["hos grønthandleren","beim Gemüsehändler",4,"3",0],["hos slagteren","beim Schlachter",4,"3",0],["hos købmanden","beim Kaufmann („Tante-Emma-Laden“)",4,"3",0],["i supermarkedet","im Supermarkt",4,"3",0],["supermarked, -et, -er","Supermarkt",4,"3",0],["i helsekostforretningen","im Bioladen",4,"3",0],["på grønttorvet","auf dem (Gemüse-)Markt",4,"3",0],["indkøbsseddel, -en, -sedler","Einkaufszettel",4,"3",0],["kød, -et","Fleisch",4,"3",0],["kalkun, -en, -er","Pute",4,"3",0],["evtl. = eventuel","eventuell",4,"3",0],["flæskesteg, -en, -e","Schweinebraten",4,"3",0],["pålæg, -get, –","Aufschnitt, Brotbelag",4,"3",0],["leverpostej, -en, -er","Leberpastete",4,"3",0],["flødeost, -en, -e","Rahmkäse",4,"3",0],["fløde, -n","Sahne",4,"3",0],["frugt, -en, -er","Obst",4,"3",0],["pære, -n, -r","Birne",4,"3",0],["banan, -en, -er","Banane",4,"3",0],["vindrue, -n, -r","Weintraube",4,"3",0],["grøn(t)sag, -en, -er","Gemüse",4,"3",0],["løg, -et, –","Zwiebel",4,"3",0],["ært, -en, -er","Erbse",4,"3",0],["bønne, -n, -r","Bohne",4,"3",0],["kartoffel, -en / -flen, kartofler","Kartoffel",4,"3",0],["sukker, -et, -kre","Zucker",4,"3",0],["mel, -et","Mehl",4,"3",0],["ris, -en, –","Reis",4,"3",0],["pasta, -en, -er","Pasta",4,"3",0],["fisk, -en, –","Fisch",4,"3",0],["sild, -en, –","Hering",4,"3",0],["Hvad mangler Dorte og Bo?","Was fehlt Dorte und Bo?",4,"4",0],["mangle, -ede, -et","fehlen",4,"4",0],["ellers","sonst (noch)",4,"4",0],["Hvad har vi brug for?","Was brauchen wir?",4,"4",0],["have brug for","brauchen, benötigen",4,"4",0],["At gætte indkøbslister","Einkaufslisten erraten",4,"5",0],["pakke, -n, -r","Paket, Packung",4,"6",0],["tebrev, -et, -e","Teebeutel",4,"6",0],["mellemlagret","mittelalt (Käse)",4,"6",0],["havregryn","Haferflocken",4,"6",0],["majs, -en, –","Mais",4,"6",0],["skinkesalat, -en, -er","Schinkensalat",4,"6",0],["champignon, -en, -er","Champignon",4,"6",0],["bakke, -n, -r","hier: Schale",4,"6",0],["pose, -n, -r","Tüte",4,"6",0],["dåse, -n, -r","Dose",4,"6",0],["kasse, -n, -r","Kasten",4,"6",0],["flaske, -n, -r","Flasche",4,"6",0],["bæger, -et, -e / bægre","Becher",4,"6",0],["gram, -met, –","Gramm",4,"6",0],["kilo, -et, –","Kilo",4,"6",0],["liter, -en, –","Liter",4,"6",0],["hvor mange","wie viele",4,"7",0],["mange","viele",4,"7",0],["hvor meget","wie viel",4,"7",0],["meget","hier: viel",4,"7",0],["nogle","einige (hier im Sinne von: überhaupt welche)",4,"7",0],["grønthandler, -en, -e","Gemüsehändler/in",4,"8",0],["Hvad skulle det være?","Was darf es sein?",4,"8",0],["Ellers andet?","Sonst noch etwas?",4,"8",0],["Var der ellers andet?","Darf es noch etwas sein?",4,"8",0],["selvfølgelig","selbstverständlich",4,"8",0],["hvad slags","welche Sorte, was für ein",4,"8",0],["slags, -en, –","Art, Sorte",4,"8",0],["Så gerne.","Ja, gern.",4,"8",0],["se ud, så, set","aussehen",4,"8",0],["Ja, tak.","Ja, bitte. / Ja, gerne.",4,"8",0],["frisk, –, -e","frisch",4,"8",0],["avocado, -en, -er","Avocado",4,"8",0],["bundt, -et, -er","Bund",4,"8",0],["persille, -n","Petersilie",4,"8",0],["Det var det hele.","Das ist alles. („Das war das Ganze“)",4,"8",0],["øre, -n, –","Öre (Währungseinheit)",4,"8",0],["tilbage","zurück",4,"8",0],["spise til middag","zu Mittag / zu Abend essen (warme Mahlzeit)",4,"11",0],["middag, -en, -e","warme Hauptmahlzeit",4,"11",0],["lasagne, -n, -r","Lasagne",4,"11",0],["tomatsovs, -en, -er / -e","Tomatensoße",4,"11",0],["sovs, -en, -er / -e","Soße",4,"11",0],["lammekotelet, -ten, -ter","Lammkotelett",4,"11",0],["spinat, -en","Spinat",4,"11",0],["frikadelle, -n, -r","Frikadelle",4,"11",0],["brun sovs","braune Soße",4,"11",0],["hakket kød","Hackfleisch",4,"11",0],["Det skal jeg nok.","Das mache ich.",4,"11",0],["Prøv lige at se.","Schau mal. („Versuch mal zu schauen.“)",4,"11",0],["på tilbud","im Angebot",4,"11",0],["tilbud, -(d)et, –","Angebot",4,"11",0],["billig, -t, -e","billig, preiswert",4,"11",0],["egentlig","eigentlich",4,"11",0],["på vejen","auf dem Weg",4,"11",0],["vej, -en, -e","Weg",4,"11",0],["dyr, -t, -e","teuer",4,"12",0],["rimelig, -t, -e","angemessen",4,"12",0],["lidt for kedeligt","etwas zu langweilig",4,"13",0],["for","hier: zu",4,"13",0],["lyde, lød, lydt","klingen",4,"13",0],["kartoffelgratin, -en, -er","Kartoffelgratin",4,"13",0],["laksefilet, -en, -er","Lachsfilet",4,"13",0],["rødkål, -en, –","Rotkohl",4,"13",0],["græsk","griechisch",4,"13",0],["at spise sundt","gesunde Ernährung („gesund essen“)",4,"Værd at læse",1],["De 10 kostråd","Die 10 Ernährungstipps",4,"Værd at læse",1],["varieret","abwechslungsreich",4,"Værd at læse",1],["ikke for meget","nicht zu viel",4,"Værd at læse",1],["mere","mehr",4,"Værd at læse",1],["i alt","insgesamt",4,"Værd at læse",1],["vælg","wähl",4,"Værd at læse",1],["mindst","mindestens",4,"Værd at læse",1],["magert","mageres",4,"Værd at læse",1],["mejeriprodukter","Milchprodukte",4,"Værd at læse",1],["skummetmælk","Magermilch",4,"Værd at læse",1],["kærnemælk","Buttermilch",4,"Værd at læse",1],["mættet","gesättigt",4,"Værd at læse",1],["fedt","Fett",4,"Værd at læse",1],["planteolie","Pflanzenöl",4,"Værd at læse",1],["flydende","flüssige",4,"Værd at læse",1],["blød","weich",4,"Værd at læse",1],["salt","Salz",4,"Værd at læse",1],["i stedet for","anstatt",4,"Værd at læse",1],["Marsbar","Mars-Riegel",4,"Værd at læse",1],["lakrids","Lakritze",4,"Værd at læse",1],["snitte","Schnitte",4,"Værd at læse",1],["Hvad skal du lave i weekenden?","Was machst du nächstes Wochenende?",5,"Einstieg",0],["i weekenden","hier: nächstes Wochenende",5,"Einstieg",0],["ugeplan, -en, -er","Wochenplan",5,"1",0],["uge, -n, -r","Woche",5,"1",0],["plan, -en, -er","Plan",5,"1",0],["besøge, -te, -t","besuchen",5,"1",0],["mor, -en, mødre","Mutter",5,"1",0],["far, -en, fædre","Vater",5,"1",0],["for","für",5,"1",0],["ham","ihn / ihm",5,"1",0],["ringe til, -ede, -et","anrufen",5,"1",0],["grille, -ede, -et","grillen",5,"1",0],["på mandag","nächsten Montag",5,"2",0],["ikke noget særligt","nichts Besonderes",5,"3",0],["noget særligt","etwas Besonderes",5,"3",0],["i næste uge","nächste Woche",5,"3",0],["i morgen","morgen",5,"3",0],["i overmorgen","übermorgen",5,"3",0],["om torsdagen","donnerstags",5,"3",0],["Ja, mon ikke.","Ja, und ob.",5,"3",0],["nogenlunde","einigermaßen",5,"3",0],["have travlt","viel zu tun haben, im Stress sein",5,"3",0],["travl, -t, -e","geschäftig, beschäftigt, emsig",5,"3",0],["arbejde over","Überstunden machen",5,"3",0],["ferie, -n, -r","Urlaub",5,"3",0],["ud at rejse","verreisen",5,"3",0],["cykeltur, -en, -e","Fahrradtour",5,"3",0],["male, -ede, -et","malen, streichen",5,"3",0],["stue, -n, -r","Wohnzimmer",5,"3",0],["Det har jeg villet gøre i lang tid.","Das habe ich schon lange vor.",5,"3",0],["dag, -en, -e","Tag",5,"3",0],["lappe, -ede, -et","flicken",5,"3",0],["cykel, -klen, -kler","Fahrrad",5,"3",0],["pakke, -ede, -et","packen",5,"3",0],["og sådan noget","und so etwas",5,"3",0],["nok","hier: vermutlich",5,"3",0],["hver","jede/r/n",5,"3",0],["glæde sig til noget","sich auf etwas freuen",5,"3",0],["glæde sig, -ede, -et","sich freuen",5,"3",0],["mødes","sich treffen",5,"3",0],["ringes ved","sich anrufen → „Wir telefonieren.“",5,"3",0],["om to uger","in zwei Wochen",5,"3",0],["Vi snakkes ved!","Wir bleiben in Kontakt!, Bis bald!",5,"3",0],["snakke, -ede, -et","sprechen, reden",5,"3",0],["God fornøjelse!","Viel Spaß!",5,"3",0],["makker, -en, -e","Partner/in",5,"4",0],["i teatret","ins Theater",5,"6",0],["teater, teatret, teatre","Theater",5,"6",0],["på værtshus","in die Kneipe",5,"6",0],["værtshus, -et, -e","Kneipe",5,"6",0],["til koncert","in ein Konzert",5,"6",0],["koncert, -en, -er","Konzert",5,"6",0],["til fest","auf ein Fest",5,"7",0],["på diskotek","in die Diskothek",5,"7",0],["diskotek, -et, -er","Diskothek",5,"7",0],["på indkøb","zum Einkaufen",5,"7",0],["på museum","ins Museum",5,"7",0],["museum, museet, museer","Museum",5,"7",0],["i byen","in die Stadt",5,"7",0],["by, -en, -er","Stadt",5,"7",0],["i skoven","in den Wald",5,"7",0],["skov, -en, -e","Wald",5,"7",0],["i operaen","in die Oper",5,"7",0],["opera, -en, -er","Oper",5,"7",0],["i haven","in den Garten",5,"7",0],["til dansk","zum Dänisch(kurs)",5,"7",0],["til fødselsdag","zum Geburtstag",5,"7",0],["fødselsdag, -en, -e","Geburtstag",5,"7",0],["time, -n, -r","Stunde",5,"8",0],["desværre","leider",5,"8",0],["træt, –, -te","müde",5,"8",0],["gang, -en, -e","Mal",5,"8",0],["Skål!","Prost!",5,"8",0],["aftale, -en, -er","Verabredung",5,"9",0],["telefon, -en, -er","Telefon",5,"9",0],["ringe, -ede, -et","klingeln",5,"9",0],["der","hier: da",5,"9",0],["Der skal jeg ikke noget.","Da habe ich nichts vor.",5,"9",0],["Hvad tid?","Um wieviel Uhr?",5,"9",0],["tid, -en, -er","Zeit",5,"9",0],["ud at spise","Essen gehen",5,"9",0],["Nå ja, det er også rigtigt.","Ach ja, das stimmt.",5,"9",0],["ved 20-tiden","so gegen acht",5,"9",0],["fantastisk, –, -e","phantastisch",5,"9",0],["være heldig med noget","Glück haben",5,"9",0],["vejr, -et, –","Wetter",5,"9",0],["I næste uge går der en dansk film i biografen.","Nächste Woche läuft ein dänischer Film im Kino.",5,"10",0],["gå","hier: laufen (in Bezug auf Filme)",5,"10",0],["film, -en, –","Film",5,"10",0],["undskyld","Entschuldigung",5,"10",0],["forstå, forstod, forstået","verstehen",5,"10",0],["Vil du godt tale lidt langsommere?","Würdest du bitte etwas langsamer sprechen?",5,"10",0],["interesse, -n, -r","Interesse",5,"11",0],["være interesseret i noget","an etwas interessiert sein / sich für etwas interessieren",5,"11",0],["amerikansk","amerikanisch",5,"11",0],["dogmefilm","Dogmafilm",5,"11",0],["kunst, -en, -er","Kunst",5,"11",0],["politik, -ken, -ker","Politik",5,"11",0],["musik, -ken","Musik",5,"11",0],["litteratur, -en, -er","Literatur",5,"11",0],["historie, -n, -r","Geschichte",5,"11",0],["Det gider jeg ikke.","Dazu habe ich keine Lust.",5,"12",0],["gide, gad, gidet","mögen",5,"12",0],["hellere","lieber",5,"12",0],["optage","aufnehmen",5,"12",0],["lige","gerade, eben, gleich",5,"12",0],["kigge, -ede, -et","schauen",5,"12",0],["udstilling, -en, -er","Ausstellung",5,"12",0],["spændende","hier: interessant",5,"12",0],["have lyst til noget","Lust zu etwas haben",5,"12",0],["lyst, -en, -er","Lust",5,"12",0],["at","dass",5,"12",0],["spørge, spurgte, spurgt","fragen",5,"12",0],["før","bevor",5,"12",0],["helst","am liebsten",5,"12",0],["Må jeg godt låne din kuglepen?","Kannst du mir deinen Kugelschreiber leihen? („Darf ich bitte deinen Kugelschreiber leihen?“)",5,"12",0],["måtte (Präsens: må), måtte, måttet","dürfen, müssen",5,"12",0],["låne, -te, -t","leihen",5,"12",0],["kuglepen, -nen, -ne","Kugelschreiber",5,"12",0],["interessant, –, -e","interessant",5,"13",0],["sjov, -t, -e","lustig, spaßig",5,"13",0],["fælles","gemeinsam",5,"14",0],["Italiensk for begyndere","Italienisch für Anfänger",5,"Værd at læse",1],["Idioterne","Idioten („Die Idioten“)",5,"Værd at læse",1],["Elsker dig for evigt","„Liebe dich für immer“",5,"Værd at læse",1],["Et rigtigt menneske","Ein echter Mensch",5,"Værd at læse",1],["Mifunes sidste sang","Mifune („Mifunes letztes Lied“)",5,"Værd at læse",1],["En kærlighedshistorie","Kira („Eine Liebesgeschichte“)",5,"Værd at læse",1],["kyskhedsløftet","das Keuschheitsgebot",5,"Værd at læse",1],["love","versprechen",5,"Værd at læse",1],["underkaste","unterwerfen",5,"Værd at læse",1],["regelsæt","Regeln",5,"Værd at læse",1],["optagelserne","die Aufnahmen",5,"Værd at læse",1],["foregå","stattfinden, sich ereignen",5,"Værd at læse",1],["må ikke tilføres","dürfen nicht hinzugefügt werden",5,"Værd at læse",1],["nødvendig","notwendig",5,"Værd at læse",1],["lyden","der Ton",5,"Værd at læse",1],["adskilt fra billedet","getrennt vom Bild",5,"Værd at læse",1],["omvendt","umgekehrt",5,"Værd at læse",1],["med mindre","es sei denn",5,"Værd at læse",1],["optagestedet","der Aufnahmeort",5,"Værd at læse",1],["båret","getragen",5,"Værd at læse",1],["opnås","erreicht werden, erzielt werden",5,"Værd at læse",1],["hånden","die Hand",5,"Værd at læse",1],["tilladt","erlaubt",5,"Værd at læse",1],["farvefilm","Farbfilm",5,"Værd at læse",1],["lyssætning","Beleuchtung",5,"Værd at læse",1],["våben","Waffen",5,"Værd at læse",1],["i sidste uge","letzte Woche",6,"Einstieg",0],["i går","gestern",6,"1",0],["bare","hier: einfach",6,"1",0],["være i godt humør","gute Laune haben",6,"1",0],["gå galt","schief gehen",6,"1",0],["helt","hier: total",6,"1",0],["starte, -ede, -et","anfangen",6,"1",0],["der er / der var","es gibt / es gab",6,"1",0],["kold, -t, -e","kalt",6,"1",0],["vand, -et, -e","Wasser (Stoff)",6,"1",0],["uden","ohne",6,"1",0],["morgensur, -t, -e","„Morgenmuffel“",6,"1",0],["dårlig, -t, -e","schlecht",6,"1",0],["punkteret, –, -ede","platt / geplatzt",6,"1",0],["køre, -te, -t","fahren",6,"1",0],["bus, -sen, -ser","Bus",6,"1",0],["i stedet for","stattdessen",6,"1",0],["komme for sent","zu spät kommen",6,"1",0],["hel, -t, -e","ganz, voll",6,"1",0],["endelig","endlich",6,"1",0],["igen","wieder",6,"1",0],["færdig, -t, -e","fertig",6,"1",0],["da","als",6,"1",0],["begynde, -te, -t","beginnen, anfangen",6,"1",0],["glemme, glemte, glemt","vergessen",6,"1",0],["ovn, -en, -e","Ofen",6,"1",0],["resultat, -et, -er","Resultat",6,"1",0],["brænde på, -te, -t","anbrennen",6,"1",0],["beslutte, -ede, -et","beschließen",6,"1",0],["bestille, -te, -t","bestellen",6,"1",0],["pizza, -en, -er","Pizza",6,"1",0],["alligevel","trotzdem, dennoch",6,"1",0],["hyggelig, -t, -e","gemütlich",6,"1",0],["en hel del","eine ganze Menge",6,"1",0],["vaske op, -ede, -et","abwaschen",6,"4",0],["høre, -te, -t","hören",6,"4",0],["radio, -en, -er","Radio",6,"4",0],["for tre dage siden","vor drei Tagen",6,"5",0],["for … siden","vor (Zeitangabe)",6,"5",0],["måned, -en, -er","Monat",6,"5",0],["i eftermiddags","heute Nachmittag (Vergangenheit)",6,"5",0],["i forgårs","vorgestern",6,"5",0],["i går aftes","gestern Abend",6,"5",0],["i morges","heute Morgen (Vergangenheit)",6,"5",0],["sidste","letzte",6,"5",0],["nu","jetzt",6,"5",0],["tidspunkt, -et, -er","Zeitpunkt",6,"6",0],["sidst","zuletzt",6,"6",0],["sove over sig","verschlafen",6,"6",0],["skrive, skrev, skrevet","schreiben",6,"6",0],["email, -en, -s","E-Mail",6,"6",0],["brev, -et, -e","Brief",6,"6",0],["gøre rent","sauber machen",6,"6",0],["i tirsdags","letzten Dienstag",6,"7",0],["bagefter","hinterher, nachher",6,"7",0],["fordi","weil",6,"7",0],["hvorfor","warum",6,"8",0],["Det gør ikke noget.","Das macht nichts.",6,"8",0],["hjertelig, -t, -e","herzlich",6,"10",0],["tillykke","Glückwunsch",6,"10",0],["barnedåb, -en","Kindstaufe",6,"10",0],["bryllup, -pet, -per","Hochzeit",6,"10",0],["tusind, -et, -er / –","Tausend",6,"10",0],["konfirmation, -en, -er","Konfirmation",6,"11",0],["bil, -en, -er","Auto",6,"11",0],["sommerhus, -et, -e","Ferienhaus",6,"11",0],["Kære","Liebe/r (in Briefanreden)",6,"11",0],["håbe, -ede, -et","hoffen",6,"11",0],["kærlig, -t, -e","herzlich, lieb",6,"11",0],["hilsen, hils(e)nen, hils(e)ner","Gruß",6,"11",0],["forældre","Eltern",6,"12",0],["holde sølvbryllup","Silberhochzeit feiern",6,"12",0],["menneske, -t, -r","Mensch",6,"12",0],["hans","sein/e/en",6,"12",0],["søskende","Geschwister",6,"12",0],["nabo, -en, -er","Nachbar/in",6,"12",0],["bekendt, -en, -e","Bekannte/r",6,"12",0],["allerede","schon, bereits",6,"12",0],["sølvbryllupspar, -ret, –","Silberhochzeitspaar",6,"12",0],["vække, -ede, -et","wecken",6,"12",0],["sang, -en, -e","Lied, hier: Gesang",6,"12",0],["holde fest","feiern",6,"12",0],["på en kro","in einem (Dorf)wirtshaus",6,"12",0],["ret","ziemlich",6,"12",0],["lang tid","lange",6,"12",0],["som","hier: die, welche (Relativpronomen)",6,"12",0],["tale, -n, -r","Rede",6,"12",0],["ind i mellem","zwischendurch",6,"12",0],["synge, sang, sunget","singen",6,"12",0],["nat, -ten, nætter","Nacht",6,"12",0],["dansker, -en, -e","Dänin / Däne",6,"12",0],["være god til noget","etwas gut können",6,"12",0],["gentage","wiederholen",6,"12",0],["kongelig","königlich",6,"Værd at læse",1],["brudevalsen","der Brautwalzer",6,"Værd at læse",1],["sted","Ort, Stelle",6,"Værd at læse",1],["kongeskibet","das königliche Schiff",6,"Værd at læse",1],["der","Relativpronomen: die, sonst: dort",6,"Værd at læse",1],["vielsen","die Trauung",6,"Værd at læse",1],["tydeligt rørt","deutlich gerührt",6,"Værd at læse",1],["ved alteret","am Altar",6,"Værd at læse",1],["karettur","Kutschfahrt",6,"Værd at læse",1],["igennem","durch",6,"Værd at læse",1],["gader","Straßen",6,"Værd at læse",1],["omkring","etwa",6,"Værd at læse",1],["hylde","huldigen",6,"Værd at læse",1],["både … og","sowohl … als auch",6,"Værd at læse",1],["flag","Flagge, Fahne",6,"Værd at læse",1],["kom i gang","hier: beginnen",6,"Værd at læse",1],["en smule forsinket","etwas verspätet",6,"Værd at læse",1],["bød velkommen","hieß willkommen",6,"Værd at læse",1],["taget","das Dach",6,"Værd at læse",1],["lette","sich heben",6,"Værd at læse",1],["sammenlignede","verglich",6,"Værd at læse",1],["mødet","das Treffen, die Begegnung",6,"Værd at læse",1],["kærlighed","Liebe",6,"Værd at læse",1],["ord","Worte",6,"Værd at læse",1],["tårerne","die Tränen",6,"Værd at læse",1],["kinder","Wangen / Backen",6,"Værd at læse",1],["ifølge …","… zufolge / laut …",6,"Værd at læse",1],["inden","vor",6,"Værd at læse",1],["nåede","schafften",6,"Værd at læse",1],["smil på læberne","Lächeln auf den Lippen",6,"Værd at læse",1],["mens","während",6,"Værd at læse",1],["klappede","klatschten",6,"Værd at læse",1],["fyrværkeri","Feuerwerk",6,"Værd at læse",1],["tur, -en, -e","hier: Reise",7,"Einstieg",0],["hotelferie","Hotelurlaub",7,"1",0],["storby, -en, -er","Großstadt",7,"1",0],["charterferie","Pauschalreise",7,"1",0],["sommerhusferie","Ferienhausurlaub",7,"1",0],["aktiv, -t, -e","aktiv",7,"1",0],["barn, -et, børn","Kind",7,"1",0],["deres","ihr/e/en",7,"1",0],["forskellig, -t, -e","unterschiedlich, verschieden",7,"1",0],["udenfor","draußen",7,"1",0],["bade, -ede, -et","baden",7,"1",0],["holde ferie","Urlaub machen",7,"1",0],["tage på shoppingtur","Einkaufsbummel machen, shoppen",7,"1",0],["forfærdelig, -t, -e","entsetzlich, furchtbar",7,"2",0],["trænge til noget, -te, -t","etwas brauchen",7,"2",0],["ligge, lå, ligget","liegen",7,"2",0],["kombinere, -ede, -et","verbinden, kombinieren",7,"2",0],["regne, -ede, -et","regnen",7,"2",0],["hele tiden","die ganze Zeit",7,"2",0],["ikke særlig","nicht besonders",7,"2",0],["alligevel","hier: sowieso",7,"2",0],["for varmt","zu warm",7,"2",0],["op til","bis zu",7,"2",0],["40-graders varme","40 Grad Hitze",7,"2",0],["grad, -en, -er","Grad",7,"2",0],["varme, -n","Wärme, Hitze",7,"2",0],["dernede","da / dort unten",7,"2",0],["Det er længe siden.","Das / Es ist lange her.",7,"2",0],["jazzfestival, -en, -er","Jazzfestival",7,"2",0],["endnu","noch",7,"2",0],["anden","zweite",7,"2",0],["leje, -ede, -et","mieten",7,"2",0],["om","über",7,"2",0],["snart","bald",7,"2",0],["overstå","überstehen",7,"2",0],["over","über",7,"3",0],["hundrede, -t, -r","Hundert",7,"3",0],["bestille, -te, -t","hier: buchen",7,"4",0],["hotelværelse, -t, -r","Hotelzimmer",7,"4",0],["enkeltværelse, -t, -r","Einzelzimmer",7,"4",0],["dobbeltværelse, -t, -r","Doppelzimmer",7,"4",0],["morgenbuffet, -en, -er","Frühstücksbüfett",7,"4",0],["hotel, -let, -ler","Hotel",7,"4",0],["egen, eget, egne","eigen",7,"4",0],["bad, -et, -e","Bad",7,"4",0],["Der er du heldig.","Da haben Sie / hast du Glück.",7,"4",0],["ledig, -t, -e","frei, unbesetzt",7,"4",0],["værelse, -t, -r","Zimmer",7,"4",0],["periode, -n, -r","Zeitraum",7,"4",0],["Vil du ikke godt sende mig …?","Würdest du mir bitte … schicken?",7,"4",0],["sende, -te, -t","schicken",7,"4",0],["brochure, -n, -r","Broschüre",7,"4",0],["information, -en, -er","Information",7,"4",0],["facilitet, -en, -er","Einrichtung, Ausstattung",7,"4",0],["pris, -en, -er","Preis",7,"4",0],["Må jeg bede om …?","Darf ich um … bitten?",7,"4",0],["bede, bad, bedt","bitten",7,"4",0],["adresse, -n, -r","Adresse",7,"4",0],["få fat i noget","hier: etwas verstehen, mitkriegen",7,"4",0],["gade, -n, -r","Straße",7,"4",0],["Det var så lidt.","Dafür nicht. / Keine Ursache. („Das war so wenig.“)",7,"4",0],["fin, -t, -e","fein, gut, prima",7,"6",0],["nr. = nummer, numret, numre","Nummer",7,"6",0],["soverum, -met, –","Schlafraum",7,"6",0],["soveplads, -en, -er","Schlafplatz",7,"6",0],["køkken, -et, -er","Küche",7,"6",0],["opvaskemaskine, -n, -r","Geschirrspülmaschine",7,"6",0],["vaskemaskine, -n, -r","Waschmaschine",7,"6",0],["køleskab, -et, -er","Kühlschrank",7,"6",0],["mikro(bølge)ovn, -en, -e","Mikrowelle",7,"6",0],["bageovn, -en, -e","Backofen",7,"6",0],["kaffemaskine, -n, -r","Kaffeemaschine",7,"6",0],["parabol, -en / -et, -er","Parabol",7,"6",0],["sauna, -en, -er","Sauna",7,"6",0],["solarium, -riet, -rier","Solarium",7,"6",0],["internet, -tet","Internet",7,"6",0],["overdækket terrasse, -n, -r","überdachte Terrasse",7,"6",0],["afstand, -en, -e","Abstand, Entfernung",7,"6",0],["købmand","Kaufmann",7,"6",0],["cykeludlejning, -en, -er","Fahrradverleih",7,"6",0],["golfbane, -n, -r","Golfplatz",7,"6",0],["barneseng, -en, -e","Kinderbett",7,"6",0],["husdyr, -et, –","Haustier",7,"6",0],["tillade, tillod, tilladt","erlauben, gestatten, zulassen",7,"6",0],["swimmingpool, -en, -s","Schwimmbecken",7,"6",0],["høj, -t, -e","hoch, groß",7,"6",0],["barnestol, -en, -e","Kinderstuhl",7,"6",0],["udsigt over havet","Meeresblick, Aussicht aufs Meer",7,"6",0],["udsigt, -en, -er","Aussicht",7,"6",0],["hav, -et","Meer, die See",7,"6",0],["legeplads, -en, -er","Spielplatz",7,"6",0],["havegrill, -en, -er","(Garten-)Grill",7,"6",0],["video, -en, -er","Video",7,"6",0],["svømmehal, -len, -ler","Schwimmhalle",7,"6",0],["pejs, -en, -e","Kamin",7,"6",0],["vigtig, -t, -e","wichtig",7,"7",0],["hvor langt","wie weit",7,"7",0],["i nærheden","in der Nähe",7,"7",0],["område, -t, -r","Gebiet, Bereich, Gelände",7,"9",0],["spørgsmål, -et, –","Frage",7,"9",0],["om","ob",7,"9",0],["På forhånd tak.","Vielen Dank im Voraus.",7,"9",0],["venlig, -t, -e","freundlich",7,"9",0],["Hils derhjemme!","Grüß zu Hause!",7,"10",0],["hilse, -te, -t","grüßen",7,"10",0],["færge, -n, -r","Fähre",7,"11",0],["fly, -et, –","Flugzeug",7,"11",0],["taxa, -en, -er","Taxi",7,"11",0],["tog, -et, -e","Zug",7,"11",0],["skifte, -ede, -et","umsteigen",7,"12",0],["enkeltbillet","Fahrkarte (eine Fahrt)",7,"12",0],["returbillet","Hin- und Rückfahrkarte",7,"12",0],["billet, -ten, -ter","Fahrkarte, Eintrittskarte",7,"12",0],["afgå","abfahren",7,"12",0],["undervejs","unterwegs",7,"12",0],["udskrive, -skrev, -skrevet","drucken",7,"12",0],["rejseplan, -en, -er","Reiseplan",7,"12",0],["ankomst, -en, -er","Ankunft",7,"12",0],["afgang, -en, -e","Abfahrt",7,"12",0],["spor, -et, –","Gleis",7,"12",0],["lige ud","geradeaus",7,"13",0],["til højre","nach rechts",7,"13",0],["højre","rechts",7,"13",0],["til venstre","nach links",7,"13",0],["venstre","links",7,"13",0],["spørge om vej","nach dem Weg fragen",7,"14",0],["turistinformation, -en, -er","Fremdenverkehrsinformation",7,"14",0],["der / dér","dort",7,"14",0],["sige, sagde, sagt","sagen",7,"14",0],["langt","weit",7,"14",0],["tage, tog, taget","hier: dauern",7,"14",0],["tier, -en, -e","Zehner (Buslinie)",7,"14",0],["lige","genau",7,"14",0],["foran","vor",7,"14",0],["hjælp, -en, –","Hilfe",7,"14",0],["station, -en, -er","Bahnhof, Station",7,"14",0],["hovedbanegård, -en, -e","Hauptbahnhof",7,"14",0],["parkeringsplads, -en, -er","Parkplatz",7,"14",0],["God ferie!","Schönen Urlaub!",7,"15",0],["hvis","wenn, falls",7,"Værd at læse",1],["sprog","Sprache",7,"Værd at læse",1],["benytte","benutzen",7,"Værd at læse",1],["blade","Zeitschriften",7,"Værd at læse",1],["udover","außer",7,"Værd at læse",1],["lette","leichte",7,"Værd at læse",1],["både … og","sowohl … als auch",7,"Værd at læse",1],["voksne","Erwachsene",7,"Værd at læse",1],["masser af oplevelser","viele Erlebnisse",7,"Værd at læse",1],["for alle aldre","für alle Altersstufen",7,"Værd at læse",1],["lånerkort","Bibliotheksausweis",7,"Værd at læse",1],["hente","holen, hier: runterladen",7,"Værd at læse",1],["tilmeldingsblanketten","das Anmeldeformular",7,"Værd at læse",1],["måder","Arten",7,"Værd at læse",1],["udlånssteder","Ausleihorte",7,"Værd at læse",1],["på landet","auf dem Land",7,"Værd at læse",1],["besøg","Besuch",7,"Værd at læse",1],["udenfor","außerhalb",7,"Værd at læse",1],["øvrige","übrigen",7,"Værd at læse",1],["pakkelåner","Fernentleiher („Paketentleiher“)",7,"Værd at læse",1],["søster, -en, søstre","Schwester",8,"1",0],["her","hier",8,"1",0],["boule","Boule",8,"1",0],["samle, -ede, -et","sammeln",8,"1",0],["sten, -en, -e","Stein",8,"1",0],["rav, -et","Bernstein",8,"1",0],["møde, -te, -t","treffen",8,"1",0],["på deres alder","in ihrem Alter",8,"1",0],["alder, -en, aldre","Alter",8,"1",0],["lege, -ede, -et","spielen",8,"1",0],["svær, -t, -e","schwierig",8,"1",0],["overtale nogen til noget","jemanden zu etwas überreden",8,"1",0],["overtale","überreden",8,"1",0],["cykle rundt","mit dem Fahrrad herumfahren",8,"1",0],["rundt","um … herum, umher",8,"1",0],["nogensinde","jemals",8,"1",0],["idyllisk, –, -e","idyllisch",8,"1",0],["gammel, -t, gamle","alt",8,"1",0],["smuk, -t, -ke","schön, hübsch",8,"1",0],["tage billeder","fotografieren",8,"1",0],["billede, -t, -r","Bild, Foto",8,"1",0],["mere","mehr",8,"1",0],["derhjemme","zu Hause",8,"1",0],["busrejse, -n, -r","Busreise",8,"2",0],["rejse, -n, -r","Reise",8,"2",0],["campingferie","Campingurlaub",8,"2",0],["tage på Interrail","eine Interrailtour machen",8,"2",0],["gennem","durch",8,"2",0],["tage solbad","sich sonnen",8,"2",0],["solbad, -et, -e","Sonnenbad",8,"2",0],["ligge i telt","zelten",8,"2",0],["telt, -et, -e","Zelt",8,"2",0],["jeres","euer, eure/n",8,"3",0],["strandferie","Strandurlaub",8,"3",0],["landskab, -et, -er","Landschaft",8,"3",0],["henne","hin (statisch)",8,"4",0],["nord for","nördlich von",8,"5",0],["øst for","östlich von",8,"5",0],["syd for","südlich von",8,"5",0],["vest for","westlich von",8,"5",0],["bestemt, –, -e","bestimmt",8,"6",0],["fortid, -en, -er","Vergangenheit",8,"6",0],["ubestemt, –, -e","unbestimmt",8,"6",0],["år, -et, –","Jahr",8,"6",0],["stå på ski","skilaufen",8,"7",0],["bondegård, -en, -e","Bauernhof",8,"7",0],["sydfynsk øhav","Dänische Südsee",8,"7",0],["Atlanterhavet","der Atlantik",8,"7",0],["den lille havfrue","die kleine Meerjungfrau",8,"7",0],["hvor længe","wie lange",8,"7",0],["hvad for en, hvad for et, hvad for nogen","welches, welcher, welche („was für ein“)",8,"7",0],["vendespil, -let, –","Memory",8,"8",0],["Man kunne tro, I holdt ferie forskellige steder.","Man könnte glauben, dass ihr an unterschiedlichen Orten Urlaub gemacht habt.",8,"9",0],["sted, -et, -er","Ort, Stelle",8,"9",0],["blandet","gemischt",8,"9",0],["blande, -ede, -et","mischen",8,"9",0],["ting, -en, –","Ding, Sache",8,"9",0],["flot, –, -te","schick, toll, großartig",8,"9",0],["bykerne, -n, -r","Stadtkern",8,"9",0],["badestrand, -en, -e","Badestrand",8,"9",0],["alt for mange","viel zu viele",8,"9",0],["turist, -en, -er","Tourist",8,"9",0],["skuffet, –, -ede","enttäuscht",8,"9",0],["slem, -t, -me","schlimm, übel, böse",8,"9",0],["i begyndelsen","am Anfang",8,"9",0],["begyndelse, -n, -r","Beginn, Anfang",8,"9",0],["arkitektur, -en, -er","Architektur",8,"9",0],["selv","selbst",8,"9",0],["gågade, -n, -r","Fußgängerzone",8,"9",0],["butik, -ken, -ker","Laden, Geschäft",8,"9",0],["solskinsvejr, -et","Sonnenschein",8,"9",0],["frem for alt","vor allem",8,"9",0],["klippe, -n, -r","Fels, Klippe",8,"9",0],["imponerende","imposant",8,"9",0],["båd, -en, -e","Boot",8,"9",0],["nyde, nød, nydt","genießen",8,"9",0],["mod","gegen, nach, hier: auf",8,"9",0],["i orden","in Ordnung",8,"9",0],["godt nok","zwar",8,"9",0],["sød, -t, -e","süß, lieb, nett, reizend",8,"9",0],["skøn, -t, -ne","schön, herrlich",8,"10",0],["grunde","Gründe",8,"Værd at læse",1],["kendt","bekannt",8,"Værd at læse",1],["fordelt","verteilt",8,"Værd at læse",1],["øen","die Insel",8,"Værd at læse",1],["ønskes","gewünscht wird",8,"Værd at læse",1],["plantet","gepflanzt",8,"Værd at læse",1],["dyreliv","Tierleben",8,"Værd at læse",1],["små","kleine",8,"Værd at læse",1],["skovsøer","Waldseen",8,"Værd at læse",1],["moser","Moore",8,"Værd at læse",1],["røgede","geräucherte",8,"Værd at læse",1],["kommer man ikke uden om","kommt man nicht drum herum",8,"Værd at læse",1],["røgerier","Räuchereien",8,"Værd at læse",1],["bygningsværker","Bauwerke",8,"Værd at læse",1],["1600-tallet","17. Jahrhundert",8,"Værd at læse",1],["borgen","die Burg",8,"Værd at læse",1],["opgivet","aufgegeben",8,"Værd at læse",1],["hentede","holte",8,"Værd at læse",1],["byggematerialer","Baumaterialien",8,"Værd at læse",1],["advokat, -en, -er","Rechtsanwalt / -anwältin",9,"1",0],["salgsassistent, -en, -er","Verkäufer/in",9,"1",0],["hjemmegående","Hausfrau / -mann",9,"1",0],["kok, -ken, -ke","Koch / Köchin",9,"1",0],["kontorassistent, -en, -er","Büroangestellte/r",9,"1",0],["læge, -n, -r","Arzt / Ärztin",9,"1",0],["sygeplejerske, -n, -r","Krankenschwester (Berufsbezeichnung auch für Männer)",9,"1",0],["arbejdsløs","Arbeitslose/r",9,"1",0],["buschauffør, -en, -er","Busfahrer/in",9,"1",0],["mekaniker, -en, -e","Mechaniker/in",9,"1",0],["IT-ingeniør, -en, -er","Informatiker/in",9,"1",0],["politibetjent, -en, -e","Polizist/in",9,"1",0],["studerende","Studierende/r",9,"1",0],["revisor, -en, -er","Buchprüfer/in, Revisor/in",9,"1",0],["tale i telefon","telefonieren",9,"2",0],["på et hospital","in einem Krankenhaus",9,"2",0],["hospital, -et, -er","Krankenhaus",9,"2",0],["tegne, -ede, -et","zeichnen, hier: entwerfen",9,"2",0],["sælge, solgte, solgt","verkaufen",9,"2",0],["reparere, -ede, -et","reparieren",9,"2",0],["søge, -te, -t","suchen",9,"2",0],["læse, -te, -t","hier: studieren",9,"2",0],["på universitetet","an der Universität",9,"2",0],["universitet, -et, -er","Universität",9,"2",0],["undervise, -te, -t","unterrichten",9,"2",0],["udvikle, -ede, -et","entwickeln",9,"2",0],["program, -met, -mer","Programm",9,"2",0],["rapport, -en, -er","Bericht",9,"2",0],["i en bank","in einer Bank",9,"2",0],["bank, -en, -er","Bank",9,"2",0],["i en butik","in einem Geschäft / Laden",9,"2",0],["i en forretning","in einem Geschäft / Laden",9,"2",0],["i et firma","in einer Firma",9,"2",0],["firma, -et, -er","Firma",9,"2",0],["på en fabrik","in einer Fabrik",9,"2",0],["fabrik, -ken, -ker","Fabrik",9,"2",0],["på et værksted","in einer Werkstatt",9,"2",0],["værksted, -et, -er","Werkstatt",9,"2",0],["på en skole","in einer Schule",9,"2",0],["skole, -n, -r","Schule",9,"2",0],["politi, -et","Polizei",9,"2",0],["opgave, -n, -r","Aufgabe",9,"2",0],["fastansat, -en, -te","Festangestellte/r",9,"3",0],["arkitekt, -en, -er","Architekt/in",9,"3",0],["grafiker, -en, -e","Grafiker/in",9,"3",0],["installatør, -en, -er","Installateur/in",9,"3",0],["kort, –, -e","kurz",9,"3",0],["uddannelse, -n, -r","Ausbildung",9,"3",0],["mellemlang, -t, -e","mittellang",9,"3",0],["lang, -t, -e","lang",9,"3",0],["freelancer, -en, -e","Freiberufler/in",9,"3",0],["selvstændig, -t, -e","selbständig",9,"3",0],["deltidsjob, -bet, –","Teilzeitarbeit",9,"3",0],["fleksibel, -t, fleksible","flexibel",9,"3",0],["fast, –, -e","fest",9,"3",0],["alene","alleine",9,"3",0],["skiftende","wechselnd",9,"3",0],["gartner, -en, -e","Gärtner/in",9,"3",0],["udendørs","im Freien",9,"3",0],["regnvejr, -et, –","Regenwetter",9,"3",0],["gætte, -ede, -et","(er)raten",9,"4",0],["virksomhed, -en, -er","Firma, Unternehmen",9,"5",0],["fremstille, -ede, -et","herstellen",9,"5",0],["legetøj, -et","Spielzeug",9,"5",0],["producere, -ede, -et","produzieren",9,"5",0],["fjernsyn, -et, –","Fernseher",9,"5",0],["sko, -en, –","Schuh",9,"5",0],["mejeriprodukter","Milchprodukte",9,"5",0],["produkt, -et, -er","Produkt",9,"5",0],["levere, -ede, -et","liefern",9,"5",0],["kommunikationsteknologi, -en, -er","Kommunikationstechnologie",9,"5",0],["medarbejder, -en, -e","Mitarbeiter/in",9,"6",0],["produktionsafdeling","Produktionsabteilung",9,"6",0],["afdeling, -en, -er","Abteilung",9,"6",0],["administrerende direktør","verwaltende/r Direktor/in",9,"6",0],["regnskabsafdeling, -en, -er","Buchhaltung",9,"6",0],["produktionschef, -en, -er","Produktionsleiter/in",9,"6",0],["indkøbsassistent, -en, -er","Einkaufsmitarbeiter/in",9,"6",0],["salgsafdeling","Verkaufsabteilung",9,"6",0],["marketing(s)assistent, -en, -er","Marketingmitarbeiter/in",9,"6",0],["lagerchef, -en, -er","Lagerleiter/in",9,"6",0],["personalekonsulent, -en, -er","Personalberater/in",9,"6",0],["reklame, -n, -r","Reklame, Werbung",9,"6",0],["råvare, -n, -r","Rohstoff",9,"6",0],["kontrollere, -ede, -et","kontrollieren",9,"6",0],["regnskab, -et, -er","Buchführung, Rechenschaft",9,"6",0],["lede, -ede / -te, ledt","leiten",9,"6",0],["være ansvarlig for noget","für etwas verantwortlich sein",9,"6",0],["produktion, -en, -er","Produktion",9,"6",0],["administrativ, -t, -e","Verwaltungs-…",9,"6",0],["organisere, -ede, -et","organisieren",9,"6",0],["lager, -et, lag(e)re","Lager",9,"6",0],["juniorsælger, -en, -e","Juniorverkäufer/in",9,"7",0],["stilling, -en, -er","Stellung, Stelle, Position",9,"7",0],["marketing(s)afdeling","Marketingabteilung",9,"7",0],["på besøg","zu Besuch",9,"8",0],["besøg, -et, –","Besuch",9,"8",0],["flytte, -ede, -et","umziehen",9,"8",0],["herovre","hier (drüben)",9,"8",0],["personaleafdeling","Personalabteilung",9,"8",0],["stadigvæk","immer noch",9,"8",0],["være glad for noget","sich über etwas freuen, etwas gerne haben",9,"8",0],["projekt, -et, -er","Projekt",9,"8",0],["afvekslende","abwechslungsreich",9,"8",0],["indenfor","innerhalb",9,"8",0],["reklamebranche, -n, -r","Werbebranche",9,"8",0],["ansøgning, -en, -er","Bewerbung",9,"8",0],["være træt af noget","etwas überdrüssig / müde sein",9,"8",0],["jobsamtale, -n, -r","Vorstellungsgespräch",9,"8",0],["Hav det godt!","Mach's gut!",9,"8",0],["hvor tit","wie oft",9,"10",0],["privat, –, -e","privat",9,"10",0],["mobiltelefon, -en, -er","Handy, Mobiltelefon",9,"10",0],["smartphone, -n, -s","Smartphone",9,"10",0],["bruge, -te, -t","benutzen",9,"10",0],["træffe, traf, truffet","treffen, hier: kann ich sprechen",9,"11",0],["hjælpe, hjalp, hjulpet","helfen",9,"11",0],["stille om, -ede, -et","umstellen, verbinden",9,"11",0],["optaget","besetzt",9,"11",0],["vente, -ede, -et","warten",9,"11",0],["til møde","in einer Besprechung",9,"12",0],["møde, -t, -r","Besprechung, Sitzung",9,"12",0],["lige nu","gerade jetzt",9,"12",0],["på en konference","auf einer Konferenz",9,"12",0],["konference, -n, -r","Konferenz",9,"12",0],["give, gav, givet","geben",9,"13",0],["besked, -en, -er","Mitteilung, Bescheid",9,"13",0],["haste, -ede, -et","eilen",9,"13",0],["få fat i nogen","jemanden erreichen",9,"13",0],["sige noget om noget","etwas über etwas sagen",9,"13",0],["hurtig, -t, -e","schnell",9,"13",0],["mulig, -t, -e","möglich",9,"13",0],["lægge, lagde, lagt","legen, hier: hinterlassen",9,"13",0],["Velbekomme.","Gern geschehen.",9,"13",0],["CV","Lebenslauf, Curriculum vitae",9,"Værd at læse",1],["født","geboren",9,"Værd at læse",1],["erhverserfaring","Berufserfahrung, beruflicher Hintergrund",9,"Værd at læse",1],["elev","Schüler",9,"Værd at læse",1],["ansvar","Verantwortung",9,"Værd at læse",1],["værnepligt","Wehrdienst",9,"Værd at læse",1],["flydende","fließend",9,"Værd at læse",1],["skrift","Schrift",9,"Værd at læse",1],["kendskab","Kenntnisse",9,"Værd at læse",1],["lilleputholdet","das Kinderfußballteam",9,"Værd at læse",1],["jul, -en, -e","Weihnachten",10,"1",0],["julepynt, -en, -er","Weihnachtsschmuck",10,"1",0],["julehjerte, -t, -r","Weihnachtsherz",10,"1",0],["julestjerne, -n, -r","Weihnachtsstern",10,"1",0],["juletræ, -et, -er","Weihnachtsbaum",10,"1",0],["kræmmerhus, -et, -e","spitze Tüte (dänischer Weihnachtsschmuck)",10,"1",0],["nisse, -n, -r","Kobold, Wichtel",10,"1",0],["glædelig jul","frohe Weihnachten",10,"2",1],["i tiden op til jul","Vorweihnachtszeit",10,"2",1],["i forretningerne","in den Geschäften",10,"2",1],["sild","Hering",10,"2",1],["varm leverpostej","warme Leberpastete",10,"2",1],["retter","Gerichte",10,"2",1],["børnene","die Kinder",10,"2",1],["tænder hver dag et lys","zündet jeden Tag eine Kerze an",10,"2",1],["opdelt","aufgeteilt",10,"2",1],["de sidste ting","die letzten Dinge",10,"2",1],["gløgg","Glühwein",10,"2",1],["holder man familiefest","feiert man Familienfest",10,"2",1],["gås, and eller flæskesteg","Gans, Ente oder Schweinebraten",10,"2",1],["risalamande","Mandelreis",10,"2",1],["gemt","versteckt",10,"2",1],["julemanden med gaverne","der Weihnachtsmann mit den Geschenken",10,"2",1],["helligdage","Feiertage",10,"2",1],["loftet","der Dachboden",10,"3",1],["julegrød","Weihnachtsgrütze",10,"3",1],["er så glad","ist so froh",10,"3",1],["små rotter","kleine Ratten",10,"3",1],["skotter","verstohlen blicken",10,"3",1],["julegodter","Weihnachtsnaschereien",10,"3",1],["truer med sin store ske","droht mit seinem großen Löffel",10,"3",1],["ingen vil jeg dele med","mit niemandem möchte ich teilen",10,"3",1],["svanser","schwänzeln",10,"3",1],["standser","anhalten, stehen bleiben",10,"3",1],["en lille hidsigprop","ein kleiner Hitzkopf",10,"3",1],["med sin krop","mit seinem Körper",10,"3",1],["henter katten","die Katze holen",10,"3",1],["når","wenn",10,"3",1],["bange","ängstlich",10,"3",1],["Må jeg bede om småkagerne?","Darf ich um die Kekse bitten?",10,"3",1],["sankthans","Mittsommer",11,"Einstieg",0],["naboerne","die Nachbarn",11,"1",1],["bonde","Bauer / Bäuerin",11,"1",1],["solen skinnede","die Sonne schien",11,"1",1],["ingen kunne huske","niemand konnte sich erinnern",11,"1",1],["uden regntøj og gummistøvler","ohne Regenzeug und Gummistiefel",11,"1",1],["efterhånden","nach und nach",11,"1",1],["tændte vi bålet","zündeten wir das Lagerfeuer an",11,"1",1],["fløj hylende","flog heulend",11,"1",1],["den signede jul","das gesegnete Weihnachtsfest",11,"3",1],["om våren (poet.)","im Frühjahr",11,"3",1],["mark","Feld, Acker",11,"3",1],["hilsende triller","grüßendes Gezwitscher",11,"3",1],["lov","Gesetz",11,"3",1],["høst","Ernte",11,"3",1],["i lade","in der Scheune",11,"3",1],["hver sky","jede Wolke",11,"3",1],["velsignelsen","Segen",11,"3",1],["kvæget i spand","das Vieh im Geschirr",11,"3",1],["til flittige hænder","für fleißige Hände",11,"3",1],["pløjer og haver og tromler","pflügen und eggen und walzen",11,"3",1],["koen","die Kuh",11,"3",1],["i kløveren gumler","im Klee kauen",11,"3",1],["ungdom","Jugend",11,"3",1],["engen","die Wiese",11,"3",1],["tumler","tummeln, toben",11,"3",1],["sværdet","das Schwert",11,"3",1],["fjende","Feind",11,"3",1],["ufredens ånd","Geist des Unfriedens",11,"3",1],["fædrenes gravhøje","Grabhügel der Vorväter",11,"3",1],["sogn","Gemeinde",11,"3",1],["glædesblus","Freudenflamme",11,"3",1],["tvivlende","zweifelnd",11,"3",1]]}</script>
 <script>
-{
-/* ---------------- data ---------------- */
-const DATA=JSON.parse(document.getElementById('data').textContent);
-const LES=DATA.les, W=DATA.w, N0=W.length;let N=N0;
-const LSH=LES.map(n=>n.startsWith('Lektion ')?n.slice(8):n[0]);
+function noWords(e){console.error('vocab.txt:',e);document.body.className='';
+  document.body.innerHTML=`<div class="wrap" style="padding-top:40px"><h2>Wortliste nicht geladen</h2><p>${location.protocol==='file:'?'Die App lädt ihre Wörter aus vocab.txt. Das geht nur über eine Webadresse, nicht per Doppelklick auf die Datei.':'Bitte die Internetverbindung prüfen. Dein Fortschritt ist noch gespeichert.'}</p><button class="btn pri" onclick="location.reload()">Nochmal versuchen</button></div>`}
+VOCAB.then(start,noWords);
+function start(TXT){
+/* ---------------- data: vocab.txt ---------------- */
+/* W: [Dänisch, Deutsch, Lektion, Abschnitt, nur verstehen], sorted by lesson and section; IDS: the number of each word's ID */
+const LES=[],W=[],IDS=[],BAD=[];
+{const rows=[],seen=new Set(),secs=[];
+TXT.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((line,n)=>{
+  if(!line.trim()||line[0]==='#')return;
+  const [id,da,de,tg='']=line.split('\t').map(x=>x.trim()),tags=tg.split(/\s+/),num=+(/^ld-(\d+)$/.exec(id)||[])[1];
+  const [les,sec]=(tags.find(t=>t.includes('::'))||'').replace(/_/g,' ').split('::');
+  const free=!tags.some(t=>t&&t!=='nur_verstehen'),p=tags.includes('nur_verstehen')?1:0; /* no lesson tag = belongs to no lesson */
+  const err=!num?'ID fehlt oder ist ungültig':seen.has(num)?'ID gibt es schon':!da||!de?'Dänisch oder Deutsch fehlt':!free&&(!les||!sec)?'Lektion::Abschnitt fehlt':'';
+  if(err){BAD.push(`Zeile ${n+1}: ${err}`);return}
+  seen.add(num);if(free){rows.push({num,l:1e9,s:0,w:[da,de,1e9,'',p]});return}
+  let l=LES.indexOf(les);if(l<0){l=LES.push(les)-1;secs.push([])}
+  let s=secs[l].indexOf(sec);if(s<0)s=secs[l].push(sec)-1;
+  rows.push({num,l,s,w:[da,de,l,sec,p]})});
+rows.sort((a,b)=>a.l-b.l||a.s-b.s).forEach(r=>{r.w[2]=Math.min(r.l,LES.length);IDS.push(r.num);W.push(r.w)})}
+/* NL: the last "lesson", for words that belong to none. Own words store it as l:-1. */
+const NL=LES.push('Ohne Lektion')-1,lx=l=>l<0?NL:l;
+if(!W.length){noWords(BAD[0]||'empty');return}
+const N0=W.length;let N=N0;
+const LSH=LES.map((n,l)=>l===NL?'–':n.startsWith('Lektion ')?n.slice(8):n[0]);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -490,15 +551,32 @@ function check(i,input,lang){
 
 /* ---------------- state ---------------- */
 const KEY='gloser-proto-v1';
-const DEF={v:2,w:{},log:{},set:{goal:50,newMax:20,passive:true,auto:false,rate:0.9,slow:0.2,fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:3,u4:7,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],pr:{}};
+const DEF={v:2,w:{},log:{},set:{goal:50,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,slow:0.2,fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
 let S=null;
 const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const dkey=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
 const MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* Progress is stored by position in the word list. S.list says which list that was, so when vocab.txt changes the progress moves along with the IDs.
+   Progress of words that are gone waits in S.off, in case they come back. */
+const packIds=a=>{const r=[];for(const x of a){const l=r[r.length-1];if(l&&x===l[1]+1)l[1]=x;else r.push([x,x])}return r.map(([a,b])=>a===b?a:a+'-'+b).join()};
+const openIds=s=>s.split(',').flatMap(p=>{const [a,b=a]=p.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i)});
+const LIST={ids:packIds(IDS),les:LES.slice(0,NL)},LIST0={ids:'1-1365',les:['Lektion 1','Lektion 2','Lektion 3','Lektion 4','Lektion 5','Lektion 6','Lektion 7','Lektion 8','Lektion 9','Lektion 10','Jul','Sankthans']}; /* LIST0: before vocab.txt */
+function fitList(s){
+  const was=s.list||LIST0;s.list=LIST;if(was.ids===LIST.ids&&was.les.join()===LIST.les.join())return;
+  const old=openIds(was.ids),at=new Map(IDS.map((id,i)=>[id,i])),off=s.off||{};
+  const to=i=>i<old.length?at.get(old[i]):N0+i-old.length;
+  const move=(o,f)=>{const r={};for(const key in o||{}){const [i,t]=key.split(':'),j=to(+i);
+    if(j!==undefined)r[t?j+':'+t:j]=o[key];else if(f)(off[old[i]]=off[old[i]]||{})[f]=o[key]}return r};
+  s.w=move(s.w,'w');s.acc=move(s.acc,'acc');s.hold=move(s.hold,'hold');s.pr=move(s.pr);s.next=(s.next||[]).map(to).filter(j=>j!==undefined);
+  for(const e of Object.values(s.log||{})){if(e.w)e.w=move(e.w);if(e.x)e.x=move(e.x)}
+  for(const id in off){const j=at.get(+id);if(j===undefined)continue;for(const f in off[id])if(!s[f][j])s[f][j]=off[id][f];delete off[id]}
+  if(Object.keys(off).length)s.off=off;else delete s.off;
+  for(const c of s.custom||[])if(c.l>=0)c.l=LIST.les.indexOf(was.les[c.l])
+}
+function save(){S.list=LIST;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  S=Object.assign(structuredClone(DEF),s||{});S.set=Object.assign({},DEF.set,(s&&s.set)||{});
+  S=Object.assign(structuredClone(DEF),s||{});S.set=Object.assign({},DEF.set,(s&&s.set)||{});fitList(S);
 }
 
 /* ---------------- audio ---------------- */
@@ -548,7 +626,16 @@ function say(text,slow,btn){
     /* Langsam: Wort für Wort mit eigenem Tempo (Einstellung, Standard 0.2) und Pausen dazwischen */
     const parts=slow?text.split(/\s+/).filter(Boolean):[text],rate=slow?(S.set.slow||0.2):S.set.rate,gap=slow?Math.round(250+300*(0.6-Math.min(0.6,rate))):0;
     let k=0;const next=()=>{if(seq!==sayN)return;if(k>=parts.length){doneF();return}const u=new SpeechSynthesisUtterance(parts[k++]);u.voice=daVoice;u.lang=daVoice.lang;u.rate=rate;u.onend=()=>setTimeout(next,gap);u.onerror=e=>{if(seq===sayN&&!/^(canceled|interrupted|not-allowed)$/.test(e.error))sayFile(text,slow,seq,doneF);else doneF()};SS.speak(u)};
-    setTimeout(next,30)}catch(e){doneF();toast('Vorlesen ging nicht')}
+    setTimeout(()=>setTimeout(next,Math.max(0,pingEnd-Date.now())),30)}catch(e){doneF();toast('Vorlesen ging nicht')}
+}
+/* Three rising notes for a right answer, made by the browser itself. pingEnd: the voice waits until they are over. */
+let AC=null,pingEnd=0;
+function ping(){if(!S.set.ping)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{});
+    const t0=AC.currentTime+.01;
+    for(const [hz,at,len,vol] of [[392,0,.3,.11],[494,.07,.3,.11],[587,.14,.42,.12]]){const o=AC.createOscillator(),g=AC.createGain(),t=t0+at;o.type='triangle';o.frequency.value=hz;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+len)}
+    pingEnd=Date.now()+400}catch(e){}
 }
 /* ohne Antippen nur, wenn „Automatisch vorlesen“ an ist */
 const autoSay=i=>{if(S.set.auto)say(D[i].spk)};
@@ -568,11 +655,13 @@ const sRecall=(d,s,r,g)=>s*(1+Math.exp(FW[8])*(11-d)*Math.pow(s,-FW[9])*(Math.ex
 const sForget=(d,s,r)=>Math.min(s,FW[11]*Math.pow(d,-FW[12])*(Math.pow(s+1,FW[13])-1)*Math.exp(FW[14]*(1-r)));
 const sShort=(s,g)=>s*Math.exp(FW[17]*(g-3+FW[18]));
 const ivlOf=s=>s/FACTOR*(Math.pow(S.set.dr,1/DECAY)-1);
+/* „Wie gut kennst du das Wort?“ on a new word: 1 okay, 2 gut. If the first answer is right too, it starts with these strengths (Schwer, Gut, Leicht) instead of FW. */
+const KNOWN={1:[0,4.4,11,22],2:[0,11,22,46]}; /* at 95 %: okay 2, 5, 10 days, gut 5, 10, 21 days */
 const newCard=()=>({st:'new',s:0,d:5,last:today(),due:today(),iv:0,reps:0,lapses:0});
 function headStart(p){const s=Math.max(0.3,p.s/2),iv=ivlOf(s);return {st:'rev',s,d:clampD((p.d||5)+1),last:today()-iv,due:today()+1,iv:Math.max(1,Math.round(iv)),reps:0,lapses:0,head:1}}
 function fsrs(tr,g){
   const td=today(),el=td-tr.last;
-  if(tr.st==='new'){tr.s=FW[g-1];tr.d=iD0(g)}
+  if(tr.st==='new'){const k=g>1&&tr.k;tr.s=(k?KNOWN[k]:FW)[g-1];tr.d=iD0(k===2?Math.min(4,g+1):g);delete tr.k}
   else if(el<1){tr.s=Math.max(0.05,sShort(tr.s,g));tr.d=nextD(tr.d,g)}
   else{const r=Rof(el,tr.s);if(g===1){tr.s=sForget(tr.d,tr.s,r);tr.lapses++}else tr.s=sRecall(tr.d,tr.s,r,g);tr.d=nextD(tr.d,g)}
   tr.last=td;tr.reps++;
@@ -592,10 +681,12 @@ function retired(w,t){const r=S.set.ret;return (t==='t1'&&w.t2&&w.t2.st==='rev'&
 function pickDue(i){
   const w=S.w[i],td=today();
   for(const t of ['t1','t3','t2','t4']) if(w[t]&&w[t].st==='rel'&&w[t].due<=td) return t;
-  for(const t of ['t4','t2','t3','t1']){if(t==='t2'&&!audioOK())continue;if(t==='t3'&&!S.set.use3)continue;if(w[t]&&w[t].due<=td&&!retired(w,t))return t}
+  /* one question type per word and round: listening before writing; t1 and t3 last, because the others push them back (CREDIT) */
+  for(const t of ['t2','t4','t3','t1']){if(t==='t2'&&!audioOK())continue;if(t==='t3'&&!S.set.use3)continue;if(w[t]&&w[t].due<=td&&!retired(w,t))return t}
   return null;
 }
-function credit(i,t){const w=S.w[i],tr=w[t];for(const c of CREDIT[t]||[]){const o=w[c];if(o&&o.st==='rev'&&o.due<tr.due)o.due=tr.due}}
+/* Right in a harder type: the easier ones get the same grade, as if they had been asked too. Only Gut and Leicht count; after Schwer or a mistake they stay as they are. */
+function credit(i,t,g){if(g<3)return;const w=S.w[i],tr=w[t];for(const c of CREDIT[t]||[]){const o=w[c];if(!o||o.st!=='rev')continue;fsrs(o,g);if(o.due<tr.due)o.due=tr.due}}
 function asks(i){const w=S.w[i];if(!w)return 0;return w.n!==undefined?w.n:1+['t1','t2','t3','t4'].reduce((s,t)=>s+(w[t]?(w[t].reps??w[t].r??0):0),0)}
 function logAnswer(ok,counted,i,kind){const k=dkey(today());const e=S.log[k]||(S.log[k]={n:0,c:0,a:0});if(e.a===undefined)e.a=e.n;e.a++;if(counted)e.n++;if(ok)e.c++;
   e.k=e.k||{};e.k[kind]=(e.k[kind]||0)+1;e.w=e.w||{};e.w[i]=(e.w[i]||0)+1;if(!counted){e.x=e.x||{};e.x[i]=(e.x[i]||0)+1}
@@ -604,13 +695,24 @@ function logAnswer(ok,counted,i,kind){const k=dkey(today());const e=S.log[k]||(S
 const answersToday=()=>(S.log[dkey(today())]||{n:0}).n;
 function updTgt(a,p){const tg=a+p.rev.length+p.news.length;const e=S.log[dkey(today())];if(e&&e.tg!==tg){e.tg=tg;save()}return tg}
 const newToday=()=>S.nd&&S.nd.d===today()?S.nd.n:0;
-function nextNew(k){const out=[];for(const a of LI)for(const i of a){if(out.length>=k)return out;if(S.w[i])continue;if(D[i].p&&!S.set.passive)continue;out.push(i)}return out}
+/* S.next: the queue („Warteschlange“), in the order the words were added. They come before all other new words. */
+const waiting=()=>(S.next||[]).filter(i=>i<N&&!S.w[i]&&!S.hold[i]&&!isDel(i));
+/* S.hold: paused words {word: day}. They are not asked and not introduced, their progress stays. */
+function setHold(is,on){for(const i of is){if(on)S.hold[i]=today();else delete S.hold[i]}S.next=waiting();save()}
+const PAUSE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>',PLAY='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+const holdBtn=i=>S.hold[i]?'':`<button type="button" class="btn" data-hold="${i}">${PAUSE}Pausieren</button>`;
+const pausedBar=i=>S.hold[i]?`<div class="paused"><span>${PAUSE}Pausiert</span><button type="button" class="btn pri" data-hold="${i}">${PLAY}Weiterlernen</button></div>`:'';
+/* after queueing or pausing: refresh whatever shows the word */
+function touched(){if(selWord!==null&&!$('sheet').hidden)showDetail(selWord);if(tab==='words'){renderSearch();renderWL()}if(tab==='book'){recolor();bkHead()}}
+function setNext(is,on){const q=new Set(waiting());for(const i of is){if(S.w[i])continue;if(on){q.add(i);delete S.hold[i]}else q.delete(i);const e=BK.els[i];if(e)e.classList.toggle('nx',on)}S.next=[...q];save()}
+const nextBtn=i=>{if(S.w[i])return '';const on=waiting().includes(i);return `<button type="button" class="btn${on?' on':''}" data-next="${i}" aria-pressed="${on}">${on?'✓ In der Warteschlange':'In die Warteschlange packen'}</button>`};
+function nextNew(k){const out=waiting().slice(0,k),q=new Set(out);for(const a of LI)for(const i of a){if(out.length>=k)return out;if(S.w[i]||S.hold[i]||q.has(i))continue;if(D[i].p&&!S.set.passive)continue;out.push(i)}return out}
 function plan(extra){
-  for(const i in S.w) unlock(+i);
+  for(const i in S.w)if(!S.hold[i])unlock(+i);
   const rel=[],due=[];
   /* Heute falsch beantwortet = „Nochmal“ (zählt nicht). Von einem früheren Tag liegen geblieben = normal fällig, zählt zum Ziel und kommt zuerst. */
   const td=today();
-  for(const i in S.w){const t=pickDue(+i);if(!t)continue;const tr=S.w[i][t];if(tr.st==='rel'&&tr.last>=td)rel.push({i:+i,t,d:tr.due});else due.push({i:+i,t,d:tr.st==='rel'?-1e9:tr.due})}
+  for(const i in S.w){if(S.hold[i])continue;const t=pickDue(+i);if(!t)continue;const tr=S.w[i][t];if(tr.st==='rel'&&tr.last>=td)rel.push({i:+i,t,d:tr.due});else due.push({i:+i,t,d:tr.st==='rel'?-1e9:tr.due})}
   due.sort((a,b)=>a.d-b.d);
   const budget=extra||Math.max(0,S.set.goal-answersToday());
   const rev=due.slice(0,budget);
@@ -654,7 +756,7 @@ function skH(w){return w&&w.t2&&w.t2.reps>0?eff(w.t2):null}
 function skS(w){if(!w)return null;if(w.t4&&w.t4.reps>0)return eff(w.t4);if(S.set.use3&&w.t3&&w.t3.reps>0)return eff(w.t3);return null}
 const tOf=e=>Math.min(1,Math.log(1+e)/Math.log(31));
 /* Gesamt = Durchschnitt auf der Farbskala; noch nicht gelernte Fähigkeiten zählen als ganz wackelig (0) */
-function strength(i,view){const w=S.w[i],p=D[i].p;
+function strength(i,view){const w=S.w[i],p=D[i].p;if(!w&&S.hold[i])return 'na';
   if(view==='L')return skL(w);
   if(view==='H')return skH(w);
   if(view==='S')return p?'na':skS(w);
@@ -664,7 +766,7 @@ function strength(i,view){const w=S.w[i],p=D[i].p;
 function col(e){if(e===null)return 'var(--new)';if(e==='na')return 'var(--line)';const t=Math.min(1,Math.log(1+e)/Math.log(31));const h=t<.5?t*2*48:48+(t-.5)*2*67,sa=t<.5?68+t*34:85-(t-.5)*70,li=t<.5?50:50-(t-.5)*24;return `hsl(${h.toFixed(0)},${sa.toFixed(0)}%,${li.toFixed(0)}%)`}
 let LI=[],POS=[],GR=[];
 /* Lektion → Wortindizes in Buchreihenfolge; eigene Wörter hängen als Abschnitt „Extra“ am Ende ihrer Lektion */
-function buildLI(){LI=LES.map(()=>[]);for(let i=0;i<N0;i++)LI[W[i][2]].push(i);(S.custom||[]).forEach((c,k)=>{if(!c.del)LI[c.l].push(N0+k)});
+function buildLI(){LI=LES.map(()=>[]);for(let i=0;i<N0;i++)LI[W[i][2]].push(i);(S.custom||[]).forEach((c,k)=>{if(!c.del)LI[lx(c.l)].push(N0+k)});
   POS=[];LI.forEach(a=>a.forEach((i,k)=>POS[i]=k));
   GR=LI.map(a=>{const g=[];a.forEach(i=>{const s=W[i][3];if(!g.length||g[g.length-1].s!==s)g.push({s,is:[]});g[g.length-1].is.push(i)});return g})}
 
@@ -678,13 +780,13 @@ function dayBreakdown(d){
 }
 /* ---------------- views ---------------- */
 function lesStats(li,v){const es=[];for(const i of LI[li]){const e=strength(i,v);if(e!=='na')es.push(e)}return {es,st:es.filter(e=>e!==null).sort((a,b)=>b-a)}}
-const secName=s=>s==='Einstieg'||s==='Værd at læse'?s:s==='Extra'?'Eigene Wörter':'Abschnitt '+s;
+const secName=s=>s==='Einstieg'||s==='Værd at læse'?s:s==='Extra'?'Eigene Wörter':s?'Abschnitt '+s:'Weitere Wörter';
 function openWord(i){selWord=i;showDetail(i);$('sheet').hidden=false;document.querySelectorAll('.k.sel').forEach(b=>b.classList.remove('sel'));const b=BK.els[i];if(b&&b.classList.contains('tile'))b.classList.add('sel');$('sheet').querySelector('.sheetbody').scrollTop=0;autoSay(i)}
 function closeWord(){$('sheet').hidden=true;selWord=null;document.querySelectorAll('.k.sel').forEach(b=>b.classList.remove('sel'))}
 function openLesson(li){closeWord();if(tab!=='book'){BK.needReset=true;showTab('book')}else if(BK.mode==='les')resetBook();scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>openLes(li)))}
 /* ---------------- book stage: Buch → Lektion → Abschnitt ---------------- */
-const BK={built:false,needReset:true,mode:'book',cur:null,focus:null,B:null,L:null,H:400,W:0,SL:[],LB:[],LG:[],els:[],at:[],mv:[]};
-const secShort=s=>s==='Einstieg'?'E':s==='Værd at læse'?'V':s==='Extra'?'+':s;
+const BK={built:false,needReset:true,mode:'book',cur:null,focus:null,B:null,L:null,H:400,W:0,pick:false,SL:[],LB:[],LG:[],els:[],at:[],mv:[]};
+const secShort=s=>s==='Einstieg'?'E':s==='Værd at læse'?'V':s==='Extra'?'+':s||'•';
 const tileText=da=>da.replace(/,\s*-.*$/,'');
 function inkOf(e){if(e===null||e==='na')return 'var(--mut)';const t=Math.min(1,Math.log(1+e)/Math.log(31));return t>.3&&t<.66?'#1b1b1f':'#fff'}
 let _cv=null;function twd(t,f){if(!_cv)_cv=document.createElement('canvas').getContext('2d');_cv.font=f+' '+getComputedStyle(document.body).fontFamily;return _cv.measureText(t).width}
@@ -694,11 +796,11 @@ function ensureEls(){if(!BK.LG.length){BK.LG=LI.map(()=>{const d=document.create
   (S.custom||[]).forEach((c,k)=>{const e=BK.els[N0+k];if(e)e.style.display=c.del?'none':''})}
 function buildStage(){if(BK.built){ensureEls();return}BK.built=true;ensureEls();const fr=document.createDocumentFragment();
   BK.LB=LI.map((_,li)=>{const d=document.createElement('div');d.className='slb blb';d.textContent=LSH[li];fr.appendChild(d);return d});$('stIn').appendChild(fr)}
-function recolor(){for(let i=0;i<N;i++){if(!BK.els[i])continue;const e=strength(i,view),s=BK.els[i].style;s.background=col(e);s.color=inkOf(e)}}
+function recolor(){const nx=new Set(waiting());for(let i=0;i<N;i++){if(!BK.els[i])continue;const e=strength(i,view),s=BK.els[i].style,c=BK.els[i].classList;c.toggle('nx',nx.has(i));c.toggle('st',!!S.w[i]);c.toggle('hold',!!S.hold[i]);s.background=col(e);s.color=inkOf(e)}}
 function stageH(){const st=$('stage'),top=st.getBoundingClientRect().top+scrollY,nav=document.querySelector('nav');return Math.max(300,Math.floor(innerHeight-top-(nav?nav.offsetHeight:0)-8))}
-function bkBook(){setStop();const w=$('stage').clientWidth,pad=2,aw=w-2*pad,hmax=BK.H-STOP-10,CN=LI.map(a=>a.length);let best=null;
-  for(let R=12;R<=160;R++){const u=CN.reduce((a,c)=>a+Math.ceil(c/R),0)+1.25*(CN.length-1),cell=aw/u;if(R*cell<=hmax&&(!best||cell>best.cell+1e-9))best={R,cell}}
-  const {R,cell}=best;let x=pad;const g=CN.map(c=>{const cols=Math.ceil(c/R),o={x0:x,w:cols*cell};x+=cols*cell+cell*1.25;return o});return {R,cell,g,top:STOP,fh:R*cell}}
+function bkBook(){setStop();const w=$('stage').clientWidth,pad=2,aw=w-2*pad,hmax=BK.H-STOP-10,CN=LI.map(a=>a.length),gaps=1.25*(CN.filter(c=>c).length-1);let best=null;
+  for(let R=12;R<=160;R++){const u=CN.reduce((a,c)=>a+Math.ceil(c/R),0)+gaps,cell=aw/u;if(R*cell<=hmax&&(!best||cell>best.cell+1e-9))best={R,cell}}
+  const {R,cell}=best;let x=pad;const g=CN.map(c=>{if(!c)return {x0:-999,w:0};const cols=Math.ceil(c/R),o={x0:x,w:cols*cell};x+=cols*cell+cell*1.25;return o});return {R,cell,g,top:STOP,fh:R*cell}}
 /* Movement: a square gets its final place and size at once and is then only shifted and scaled there with transform.
    That runs on the graphics chip; animating left/top/width/height would redo the layout for every frame. */
 function put(i,x,y,w,h,rad){const o=BK.at[i];if(o&&o[0]===x&&o[1]===y&&o[2]===w&&o[3]===h&&o[4]===rad)return;BK.at[i]=[x,y,w,h,rad];
@@ -717,7 +819,7 @@ function glide(is,delay,place){if(calm.matches){place();return}let o=null;
     if(Math.abs(sx/sy-1)>.05)BK.mv[i].push(e.animate([{borderRadius:`${a[4]/sx}px / ${a[4]/sy}px`},{borderRadius:`${b[4]}px / ${b[4]}px`}],t))})}
 function placeBook(){const B=BK.B=bkBook(),{R,cell,g,top}=B,sz=cell*.78,rad=Math.max(1.5,cell*.22);$('stage').style.height=BK.H+'px';
   LI.forEach((a,li)=>{for(let k=0;k<a.length;k++)put(a[k],g[li].x0+Math.floor(k/R)*cell,top+(k%R)*cell,sz,sz,rad)});
-  BK.LB.forEach((d,li)=>{d.style.left=g[li].x0-4+'px';d.style.width=g[li].w+8-cell*.22+'px'})}
+  BK.LB.forEach((d,li)=>{d.style.display=LI[li].length?'':'none';d.style.left=g[li].x0-4+'px';d.style.width=g[li].w+8-cell*.22+'px'})}
 function bkLes(li,f){setStop();
   const gr=GR[li],w=$('stage').clientWidth,pad=2,aw=w-2*pad,top=STOP,hA=BK.H-top-12,pos={},spans=[];
   if(f===null){const GAP=.7;let best=null;
@@ -747,20 +849,23 @@ function applyLes(how){const li=BK.cur,f=BK.focus,L=BK.L=bkLes(li,f),dl={};
   BK.SL=GR[li].map((g,gi)=>{const sp=L.spans[gi],d=document.createElement('div'),me=gi===f;d.className='slb'+(me?' foc':'');d.textContent=me?secName(g.s):secShort(g.s);const wd=Math.max(sp.x1-sp.x0,14);d.style.left=(me?sp.x0:(sp.x0+sp.x1)/2-wd/2)+'px';d.style.width=wd+'px';if(f!==null&&!me)d.style.display='none';if(how!=='none')d.style.opacity='0';$('stIn').appendChild(d);return d});
   if(how!=='none')requestAnimationFrame(()=>requestAnimationFrame(()=>BK.SL.forEach(d=>{d.style.transitionDelay='.4s';d.style.opacity=''})));
   $('stage').style.height=(f===null?BK.H:Math.max(BK.H,L.maxBot+30))+'px';bkHead()}
-function bkHead(){$('s-book').classList.toggle('bk-les',BK.mode==='les');$('bookBelow').hidden=BK.mode==='les';
+function bkHead(){$('s-book').classList.toggle('bk-les',BK.mode==='les');$('bookBelow').hidden=BK.mode==='les';if(BK.focus===null)BK.pick=false;$('stage').classList.toggle('pick',BK.pick);
   if(BK.mode==='book'){let a=0,s=0;for(let li=0;li<LI.length;li++){const q=lesStats(li,view);a+=q.es.length;s+=q.st.length}$('bkTtl').textContent='Buch';$('bkSub').textContent=`${s}/${a} begonnen`}
-  else{$('bkTtl').textContent=LES[BK.cur];if(BK.focus===null){const q=lesStats(BK.cur,view);$('bkSub').textContent=`${q.st.length}/${q.es.length} begonnen`}else $('bkSub').textContent=''}}
+  else{$('bkTtl').textContent=LES[BK.cur];if(BK.focus===null){const q=lesStats(BK.cur,view);$('bkSub').textContent=`${q.st.length}/${q.es.length} begonnen`}
+    else{const nw=GR[BK.cur][BK.focus].is.filter(i=>!S.w[i]),w=new Set(waiting()),n=nw.filter(i=>w.has(i)).length;if(!nw.length)BK.pick=false;
+      if(BK.pick)$('bkTtl').textContent=`${n} von ${nw.length}`;
+      $('bkSub').innerHTML=!nw.length?'':BK.pick?`<button class="bbtn" data-pickm="${n<nw.length?'all':'none'}">${n<nw.length?'Alle':'Keine'}</button><button class="bbtn pri" data-pickm="off">Fertig</button>`:'<button class="bbtn" data-pickm="on" aria-label="In die Warteschlange packen">+ Warteschlange</button>'}}}
 function openLes(li){closeWord();BK.mode='les';BK.cur=li;BK.focus=null;
   BK.LG.forEach((d,lj)=>d.classList.toggle('gone',lj!==li));applyLes('open')}
-function setFocus(f){closeWord();if(scrollY>0)scrollTo({top:0,behavior:'smooth'});BK.focus=f;applyLes('focus')}
+function setFocus(f){BK.pick=false;closeWord();if(scrollY>0)scrollTo({top:0,behavior:'smooth'});BK.focus=f;applyLes('focus')}
 function bkBack(){if(BK.mode!=='les')return;closeWord();if(BK.focus!==null){setFocus(null);return}
   const li=BK.cur;BK.mode='book';BK.cur=null;BK.SL.forEach(d=>d.remove());BK.SL=[];if(scrollY>0)scrollTo({top:0,behavior:'smooth'});
   BK.LG.forEach(d=>d.classList.remove('gone'));LI[li].forEach(i=>BK.els[i].classList.remove('tile'));
   glide(LI[li],i=>Math.min(260,(LI[li].length-POS[i])*1.8),placeBook);bkHead();renderBelow()}
 function resetBook(){BK.mode='book';BK.cur=null;BK.focus=null;BK.SL.forEach(d=>d.remove());BK.SL=[];const st=$('stage');st.classList.add('noanim');BK.mv.forEach((_,i)=>halt(i));BK.LG.forEach(d=>d.classList.remove('gone'));BK.els.forEach(e=>e.classList.remove('tile','sel'));BK.H=stageH();BK.W=st.clientWidth;placeBook();void st.offsetWidth;st.classList.remove('noanim');bkHead()}
 function renderBelow(){
-  $('lesList').innerHTML=LI.map((l,li)=>{const q=lesStats(li,view);
-    if(!q.es.length)return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(LES[li])}</span><span class="sm mut">nur Lesetexte</span><b>–</b><span class="chev">›</span></div>`;
+  $('lesList').innerHTML=LI.map((l,li)=>{if(!l.length)return '';const q=lesStats(li,view);
+    if(!q.es.length)return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(LES[li])}</span><span class="sm mut">${l.some(i=>S.hold[i])?'pausiert':'nur Lesetexte'}</span><b>–</b><span class="chev">›</span></div>`;
     return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(LES[li])}</span><span class="stk">${q.st.map(e=>`<i style="width:${100/q.es.length}%;background:${col(e)}"></i>`).join('')}</span><b>${q.st.length}/${q.es.length}</b><span class="chev">›</span></div>`}).join('');
 }
 function renderBook(){buildStage();recolor();
@@ -798,35 +903,80 @@ function streakUI(n){const t=tierOf(n),nx=TIERS.find(x=>x.min>n),pv=t?t.min:0;
   $('hNext').innerHTML=nx?`Noch ${nx.min-n} ${nx.min-n===1?'Tag':'Tage'} bis ${fire(nx)} ${nx.n}<div class="sbar"><i style="width:${Math.round((n-pv)/(nx.min-pv)*100)}%"></i></div>`:'Alle Stufen geschafft'}
 /* ---------------- eigene Wörter: hinzufügen, teilen, übernehmen ---------------- */
 const isDel=i=>i>=N0&&!!(S.custom[i-N0]||{}).del;
-function applyCustom(){S.custom=S.custom||[];for(let k=W.length-N0;k<S.custom.length;k++){const c=S.custom[k],w=[c.da,c.de,c.l,'Extra',c.p?1:0],i=W.length;W.push(w);D.push(mkD(w));if(!c.del)idxWord(D[i],i)}N=W.length;buildLI();SR.idx=null}
+function applyCustom(){S.custom=S.custom||[];for(let k=W.length-N0;k<S.custom.length;k++){const c=S.custom[k],w=[c.da,c.de,lx(c.l),'Extra',c.p?1:0],i=W.length;W.push(w);D.push(mkD(w));if(!c.del)idxWord(D[i],i)}N=W.length;buildLI();SR.idx=null}
 function unindex(i){for(const a of D[i].da){DAIDX.get(a)?.delete(i);DAIDX.get(a.replace(/^(at|en|et) /,''))?.delete(i)}for(const a of D[i].de)DEIDX.get(a)?.delete(i)}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function cwExists(da,de){const a=snorm(da),b=snorm(de);for(let i=0;i<N;i++){if(isDel(i))continue;if(snorm(W[i][0])===a&&snorm(W[i][1])===b)return i}return -1}
-function addCustoms(list){let n=0;for(const c of list){if(cwExists(c.da,c.de)>=0)continue;S.custom.push({id:c.id||rid(),da:c.da.trim(),de:c.de.trim(),l:c.l,p:!!c.p,ts:Date.now()});n++}if(n){save();applyCustom();if(BK.built){ensureEls();recolor()}}return n}
-function delCustom(k){const c=S.custom[k];if(!c||c.del)return;c.del=true;const i=N0+k;delete S.w[i];unindex(i);save();buildLI();SR.idx=null;if(BK.built)ensureEls();render();toast(`„${c.da}“ gelöscht`)}
-function defaultLesson(){let m=-1;for(const i in S.w)if(+i<N0)m=Math.max(m,W[i][2]);const lc=[...S.custom].reverse().find(c=>!c.del);return lc&&lc.l>m?lc.l:Math.max(0,m)}
+function addCustoms(list){let n=0;const nx=[];for(const c of list){if(cwExists(c.da,c.de)>=0)continue;S.custom.push({id:c.id||rid(),da:c.da.trim(),de:c.de.trim(),l:c.l,p:!!c.p,ts:Date.now()});if(c.nx)nx.push(N0+S.custom.length-1);n++}if(n){applyCustom();setNext(nx,true);if(BK.built){ensureEls();recolor()}}return n}
+const lesOpts=sel=>LES.map((n,i)=>{const v=i===NL?-1:i;return `<option value="${v}"${v===sel?' selected':''}>${esc(n)}</option>`}).join('');
+function moveCustom(k,l){const i=N0+k;S.custom[k].l=l;W[i][2]=lx(l);save();buildLI();if(BK.els[i]){BK.at[i]=null;BK.LG[W[i][2]].appendChild(BK.els[i])}BK.needReset=true;render();showDetail(i)}
+function delCustom(k){const c=S.custom[k];if(!c||c.del)return;c.del=true;const i=N0+k;delete S.w[i];delete S.hold[i];unindex(i);save();buildLI();SR.idx=null;if(BK.built)ensureEls();render();toast(`„${c.da}“ gelöscht`)}
 function openSheet(html){$('detail').innerHTML=html;$('sheet').hidden=false;$('sheet').querySelector('.sheetbody').scrollTop=0}
 let cwRecent=[];
-function cwAddSheet(){cwRecent=[];const dl=defaultLesson();openSheet(`<div class="shh">Eigenes Wort</div><form class="cwf" id="cwForm"><label>Dänisch<input name="da" required autocomplete="off" autocapitalize="none" spellcheck="false"></label><label>Deutsch<input name="de" required autocomplete="off"></label><label>Lektion<select name="l">${LES.map((n,i)=>`<option value="${i}"${i===dl?' selected':''}>${esc(n)}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" name="p"><span>nur verstehen</span></label><button class="btn pri" type="submit">Hinzufügen</button></form><div class="cwrec" id="cwRec"></div>`);setTimeout(()=>{const f=$('cwForm');if(f)f.elements.da.focus()},60)}
+function cwAddSheet(){cwRecent=[];openSheet(`<div class="shh">Eigenes Wort</div><form class="cwf" id="cwForm"><label>Dänisch<input name="da" required autocomplete="off" autocapitalize="none" spellcheck="false"></label><label>Deutsch<input name="de" required autocomplete="off"></label><label>Lektion<select name="l">${lesOpts(-1)}</select></label><label class="chk"><input type="checkbox" name="p"><span>nur verstehen</span></label><label class="chk"><input type="checkbox" name="x" checked><span>in die Warteschlange packen</span></label><button class="btn pri" type="submit">Hinzufügen</button></form><div class="cwrec" id="cwRec"></div>`);setTimeout(()=>{const f=$('cwForm');if(f)f.elements.da.focus()},60)}
 function b64e(s){const by=new TextEncoder().encode(s);let b='';for(const x of by)b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}
 const cwCode=cs=>'G1.'+b64e(JSON.stringify(cs.map(c=>[c.id,c.da,c.de,c.l,c.p?1:0])));
 function cwDecode(txt){const m=/G1\.([A-Za-z0-9_-]+)/.exec(txt||'');if(!m)return null;try{const a=JSON.parse(b64d(m[1]));if(!Array.isArray(a))return null;
-  return a.filter(x=>Array.isArray(x)&&typeof x[1]==='string'&&typeof x[2]==='string'&&x[1].trim()&&x[2].trim()&&Number.isInteger(x[3])&&x[3]>=0&&x[3]<LES.length).map(x=>({id:String(x[0]||''),da:x[1].slice(0,120),de:x[2].slice(0,160),l:x[3],p:!!x[4]}))}catch(e){return null}}
-let shareText='';
-function cwShareSheet(){const cs=S.custom.filter(c=>!c.del);if(!cs.length){toast('Noch keine eigenen Wörter');return}
-  const url=(/^http/.test(location.protocol)?location.origin+location.pathname+'#':'')+cwCode(cs);shareText=`Dänisch – ${cs.length} eigene ${cs.length===1?'Wort':'Wörter'}:\n${cs.map(c=>`• ${c.da} – ${c.de} (${LES[c.l]})`).join('\n')}\n\nZum Übernehmen antippen:\n${url}`;
-  openSheet(`<div class="shh">Eigene Wörter teilen</div><textarea class="shta" id="shTxt" readonly>${esc(shareText)}</textarea><div class="tools">${navigator.share?'<button class="btn pri" id="shGo">Teilen …</button>':''}<button class="btn${navigator.share?'':' pri'}" id="shCopy">Kopieren</button></div>`)}
+  return a.filter(x=>Array.isArray(x)&&typeof x[1]==='string'&&typeof x[2]==='string'&&x[1].trim()&&x[2].trim()).map(x=>({id:String(x[0]||''),da:x[1].slice(0,120),de:x[2].slice(0,160),l:Number.isInteger(x[3])&&x[3]>=0&&x[3]<NL?x[3]:-1,p:!!x[4]}))}catch(e){return null}}
+/* Check list for sharing and importing: one box per word, one per lesson, one for all. items: {da,de,l,p,have} */
+function pickHTML(items){const by=new Map();items.forEach((c,n)=>{const l=lx(c.l);if(!by.has(l))by.set(l,[]);by.get(l).push(n)});
+  const head=(g,t)=>`<label class="pk pkh"><input type="checkbox" data-pkg="${g}"><span>${t}</span><small></small></label>`;
+  return head('all','Alle')+[...by].sort((a,b)=>a[0]-b[0]).map(([l,ns])=>(by.size>1?head(l,esc(LES[l])):'')+ns.map(n=>{const c=items[n];return `<label class="pk${c.have?' off':''}"><input type="checkbox" data-pk="${n}" data-in="${l}"${c.have?' disabled':' checked'}><span><b>${esc(c.da)}</b> – ${esc(c.de)}${c.p?' <small>· nur verstehen</small>':''}</span>${c.have?'<small>schon da</small>':''}</label>`}).join('')).join('')}
+const picked=()=>[...document.querySelectorAll('[data-pk]:checked')].map(b=>+b.dataset.pk);
+function pickSync(){document.querySelectorAll('[data-pkg]').forEach(h=>{const g=h.dataset.pkg,bs=[...document.querySelectorAll(g==='all'?'[data-pk]:enabled':`[data-in="${g}"]:enabled`)],n=bs.filter(b=>b.checked).length;
+    h.disabled=!bs.length;h.checked=n>0&&n===bs.length;h.indeterminate=n>0&&n<bs.length;h.parentNode.querySelector('small').textContent=bs.length?`${n} von ${bs.length}`:''});
+  if($('shTxt'))shareSync();const go=$('impWords');if(go){const n=picked().length;go.disabled=!n;go.textContent=n?`${n} ${n===1?'Wort':'Wörter'} übernehmen`:'Nichts ausgewählt'}}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.pkg){document.querySelectorAll(t.dataset.pkg==='all'?'[data-pk]:enabled':`[data-in="${t.dataset.pkg}"]:enabled`).forEach(b=>{b.checked=t.checked});pickSync()}
+  else if(t.dataset.pk)pickSync();else if(t.dataset.wl){const i=+t.dataset.wl;if(t.checked)WL.sel.add(i);else WL.sel.delete(i);wlSync()}else if(t.id==='wlAll'){WL.sel=new Set(t.checked?wlNow:[]);renderWL()}else if(t.id==='wlL'){WL.l=t.value;WL.sel=null;WL.n=40;renderWL()}else if(t.dataset.cwles)moveCustom(+t.dataset.cwles,+t.value)});
+let shareText='',shareItems=[];
+function shareSync(){const cs=picked().map(n=>shareItems[n]),url=(/^http/.test(location.protocol)?location.origin+location.pathname+'#':'')+cwCode(cs);
+  shareText=cs.length?`Dänisch – ${cs.length} ${cs.length===1?'eigenes Wort':'eigene Wörter'}:\n${cs.map(c=>`• ${c.da} – ${c.de}${c.l<0?'':` (${LES[c.l]})`}`).join('\n')}\n\nZum Übernehmen antippen:\n${url}`:'';
+  $('shTxt').value=shareText;for(const id of ['shGo','shCopy'])if($(id))$(id).disabled=!cs.length}
+function cwShareSheet(){shareItems=S.custom.filter(c=>!c.del);if(!shareItems.length){toast('Noch keine eigenen Wörter');return}
+  openSheet(`<div class="shh">Eigene Wörter teilen</div>${pickHTML(shareItems)}<textarea class="shta" id="shTxt" readonly aria-label="Text zum Teilen"></textarea><div class="tools stick">${navigator.share?'<button class="btn pri" id="shGo">Teilen …</button>':''}<button class="btn${navigator.share?'':' pri'}" id="shCopy">Kopieren</button></div>`);pickSync()}
 function cwImpSheet(pref){openSheet(`<div class="shh">Wörter übernehmen</div><textarea class="shta" id="impTxt" style="min-height:90px" placeholder="Link einfügen">${esc(pref||'')}</textarea><div id="impPrev"></div>`);impPreview()}
 let impItems=[];
 function impPreview(){const el=$('impPrev');if(!el)return;const txt=$('impTxt').value.trim(),items=cwDecode(txt);
   if(!txt){el.innerHTML='';impItems=[];return}
   if(!items||!items.length){el.innerHTML='<p class="mut">Kein gültiger Link.</p>';impItems=[];return}
   impItems=items.map(c=>({...c,have:cwExists(c.da,c.de)>=0}));const nn=impItems.filter(c=>!c.have).length;
-  el.innerHTML=impItems.map(c=>`<div class="improw"><span><b>${esc(c.da)}</b> – ${esc(c.de)}<br><small>${esc(LES[c.l])}${c.p?' · nur verstehen':''}</small></span><small class="${c.have?'':'ok'}">${c.have?'schon da':'neu'}</small></div>`).join('')+
-   `<div class="tools" style="margin-top:12px">${nn?`<button class="btn pri" data-impgo>${nn} ${nn===1?'Wort':'Wörter'} übernehmen</button>`:'<span class="mut">Alles schon vorhanden.</span>'}</div>`}
-function renderCW(){const cs=S.custom.map((c,k)=>({c,k})).filter(x=>!x.c.del).reverse();$('cwCount').textContent=cs.length?String(cs.length):'';
-  $('cwList').innerHTML=cs.length?cs.map(({c,k})=>`<div class="cwrow" data-word="${N0+k}"><span><b>${esc(c.da)}</b><small>${esc(c.de)} · ${esc(LES[c.l])}${c.p?' · nur verstehen':''}</small></span><button class="cwdel" data-cwdel="${k}" aria-label="„${esc(c.da)}“ löschen">×</button></div>`).join(''):'<p class="sm mut">Noch keine eigenen Wörter.</p>'}
+  el.innerHTML=pickHTML(impItems)+(nn?'<div class="stick"><label class="chk"><input type="checkbox" id="impNx"><span>in die Warteschlange packen</span></label><button class="btn pri" id="impWords" data-impgo></button></div>':'<p class="mut">Alles schon vorhanden.</p>');pickSync()}
+/* ---------------- Meine Wörter: one list with filters ---------------- */
+const WF=[['learn','Lerne ich'],['next','Als Nächstes dran'],['hold',PAUSE+'Pausiert'],['own','Eigene Wörter']];
+const WL={f:'own',l:'all',n:40,sel:null}; /* filter, lesson, rows shown, selected words (null = not selecting) */
+function dueOf(i){const w=S.w[i];if(!w)return null;const d=['t1','t2','t3','t4'].filter(t=>w[t]&&!retired(w,t)&&(t!=='t2'||audioOK())&&(t!=='t3'||S.set.use3)).map(t=>w[t].due);return d.length?Math.min(...d):null}
+const dueText=i=>{const d=dueOf(i);if(d===null)return '';const n=d-today();return n<=0?'heute':n===1?'morgen':'in '+fmtIv(n).replace(/Tage$/,'Tagen').replace(/Monate$/,'Monaten')};
+function wlGroups(){const g={learn:[],next:nextNew(1e9),hold:[],own:[]}; /* next: the queue, then the rest in the order the app takes them */
+  for(const a of LI)for(const i of a){if(i>=N0)g.own.push(i);
+    if(S.hold[i])g.hold.push(i);else if(S.w[i])g.learn.push(i)}
+  g.own.sort((a,b)=>b-a);const by=(a,b)=>(dueOf(a)??1e9)-(dueOf(b)??1e9);g.learn.sort(by);g.hold.sort((a,b)=>S.hold[b]-S.hold[a]);return g}
+const WHINT={learn:'Noch keine Wörter.',next:'Keine neuen Wörter mehr.',hold:'Nichts pausiert.',own:'Noch keine eigenen Wörter.'};
+const WACT={learn:[['hold',PAUSE+'Pausieren']],next:[['queue','In die Warteschlange'],['hold',PAUSE+'Pausieren']],queued:[['front','Nach vorne'],['unqueue','Herausnehmen'],['hold',PAUSE+'Pausieren']],hold:[['go',PLAY+'Weiterlernen']],own:[['queue','In die Warteschlange'],['hold',PAUSE+'Pausieren']]};
+let wlNow=[];
+function renderWL(){const g=wlGroups(),f=WL.f,is=wlNow=g[f].filter(i=>WL.l==='all'||W[i][2]===+WL.l),sel=WL.sel,q=waiting(),qs=new Set(q),now=new Set(f==='next'?plan().news:[]);if(sel)for(const i of [...sel])if(!is.includes(i))sel.delete(i);
+  $('wlF').innerHTML=WF.map(([k,t])=>`<button data-wf="${k}" aria-pressed="${k===f}"><b>${g[k].length}</b>${t}</button>`).join('');
+  $('wlL').innerHTML='<option value="all">Alle Lektionen</option>'+LES.map((n,l)=>LI[l].length?`<option value="${l}"${String(l)===WL.l?' selected':''}>${esc(n)}</option>`:'').join('');
+  $('wlSel').hidden=!is.length;$('wlSel').textContent=sel?'Fertig':'Auswählen';$('wlSel').classList.toggle('pri',!!sel);
+  $('wlTop').innerHTML=sel?`<label class="pk pkh"><input type="checkbox" id="wlAll"><span>Alle</span><small></small></label>`:
+    f==='own'?'<div class="tools"><button class="btn" data-cw="share">Teilen</button><button class="btn" data-cw="imp">Übernehmen</button></div>':'';
+  const right=i=>f==='own'?(S.hold[i]?'pausiert':S.w[i]?dueText(i):qs.has(i)?'Warteschlange':'kommt noch'):f==='learn'?dueText(i):now.has(i)?'heute':'';
+  /* „Als Nächstes dran“ has two parts: the queue and what follows it */
+  const head=(i,k)=>f!=='next'||k&&qs.has(is[k-1])===qs.has(i)?'':qs.has(i)?`<div class="wlh"><h3>Warteschlange <small>${q.length}</small></h3>${sel?'':`<button class="btn pri" data-act="next">${q.length>NEXTN?`Jetzt ${NEXTN} lernen`:'Jetzt lernen'}</button>`}</div>`:k?'<div class="wlh"><h3>Danach</h3></div>':'';
+  $('wlList').innerHTML=is.length?is.slice(0,WL.n).map((i,k)=>{const [da,de,l]=W[i],txt=`<span><b>${esc(da)}</b><small>${esc(de)}${WL.l==='all'?` · ${esc(LES[l])}`:''}</small></span><small class="when">${right(i)}</small>`;
+      return head(i,k)+(sel?`<label class="wlrow"><input type="checkbox" data-wl="${i}"${sel.has(i)?' checked':''}>${txt}</label>`:
+        `<div class="wlrow" data-word="${i}" role="button" tabindex="0">${S.hold[i]?PAUSE:`<i style="background:${col(strength(i,'all'))}"></i>`}${txt}${f==='next'?(qs.has(i)?`<button class="cwdel" data-nextdel="${i}" aria-label="„${esc(da)}“ aus der Warteschlange nehmen">×</button>`:`<button class="cwdel add" data-nextadd="${i}" aria-label="„${esc(da)}“ in die Warteschlange packen">+</button>`):f==='own'?`<button class="cwdel" data-cwdel="${i-N0}" aria-label="„${esc(da)}“ löschen">×</button>`:f==='hold'?`<button class="cwdel add" data-hold="${i}" aria-label="„${esc(da)}“ weiterlernen">${PLAY}</button>`:''}</div>`)}).join('')+(is.length>WL.n?`<button class="btn" id="wlMore" style="margin-top:12px">Mehr zeigen (${is.length-WL.n})</button>`:''):`<p class="sm mut" style="margin-top:12px">${WL.l==='all'?WHINT[f]:'Keine Wörter.'}</p>`;
+  $('wlAct').hidden=!sel;wlSync()}
+function wlSync(){const sel=WL.sel;if(!sel)return;const n=sel.size,a=$('wlAll');a.checked=n>0&&n===wlNow.length;a.indeterminate=n>0&&n<wlNow.length;a.parentNode.querySelector('small').textContent=`${n} von ${wlNow.length}`;
+  $('wlAct').style.bottom=$('nav').offsetHeight+'px';const w=new Set(waiting()),set=WL.f==='next'&&n&&[...sel].every(i=>w.has(i))?'queued':WL.f;
+  $('wlAct').innerHTML=WACT[set].map(([k,t],j)=>`<button class="btn${j?'':' pri'}" data-wa="${k}"${n?'':' disabled'}>${t}</button>`).join('')}
+function wlAct(a){const is=wlNow.filter(i=>WL.sel.has(i)),n=is.length,w=n===1?`„${W[is[0]][0]}“`:`${n} Wörter`;if(!n)return;
+  if(a==='hold'){setHold(is,true);toast(`${w} pausiert`)}
+  else if(a==='go'){setHold(is,false);toast(n===1?`${w} ist wieder dabei`:`${w} sind wieder dabei`)}
+  else if(a==='queue'){const w=new Set(waiting()),k=is.filter(i=>!S.w[i]&&!w.has(i));setNext(k,true);toast(k.length?`${k.length===1?`„${W[k[0]][0]}“`:`${k.length} Wörter`} in die Warteschlange gepackt`:'Schon in der Warteschlange oder gelernt')}
+  else if(a==='unqueue'){setNext(is,false);toast(`${w} aus der Warteschlange genommen`)}
+  else if(a==='front'){S.next=is.concat(waiting().filter(i=>!WL.sel.has(i)));save();toast(n===1?`${w} kommt zuerst dran`:`${w} kommen zuerst dran`)}
+  WL.sel=null;touched()}
 
 /* ---------------- Sicherung: herunterladen / hochladen ---------------- */
 function exportProgress(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'gloser',format:1,exported:new Date().toISOString(),S})],{type:'application/json'}));a.download=`laer-dansk-fortschritt-${dkey(today())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Sicherung heruntergeladen')}catch(e){toast('Herunterladen geht hier nicht')}}
@@ -858,19 +1008,19 @@ function hlN(s,q){const n=snorm(q);if(!n)return esc(s);const ex=[];
     ns+=ch;m0.push(ex[j][1]);m1.push(ex[j][1])}
   let k=ns.startsWith(n)?0:ns.indexOf(' '+n);if(k>0)k+=1;if(k<0&&n.length>=4)k=ns.indexOf(n);if(k<0)return esc(s);
   const a=m0[k],b=m1[k+n.length-1]+1;return esc(s.slice(0,a))+'<mark>'+esc(s.slice(a,b))+'</mark>'+esc(s.slice(b))}
-function lvlText(i){const e=strength(i,'all');return e===null?'noch nicht gelernt':e<3?'wackelig':e<10?'am Lernen':e<25?'gefestigt':'sicher'}
+function lvlText(i){const e=strength(i,'all');return S.hold[i]?'pausiert':e===null?'noch nicht gelernt':e<3?'wackelig':e<10?'am Lernen':e<25?'gefestigt':'sicher'}
 function renderSearch(){const q=$('hq').value;$('hqx').hidden=!q;const el=$('hres');if(!q.trim()){el.innerHTML='';return}
   const R=wsearch(q);if(!R.length){el.innerHTML='<p class="anone">Dazu gibt es im Buch nichts.</p>';return}
   const top=R.find(r=>r.x.i===SR.top)||R[0],x=top.x,i=x.i,[da,de,l,sec]=W[i],rest=R.filter(r=>r!==top).slice(0,8);
   const hlq=(s,ok=true)=>ok?hlN(s,q):esc(s);
   el.innerHTML=`${top.fz&&top===R[0]?`<p class="mean">Meintest du <button data-mean="${esc(x.hw)}">${esc(x.hw)}</button>?</p>`:''}
-  <div class="acard"><div class="dir">${top.side==='de'?'Deutsch → Dänisch':'Dänisch → Deutsch'}</div>
+  <div class="acard"><div class="dir">${top.side==='de'?'Deutsch → Dänisch':'Dänisch → Deutsch'}</div>${pausedBar(i)}
   <div class="dw"><b>${hlq(x.hw,top.side==='da')}</b><button class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>
   ${x.f?`<div class="forms">Formen: ${esc(x.f)}</div>`:''}
   <div class="ade">${hlq(de,top.side==='de')}</div>${accChips(i,'de')}
   ${stepper(i)}
   <div class="aloc">${esc(LES[l])} · ${esc(secName(sec))}${D[i].p?' · nur zum Verstehen':''} · ${lvlText(i)}</div>
-  <div class="tools"><button class="btn pri" data-jump="${i}">Im Buch zeigen</button><button class="btn" data-card="${i}">Wortkarte</button></div></div>
+  <div class="tools"><button class="btn pri" data-jump="${i}">Im Buch zeigen</button><button class="btn" data-card="${i}">Wortkarte</button>${nextBtn(i)}</div></div>
   ${rest.length?`<div class="agrp">Auch passend</div><div class="achips">${rest.map(r=>{const d2=W[r.x.i][1];return `<button class="achip" data-top="${r.x.i}">${hlq(r.x.hw,r.side==='da')} <small>· ${hlq(d2.length>22?d2.slice(0,21)+'…':d2,r.side==='de')}</small></button>`}).join('')}</div>`:''}`}
 function jumpToWord(i){const li=W[i][2],gi=GR[li].findIndex(g=>g.is.includes(i));openLesson(li);
   setTimeout(()=>{if(BK.cur!==li)return;setFocus(gi);setTimeout(()=>{if(BK.focus!==gi)return;const el=BK.els[i];const r=el.getBoundingClientRect();if(r.bottom>innerHeight-90||r.top<0)scrollTo({top:scrollY+r.top-innerHeight/3,behavior:'smooth'});openWord(i)},750)},850)}
@@ -887,14 +1037,14 @@ function render(){
     $('goSub').textContent=p.news.length?`${p.news.length} ${p.news.length===1?'neues Wort':'neue Wörter'}`:'Keine neuen Wörter';
     layoutHomeCal();
   }
-  if(tab==='words'){renderSearch();renderCW()}
+  if(tab==='words'){renderSearch();renderWL()}
   if(tab==='book'){
     document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
     renderBook();
   }
   if(tab==='set'){
     document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fs===(S.set.fs||1))));$('setHc').checked=!!S.set.hc;$('setTheme').value=S.set.theme||'auto';
-    const s=S.set;$('setDr').value=String(s.dr);$('setGoal').value=s.goal;$('setNew').value=s.newMax;$('setPassive').checked=s.passive;$('setAuto').checked=s.auto;$('setRate').value=s.rate;$('setSlow').value=s.slow;$('setU3').value=s.u3;$('setUse3').checked=s.use3;$('u3row').hidden=!s.use3;$('u4note').textContent=`ab Tagen in Typ ${s.use3?3:1}`;$('setU2').value=s.u2;$('setU4').value=s.u4;$('setRet').value=s.ret;voiceNote();
+    const s=S.set;$('setDr').value=String(s.dr);$('setGoal').value=s.goal;$('setNew').value=s.newMax;$('setPassive').checked=s.passive;$('setFlip').checked=s.flip;$('setPing').checked=s.ping;$('setAuto').checked=s.auto;$('setRate').value=s.rate;$('setSlow').value=s.slow;$('setU3').value=s.u3;$('setUse3').checked=s.use3;$('u3row').hidden=!s.use3;$('u4note').textContent=`ab Tagen in Typ ${s.use3?3:1}`;$('setU2').value=s.u2;$('setU4').value=s.u4;$('setRet').value=s.ret;voiceNote();
   }
 }
 const LOCK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',TICK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
@@ -906,6 +1056,7 @@ function stepNode(i,t){
   else if(tr.st==='new'){c=col(0);st='vorgestellt'}
   else if(tr.st==='rel'){c=col(0);st='heute nochmal'}
   else{const dd=tr.due-today();c=col(tr.iv);st=dd<=0?'heute':dd===1?'morgen':'in '+fmtIv(dd).replace(/Tage$/,'Tagen').replace(/Monate$/,'Monaten')}
+  if(S.hold[i]){ic=PAUSE;st='pausiert'}
   return `<div class="snode${cls}"><i style="background:${c}">${ic}</i><span>${STEPN[t]}</span><small>${st}</small></div>`;
 }
 function stepper(i){
@@ -914,13 +1065,14 @@ function stepper(i){
 }
 function showDetail(i){
   const [da,de,l,sec]=W[i];
-  $('detail').innerHTML=`<div class="sm mut">${esc(LES[l])} · ${esc(secName(sec))}${D[i].p?' · kursiv':''}</div><h3><span>${esc(da)}</span><button class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></h3>${accChips(i,'da').replace('class="alts"','class="alts big"')}<div class="de">${esc(de)}</div>${accChips(i,'de')}<form class="accadd" data-accform="${i}"><input name="v" placeholder="Weitere Antwort" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Weitere richtige Antwort"><select name="l" aria-label="Sprache"><option value="de">Deutsch</option>${D[i].p?'':'<option value="da">Dänisch</option>'}</select><button class="btn" type="submit">Hinzufügen</button></form>${stepper(i)}`;
+  $('detail').innerHTML=`<div class="sm mut">${esc(LES[l])} · ${esc(secName(sec))}${D[i].p?' · kursiv':''}</div>${pausedBar(i)}<h3><span>${esc(da)}</span><button class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></h3>${accChips(i,'da').replace('class="alts"','class="alts big"')}<div class="de">${esc(de)}</div>${accChips(i,'de')}<form class="accadd" data-accform="${i}"><input name="v" placeholder="Weitere Antwort" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Weitere richtige Antwort"><select name="l" aria-label="Sprache"><option value="de">Deutsch</option>${D[i].p?'':'<option value="da">Dänisch</option>'}</select><button class="btn" type="submit">Hinzufügen</button></form>${stepper(i)}${S.w[i]&&S.hold[i]?'':`<div class="tools">${nextBtn(i)}${holdBtn(i)}</div>`}${i>=N0?`<label class="cwles">Lektion<select data-cwles="${i-N0}">${lesOpts(S.custom[i-N0].l)}</select></label>`:''}`;
 }
 
 /* ---------------- study session ---------------- */
 let Q=[],pos=0,cur=null,phase='ask',PL=0;
 const fmtIv=n=>n<=0?'heute':n===1?'1 Tag':n<60?n+' Tagen'.replace('Tagen','Tage'):(n/30.4).toFixed(1).replace('.',',')+' Monate';
 let mode='normal';
+const NEXTN=10; /* so many queued words at once with „Jetzt lernen“ */
 /* Üben: jedes (Wort, Abfrageart)-Paar zählt für sich. Zuerst Paare, die in den letzten 6 Stunden nicht
    (richtig) geübt wurden – die wackeligsten zuerst; reicht das nicht, wird mit schon geübten aufgefüllt (von vorn).
    Ein Fehler beim Üben macht das Paar wieder „ungeübt“, auch wenn die Wiederholung klappt. Die 20 Karten werden gemischt.
@@ -929,7 +1081,7 @@ const PRAC_WIN=6*3600e3;
 function practiceList(k){
   const td=today(),now=Date.now(),pr=S.pr||(S.pr={}),fresh=[],old=[];
   for(const key in pr)if(now-pr[key]>=PRAC_WIN)delete pr[key];
-  for(const i in S.w){const w=S.w[i];
+  for(const i in S.w){if(S.hold[i])continue;const w=S.w[i];
     for(const t of ['t1','t2','t3','t4']){const tr=w[t];if(!tr||tr.st!=='rev'||!tr.reps)continue;if(t==='t3'&&!S.set.use3)continue;if(t==='t2'&&!audioOK())continue;
       const u={i:+i,t,r:tr.last<td?Rof(td-tr.last,tr.s):1+1/(1+tr.s)};(pr[i+':'+t]?old:fresh).push(u)}}
   fresh.sort((a,b)=>a.r-b.r);old.sort((a,b)=>a.r-b.r);
@@ -943,6 +1095,7 @@ function startSession(m){
   else{
     const p=plan();let news=p.news;
     if(mode==='new')news=nextNew(5);
+    if(mode==='next'){news=waiting().slice(0,NEXTN);p.rev=[];p.rel=[]}
     const asksQ=p.rev.map(r=>({i:r.i,t:r.t}));
     news.forEach(i=>asksQ.splice(Math.floor(Math.random()*(asksQ.length+1)),0,{i,t:'t1'}));
     Q=news.map(i=>({i,t:'info'})).concat(asksQ,p.rel.map(r=>({i:r.i,t:r.t,rep:true})));
@@ -953,7 +1106,7 @@ function startSession(m){
   showCard();
 }
 function endSession(){$('study').hidden=true;document.body.style.overflow='';render()}
-function setActs(html){$('acts').innerHTML=html}
+function setActs(html){const a=$('acts');a.innerHTML=html;a.classList.toggle('four',a.children.length>3)}
 function showCard(){
   if(pos>=Q.length)return finish();
   cur=Q[pos];phase='ask';const {i,t}=cur;const [da,de,l,sec]=W[i];
@@ -963,9 +1116,9 @@ function showCard(){
   const inp=$('ans'),chip=$('chip');$('fbBox').innerHTML='';$('hint').textContent='';$('firstBar').innerHTML='';
   if(t==='info'){
     phase='info';chip.className='chip ok';chip.textContent='Neues Wort';chip.hidden=false;
-    $('promptBox').innerHTML=`<div class="info"><div class="infot">Zum Stapel hinzugefügt</div><div class="prompt"><div class="big">${esc(da)}<div class="sub">${esc(de)}</div></div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div><div class="sm mut">${esc(secName(sec))}${D[i].p?' · nur zum Verstehen':''}</div></div>`;
+    $('promptBox').innerHTML=`<div class="info"><div class="infot">Zum Stapel hinzugefügt</div><div class="prompt"><div class="big">${esc(da)}<div class="sub">${esc(de)}</div></div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div><div class="sm mut">${esc(secName(sec))}${D[i].p?' · nur zum Verstehen':''}</div></div><div class="know">Wie gut kennst du das Wort?</div>`;
     inp.hidden=true;$('keys').hidden=true;
-    setActs(`<button type="submit" class="btn pri">Weiter</button>`);
+    setActs(`<button type="submit" class="btn pri">Nicht</button><button type="button" class="btn" data-know="1">Okay</button><button type="button" class="btn" data-know="2">Gut</button>`);
     autoSay(i);
     return;
   }
@@ -981,10 +1134,11 @@ function showCard(){
   else if(t==='t3'){pr=`<div class="prompt"><div class="big">${esc(de)}</div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>`;inp.placeholder='Auf Dänisch …'}
   else {pr=`<div class="prompt"><div class="big">${esc(de)}</div></div>`;inp.placeholder='Auf Dänisch …'}
   $('promptBox').innerHTML=pr;
+  if(t!=='t4')autoSay(i);
+  if(S.set.flip&&!ansDa){inp.hidden=true;setActs('<button type="submit" class="btn pri">Antwort zeigen</button>');actFocus();return}
   const self=(t==='t1'||t==='t2')&&D[i].sent;
   setActs(`<button type="button" class="btn" id="idk">Weiß nicht</button><button type="submit" class="btn pri">${self?'Vergleichen':'Prüfen'}</button>`);
   if(self)$('hint').textContent='Selbst vergleichen.';
-  if(t!=='t4')autoSay(i);
   inp.focus({preventScroll:true});
 }
 function solutionHTML(i,mine,cls){
@@ -998,7 +1152,7 @@ function rmAcc(i,lang,n){const a=(S.acc||{})[i];if(!a||!a[lang])return;a[lang]=a
 function accChips(i,lang){const l=((S.acc||{})[i]||{})[lang]||[];return l.length?`<div class="alts">${l.map(x=>`<span class="alt">${esc(x.t||x)}<em>${lang==='de'?'DE':'DA'}</em><button type="button" class="chipx" data-rmi="${i}" data-rml="${lang}" data-rmn="${esc(x.n||x)}" aria-label="Entfernen">×</button></span>`).join('')}</div>`:''}
 function sentExact(i,val){const x=normDe(val);return !!x&&[normDe(deClean(W[i][1]))].concat(D[i].ds,accN(i,'de')).includes(x)}
 /* Nach einem Fehler: erst weiter, wenn die richtige Antwort abgetippt ist. wrongVal = falsche Antwort, für „Meine Antwort stimmt“ */
-let wrongVal='';
+let wrongVal='';const NOTED='Gemerkt – deine Antwort zählt ab jetzt als richtig.';
 function showWrong(canOverride){
   const inp=$('ans');wrongVal=inp.value.trim();phase='wrong';inp.value='';inp.readOnly=false;inp.placeholder='Richtig abtippen …';
   $('hint').textContent='Kommt nochmal.';
@@ -1007,45 +1161,50 @@ function showWrong(canOverride){
 }
 /* Noch nicht richtig: rot und einmal schütteln, bei jedem Versuch neu */
 function nope(){const c=$('ans').classList;c.remove('no');void $('ans').offsetWidth;c.add('no')}
-/* Richtig abgetippt? Dänisch genau, Deutsch auch mit kleinen Tippfehlern, deutsche Sätze vollständig */
+/* Richtig abgetippt? Kleine Tippfehler sind in Ordnung, deutsche Sätze vollständig */
 function retyped(i,val,lang){
   const nf=lang==='da'?norm:normDe,x=nf(val),full=W[i][lang==='da'?0:1];
   if(!x)return false;
   /* auch genau wie angezeigt, z. B. „grøn(t)sag“ oder „navn, -et, -e“ */
   if(x===nf(full)||(lang==='da'&&!/[.?!]$/.test(full)&&x===nf(full.split(', ')[0])))return true;
   if(lang==='de'&&D[i].sent){const a=normDe(deClean(full));return sentExact(i,val)||lev(x,a)<=Math.min(8,tol(a))}
-  const r=check(i,val,lang).res;return r==='ok'||(lang==='de'&&r==='typo');
+  const r=check(i,val,lang).res;return r==='ok'||r==='typo';
 }
 function applyWrong(){if(cur.prac){logPractice(cur.i,false,cur.t,cur.rep);Q.push({i:cur.i,t:cur.t,prac:true,rep:true});return}const {i,t}=cur;const tr=S.w[i][t];const kind=kindOf(tr);fsrs(tr,1);logAnswer(false,!cur.rep,i,kind);save();Q.push({i,t,rep:true})}
 function logPractice(i,ok,t,isRep){const k=dkey(today());const e=S.log[k]||(S.log[k]={n:0,c:0,a:0});e.p=(e.p||0)+1;if(t){const key=i+':'+t;S.pr=S.pr||{};if(!ok)delete S.pr[key];else if(!isRep)S.pr[key]=Date.now()}e.k=e.k||{};e.k.prac=(e.k.prac||0)+1;e.w=e.w||{};e.w[i]=(e.w[i]||0)+1;if(!ok){e.x=e.x||{};e.x[i]=(e.x[i]||0)+1}S.best=Math.max(S.best||0,streak().cur);save()}
 function correct(){
-  const {i,t}=cur;const tr=S.w[i][t];$('ans').readOnly=true;
-  if(cur.prac){logPractice(i,true,t,cur.rep);phase='next';$('hint').textContent='';setActs(`<button type="submit" class="btn pri">Weiter</button>`);return}
-  if(cur.rep){const kind=kindOf(tr);fsrs(tr,3);credit(i,t);logAnswer(true,false,i,kind);unlock(i);save();
+  const {i,t}=cur;const tr=S.w[i][t];$('ans').readOnly=true;$('hint').textContent='';ping();
+  if(cur.prac){logPractice(i,true,t,cur.rep);phase='next';setActs(`<button type="submit" class="btn pri">Weiter</button>`);return}
+  if(cur.rep){const kind=kindOf(tr);fsrs(tr,3);logAnswer(true,false,i,kind);unlock(i);save();
     $('hint').textContent=`Wieder in ${fmtIv(tr.iv)}.`;phase='next';setActs(`<button type="submit" class="btn pri">Weiter</button>`);return}
-  phase='rate';
-  const pv=g=>fmtIv(fsrs(JSON.parse(JSON.stringify(tr)),g).iv);
-  setActs(`<button type="button" class="btn rate" data-g="2">Schwer<small>${pv(2)}</small></button><button type="submit" class="btn pri rate">Gut<small>${pv(3)}</small></button><button type="button" class="btn rate" data-g="4">Leicht<small>${pv(4)}</small></button>`);
+  phase='rate';setActs(rateBtns(tr));
 }
+function rateBtns(tr){const pv=g=>fmtIv(fsrs(JSON.parse(JSON.stringify(tr)),g).iv);
+  return `<button type="button" class="btn rate" data-g="2">Schwer<small>${pv(2)}</small></button><button type="submit" class="btn pri rate">Gut<small>${pv(3)}</small></button><button type="button" class="btn rate" data-g="4">Leicht<small>${pv(4)}</small></button>`}
 function rate(g){
   const {i,t}=cur;const tr=S.w[i][t];const kind=kindOf(tr);
-  fsrs(tr,g);credit(i,t);logAnswer(true,true,i,kind);unlock(i);save();
+  fsrs(tr,g);credit(i,t,g);logAnswer(true,true,i,kind);unlock(i);save();
   pos++;showCard();
 }
-function submit(dontKnow){
+/* S.set.flip: German answers are not typed. „Antwort zeigen“, then the learner rates themselves; nothing to retype after „Falsch“. */
+const actFocus=()=>$('acts').querySelector('[type=submit]').focus({preventScroll:true});
+function reveal(){
+  const {i,t}=cur,tr=S.w[i][t];phase='flip';feedback('neu','Wusstest du es?',i);if(t==='t2')autoSay(i);
+  setActs('<button type="button" class="btn rate" data-g="1">Falsch<small>nochmal</small></button>'+(cur.prac||cur.rep?'<button type="submit" class="btn pri rate">Richtig<small>weiter</small></button>':rateBtns(tr)));actFocus();
+}
+function flipped(g){if(g===1){applyWrong();pos++;return showCard()}if(cur.prac||cur.rep){correct();return submit()}ping();rate(g)}
+function submit(dontKnow,know){
   const {i,t}=cur;const inp=$('ans');const val=inp.value.trim();
-  if(phase==='info'){S.w[i]={t1:newCard(),f:today(),n:0,m:0};S.nd={d:today(),n:newToday()+1};const e=S.log[dkey(today())]||(S.log[dkey(today())]={n:0,c:0,a:0});e.k=e.k||{};e.k.info=(e.k.info||0)+1;save();pos++;return showCard()}
+  if(phase==='info'){S.w[i]={t1:newCard(),f:today(),n:0,m:0};if(know)S.w[i].t1.k=know;S.next=waiting();S.nd={d:today(),n:newToday()+1};const e=S.log[dkey(today())]||(S.log[dkey(today())]={n:0,c:0,a:0});e.k=e.k||{};e.k.info=(e.k.info||0)+1;save();pos++;return showCard()}
   if(phase==='next'){pos++;return showCard()}
   if(phase==='wrong'){
     if(!retyped(i,val,TYPES[t].ans)){$('hint').textContent=val?'Noch nicht richtig.':'';nope();return}
     applyWrong();pos++;return showCard()}
   if(phase==='rate')return rate(3);
-  if(phase==='retype'){
-    if(retyped(i,val,'da')){$('hint').textContent='';return correct()}
-    $('hint').textContent='Bitte genau so tippen.';nope();return;
-  }
+  if(phase==='flip')return flipped(3);
   if(phase==='self')return;
   const lang=TYPES[t].ans;
+  if(S.set.flip&&lang==='de')return reveal();
   if((t==='t1'||t==='t2')&&D[i].sent&&!dontKnow&&sentExact(i,val)){if(t==='t2')autoSay(i);feedback('ok','Richtig!',i);return correct()}
   if((t==='t1'||t==='t2')&&D[i].sent&&!dontKnow){
     phase='self';inp.readOnly=true;feedback('neu','Vergleiche selbst:',i,val||'—');if(t==='t2')autoSay(i);
@@ -1056,9 +1215,8 @@ function submit(dontKnow){
   if(t==='t2'||t==='t4')autoSay(i);
   if(r.res==='ok'){feedback('ok',r.alt!==undefined?'Auch richtig! Im Buch steht hier:':'Richtig!',i);return correct()}
   if(r.res==='typo'){
-    if(lang==='de'){feedback('ok','Richtig – kleiner Tippfehler.',i,val);return correct()}
-    feedback('typo','Fast richtig – zählt als richtig. Tippe es einmal korrekt ab:',i,val);
-    phase='retype';inp.readOnly=false;inp.value='';inp.placeholder='Richtig abtippen …';inp.focus();setActs(`<button type="submit" class="btn pri">Bestätigen</button>`);return;
+    if(lang==='de')feedback('ok','Richtig – kleiner Tippfehler.',i,val);else feedback('typo','Richtig – kleiner Tippfehler. So schreibt man es:',i,val);
+    $('fbBox').firstChild.insertAdjacentHTML('beforeend','<button type="button" class="bbtn" id="typoOk">Meine Antwort stimmt</button>');return correct();
   }
   if(r.res==='other'){const [oda,ode]=W[r.j];feedback('bad',`Das ist ein anderes Wort: ${esc(lang==='da'?oda:ode)} = ${esc(lang==='da'?ode:oda)}. Gesucht war:`,i,val)}
   else feedback('bad',dontKnow?'Kein Problem – so heißt es:':'Leider falsch. Richtig ist:',i,val);
@@ -1079,17 +1237,28 @@ document.addEventListener('click',e=>{
   const cd=e.target.closest('[data-cwdel]');if(cd){if(cd.dataset.arm)delCustom(+cd.dataset.cwdel);else{cd.dataset.arm='1';cd.textContent='Löschen?';setTimeout(()=>{if(cd.isConnected){delete cd.dataset.arm;cd.textContent='×'}},3000)}return}
   if(e.target.id==='shCopy'){const ta=$('shTxt');const ok=()=>toast('Kopiert');(navigator.clipboard?navigator.clipboard.writeText(shareText):Promise.reject()).then(ok).catch(()=>{try{ta.removeAttribute('readonly');ta.select();document.execCommand('copy');ta.setAttribute('readonly','');ok()}catch(err){toast('Bitte Text markieren und kopieren')}});return}
   if(e.target.id==='shGo'){navigator.share({title:'Dänisch-Wörter',text:shareText}).catch(()=>{});return}
-  if(e.target.closest('[data-impgo]')){const n=addCustoms(impItems.filter(c=>!c.have));closeWord();toast(`${n} ${n===1?'Wort':'Wörter'} übernommen`);render();return}
+  if(e.target.closest('[data-impgo]')){const nx=$('impNx').checked,n=addCustoms(picked().map(k=>({...impItems[k],nx})));closeWord();toast(`${n} ${n===1?'Wort':'Wörter'} übernommen`);render();return}
+  const pm=e.target.closest('[data-pickm]');if(pm){const m=pm.dataset.pickm;if(m==='on'||m==='off')BK.pick=m==='on';else setNext(GR[BK.cur][BK.focus].is,m==='all');bkHead();return}
+  const nb=e.target.closest('[data-next]');if(nb){setNext([+nb.dataset.next],nb.getAttribute('aria-pressed')!=='true');touched();return}
+  const hb=e.target.closest('[data-hold]');if(hb){const i=+hb.dataset.hold;setHold([i],!S.hold[i]);touched();$('detail').parentNode.scrollTop=0;return}
+  const nd=e.target.closest('[data-nextdel]');if(nd){setNext([+nd.dataset.nextdel],false);touched();return}
+  const na=e.target.closest('[data-nextadd]');if(na){const i=+na.dataset.nextadd;setNext([i],true);toast(`„${W[i][0]}“ ist in der Warteschlange`);touched();return}
+  const wf=e.target.closest('[data-wf]');if(wf){WL.f=wf.dataset.wf;WL.l='all';WL.sel=null;WL.n=40;renderWL();return}
+  if(e.target.id==='wlSel'){WL.sel=WL.sel?null:new Set();const m=$('toast');if(m)m.classList.remove('on');renderWL();return}
+  if(e.target.id==='wlMore'){WL.n+=100;renderWL();return}
+  const wa=e.target.closest('[data-wa]');if(wa){wlAct(wa.dataset.wa);return}
   const lr=e.target.closest('[data-les]');if(lr){openLesson(+lr.dataset.les);return}
   const sp=e.target.closest('[data-say]');if(sp){say(D[+sp.dataset.say].spk,false,sp);if(!$('study').hidden)$('ans').focus({preventScroll:true});return}
   const sl=e.target.closest('[data-slow]');if(sl){say(D[+sl.dataset.slow].spk,true,sl);$('ans').focus({preventScroll:true});return}
   const k=e.target.closest('[data-k]');if(k){const inp=$('ans');if(inp.readOnly)return;const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.setRangeText(k.dataset.k,a,b,'end');inp.focus();return}
   const sf=e.target.closest('[data-self]');if(sf&&phase==='self'){const ok=sf.dataset.self==='1';$('fbBox').querySelector('.fb').className='fb '+(ok?'ok':'bad');if(ok){addAcc(cur.i,'de',$('ans').value.trim());correct()}else showWrong(false);$('ans').focus({preventScroll:true});return}
   const rx=e.target.closest('[data-rmi]');if(rx){rmAcc(+rx.dataset.rmi,rx.dataset.rml,rx.dataset.rmn);const c=rx.closest('.alt');if(c)c.remove();return}
-  const rb=e.target.closest('[data-g]');if(rb&&phase==='rate'){rate(+rb.dataset.g);return}
-  if(e.target.id==='override'&&phase==='wrong'){$('ans').value=wrongVal;$('ans').classList.remove('no');addAcc(cur.i,TYPES[cur.t].ans,wrongVal);const fb=$('fbBox').querySelector('.fb');fb.className='fb ok';fb.querySelector('b').textContent='Gemerkt – deine Antwort zählt ab jetzt als richtig.';$('hint').textContent='';correct();return}
+  const rb=e.target.closest('[data-g]');if(rb&&phase==='rate'){rate(+rb.dataset.g);return}if(rb&&phase==='flip'){flipped(+rb.dataset.g);return}
+  if(e.target.id==='typoOk'){addAcc(cur.i,TYPES[cur.t].ans,$('ans').value);feedback('ok',NOTED,cur.i);$('ans').focus({preventScroll:true});return}
+  if(e.target.id==='override'&&phase==='wrong'){$('ans').value=wrongVal;$('ans').classList.remove('no');addAcc(cur.i,TYPES[cur.t].ans,wrongVal);const fb=$('fbBox').querySelector('.fb');fb.className='fb ok';fb.querySelector('b').textContent=NOTED;$('hint').textContent='';correct();return}
   const wr=e.target.closest('[data-word]');if(wr&&$('study').hidden){openWord(+wr.dataset.word);return}
   const sv=e.target.closest('[data-view]');if(sv){view=sv.dataset.view;render();return}
+  const kn=e.target.closest('[data-know]');if(kn&&phase==='info'){submit(false,+kn.dataset.know);return}
   if(e.target.id==='idk'){submit(true);$('ans').focus({preventScroll:true});return}
   if(e.target.closest('#goBtn')){startSession();return}
   const ac=e.target.closest('[data-act]');if(ac){startSession(ac.dataset.act);if($('study').hidden&&ac.dataset.act==='prac')ac.textContent='Noch nichts zum Üben';return}
@@ -1103,15 +1272,17 @@ document.addEventListener('click',e=>{
 });
 $('ans').addEventListener('input',()=>$('ans').classList.remove('no'));
 $('ansForm').addEventListener('submit',e=>{e.preventDefault();submit(false)});
-document.addEventListener('submit',e=>{if(e.target.id!=='cwForm')return;e.preventDefault();const f=e.target,da=f.elements.da.value.trim(),de=f.elements.de.value.trim(),l=+f.elements.l.value,p=f.elements.p.checked;if(!da||!de)return;
-  const ex=cwExists(da,de);if(ex>=0){toast(`„${da}“ gibt es schon (${LES[W[ex][2]]})`);return}
-  addCustoms([{da,de,l,p}]);cwRecent.push(`✓ ${da} – ${de}`);$('cwRec').innerHTML=cwRecent.map(esc).join('<br>');f.elements.da.value='';f.elements.de.value='';f.elements.p.checked=false;f.elements.da.focus();render()});
+document.addEventListener('submit',e=>{if(e.target.id!=='cwForm')return;e.preventDefault();const f=e.target,da=f.elements.da.value.trim(),de=f.elements.de.value.trim(),l=+f.elements.l.value,p=f.elements.p.checked,nx=f.elements.x.checked;if(!da||!de)return;
+  const ex=cwExists(da,de);if(ex>=0){const add=nx&&!S.w[ex];if(add){setNext([ex],true);render()}toast(`„${da}“ gibt es schon (${LES[W[ex][2]]})${add?' und ist jetzt in der Warteschlange':''}`);return}
+  addCustoms([{da,de,l,p,nx}]);WL.f='own';WL.l='all';WL.sel=null;cwRecent.push(`✓ ${da} – ${de}`);$('cwRec').innerHTML=cwRecent.map(esc).join('<br>');f.elements.da.value='';f.elements.de.value='';f.elements.p.checked=false;f.elements.da.focus();render()});
 document.addEventListener('input',e=>{if(e.target.id==='impTxt')impPreview()});
 $('impFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const b=readBackup(String(r.result||''));if(!b){$('impInfo').innerHTML='<span style="color:var(--red)">Keine Lær-Dansk-Sicherung, oder sie ist zu alt.</span>';impState=null;return}impState=b;showImpInfo(b)};r.readAsText(f)});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-accform]');if(!f)return;e.preventDefault();const i=+f.dataset.accform,v=f.elements.v.value;if(addAcc(i,f.elements.l.value,v)){showDetail(i);const nf=document.querySelector('[data-accform]');if(nf){nf.elements.l.value=f.elements.l.value;nf.elements.v.focus()}}else{f.elements.v.value=''}});
 $('stage').addEventListener('click',e=>{const r=$('stage').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   if(BK.mode==='book'){const B=BK.B;if(!B||y>B.top+B.fh+10)return;const c=B.cell;for(let li=0;li<LI.length;li++){const g=B.g[li];if(x>=g.x0-c*.62&&x<=g.x0+g.w+c*.62){openLes(li);return}}return}
-  const k=e.target.closest('.k.tile');if(k){openWord(+k.dataset.i);return}
+  const k=e.target.closest('.k.tile');
+  if(BK.pick){if(!k)return;const i=+k.dataset.i;if(S.w[i])toast('Dieses Wort lernst du schon');else{setNext([i],!waiting().includes(i));bkHead()}return}
+  if(k){openWord(+k.dataset.i);return}
   if(BK.focus!==null){setFocus(null);return}
   const L=BK.L,gi=L.ranges.findIndex(g=>x>=g.a&&x<=g.b);if(gi<0||y>L.ranges[gi].bot+16)return;setFocus(gi)});
 $('bkBack').addEventListener('click',bkBack);
@@ -1130,6 +1301,8 @@ $('setHc').addEventListener('change',e=>{S.set.hc=e.target.checked;save();applyV
 $('setTheme').addEventListener('change',e=>{S.set.theme=e.target.value;save();applyVis()});
 $('setDr').addEventListener('change',e=>{S.set.dr=+e.target.value;save()});
 $('setUse3').addEventListener('change',e=>{S.set.use3=e.target.checked;save();render()});
+$('setFlip').addEventListener('change',e=>{S.set.flip=e.target.checked;save()});
+$('setPing').addEventListener('change',e=>{S.set.ping=e.target.checked;save();ping()});
 $('setAuto').addEventListener('change',e=>{S.set.auto=e.target.checked;save()});
 $('setRate').addEventListener('input',e=>{S.set.rate=+e.target.value;save()});
 $('setRate').addEventListener('change',()=>say('Hej, hvordan går det?'));
@@ -1137,7 +1310,8 @@ $('setSlow').addEventListener('input',e=>{S.set.slow=+e.target.value;save()});
 $('setSlow').addEventListener('change',()=>say('Hej, hvordan går det?',true));
 
 /* ---------------- boot ---------------- */
-load();applyVis();applyCustom();render();
+load();applyVis();applyCustom();document.body.classList.remove('boot');render();
+if(BAD.length){console.warn('vocab.txt',BAD);toast(`vocab.txt, ${BAD[0]}${BAD.length>1?` (und ${BAD.length-1} weitere)`:''}`)}
 if(/G1\./.test(location.hash)){cwImpSheet(decodeURIComponent(location.hash));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 }
 </script>

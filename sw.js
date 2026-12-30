@@ -1,12 +1,14 @@
 /* Service worker: makes the hosted app work offline.
-   - The page itself: newest version from the network, saved copy if offline or slow.
-     So replacing index.html on the server is enough to update the app.
+   - The page itself and the word list: newest version from the network, saved copy if offline or slow.
+     So replacing index.html or vocab.txt on the server is enough to update the app.
    - Fonts, icons, manifest: saved copy first, refreshed in the background.
    Learning progress is in localStorage; nothing here touches it. */
 const CACHE = 'laer-dansk-v1';
 const PAGE = './';
+const WORDS = 'vocab.txt';
 const FILES = [
   PAGE,
+  WORDS,
   'manifest.webmanifest',
   'fonts/fira-sans-400.woff2',
   'fonts/fira-sans-500.woff2',
@@ -18,7 +20,7 @@ const FILES = [
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png'
 ];
-const SLOW = 3000; // ms to wait for the network before showing the saved page
+const SLOW = 3000; // ms to wait for the network before using the saved copy
 
 const abs = p => new URL(p, self.registration.scope).href;
 
@@ -45,12 +47,16 @@ async function refresh(url) {
   return res;
 }
 
-async function page(net) {
-  const saved = await caches.match(abs(PAGE), { cacheName: CACHE });
+async function newest(url, net, since) {
+  const saved = await caches.match(url, { cacheName: CACHE });
   if (!saved) return net;
   const good = net.then(r => (r.ok && !r.redirected ? r : saved), () => saved);
-  return Promise.race([good, new Promise(r => setTimeout(r, SLOW, saved))]);
+  return Promise.race([good, new Promise(r => setTimeout(r, Math.max(0, SLOW - (Date.now() - since)), saved))]);
 }
+
+/* Opening the page asks for the word list straight away, so the two load side by side
+   and together wait no longer than SLOW. */
+let words = null;
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
@@ -59,9 +65,18 @@ self.addEventListener('fetch', e => {
 
   if (e.request.mode === 'navigate') {
     if (here !== abs(PAGE) && here !== abs('index.html')) return;
-    const net = refresh(abs(PAGE));
+    const since = Date.now(), net = refresh(abs(PAGE));
+    words = { since, net: refresh(abs(WORDS)) };
+    e.waitUntil(Promise.allSettled([net, words.net]));
+    e.respondWith(newest(abs(PAGE), net, since));
+    return;
+  }
+
+  if (here === abs(WORDS)) {
+    const { since, net } = words || { since: Date.now(), net: refresh(here) };
+    words = null;
     e.waitUntil(net.catch(() => {}));
-    e.respondWith(page(net));
+    e.respondWith(newest(here, net, since));
     return;
   }
 
