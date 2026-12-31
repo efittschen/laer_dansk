@@ -1,10 +1,12 @@
 /* Service worker: makes the hosted app work offline.
    - The page itself and the word list: newest version from the network, saved copy if offline or slow.
      So replacing index.html or vocab.txt on the server is enough to update the app.
+   - The same for the other text files of a language (MORE).
    - Fonts, icons, manifest: saved copy first, refreshed in the background.
    Learning progress is in localStorage; nothing here touches it. */
 /* SPRACHE-ANFANG: in jeder Sprache ein anderer Name, später nie ändern */
 const APP = 'laer-dansk';
+const MORE = []; // weitere Textdateien der Sprache, z. B. 'talks.txt'
 /* SPRACHE-ENDE */
 const CACHE = APP + '-v1';
 const PAGE = './';
@@ -12,6 +14,7 @@ const WORDS = 'vocab.txt';
 const FILES = [
   PAGE,
   WORDS,
+  ...MORE,
   'manifest.webmanifest',
   'fonts/fira-sans-400.woff2',
   'fonts/fira-sans-500.woff2',
@@ -86,5 +89,9 @@ self.addEventListener('fetch', e => {
   if (!FILES.some(f => abs(f) === here)) return;
   const net = refresh(here);
   e.waitUntil(net.catch(() => {}));
+  if (MORE.some(f => abs(f) === here)) {
+    e.respondWith(newest(here, net, Date.now()));
+    return;
+  }
   e.respondWith(caches.match(here, { cacheName: CACHE }).then(saved => saved || net));
 });
