@@ -3,18 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- SPRACHE-ANFANG: Nur dieser Block ist in jeder Sprache anders, der Rest der Datei ist überall gleich.
+     Branch main = das Gerüst, je Sprache ein eigener Branch (dansk, espanol …). Änderungen am Gerüst kommen in main
+     und von dort mit „git merge main“ in die Sprachen.
+     Zur Sprache gehören außerdem vocab.txt, manifest.webmanifest, icons/, voice/ und der Name in sw.js. -->
 <title>Lær Dansk</title>
+<meta name="apple-mobile-web-app-title" content="Lær Dansk">
+<script>
+const LANG={
+  app:'Lær Dansk',
+  name:'Dänisch', /* auch für „Auf Dänisch …“ */
+  code:'da',region:'da-DK', /* für die Stimme des Geräts */
+  /* Speicherorte und Kennungen: in jeder Sprach-App anders, sonst überschreiben sie sich gegenseitig den Fortschritt. Später nie ändern. */
+  key:'gloser-proto-v1',voiceCache:'laerdansk-voice',backup:'gloser',file:'laer-dansk',share:'G1',id:'ld',
+  flag:'<rect width="37" height="28" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/>', /* 37 × 28 */
+  /* Schreiben und Suchen */
+  keys:['æ','ø','å'], /* Tasten unter dem Eingabefeld */
+  small:{at:'',en:'',et:''}, /* Wörtchen davor, die man weglassen darf. Mit Geschlecht (z. B. 'm', 'f') gilt ein falscher Artikel als kleiner Fehler */
+  accents:null, /* Akzente, die man vergessen darf (zählt als Tippfehler), z. B. /[\u0301\u0308]/g */
+  fold:{'æ':'ae','ø':'oe','å':'aa'}, /* so findet die Suche Wörter auch ohne Sonderzeichen */
+  sections:{'Værd at læse':'V'}, /* Abschnitte mit eigenem Namen und ihr Kürzel im Buch */
+  /* Aufgenommene Stimmen, die erste ist voreingestellt: Name, Datei normal, Datei „Langsam“. Leer = nur die Stimme des Geräts */
+  voices:{christel:{n:'Christel HD',f:['voice/christel-c5a18a26.bin','voice/christel-langsam-a7780c57.bin']},jeppe:{n:'Jeppe',f:['voice/jeppe-3259c728.bin','voice/jeppe-langsam-45dbd101.bin']}},
+  /* Texte */
+  hello:'Hej, hvordan går det?',sample:'Hvordan går det?',
+  todo:'Dagens øvelse',done:'I dag er klaret!',
+  streak0:'Lær lidt i dag',streak:n=>`Dag ${n} i træk`,
+  greet:h=>h<5?'God nat':h<10?'God morgen':h<17?'Goddag':h<22?'God aften':'God nat',
+  date:(wd,d,m)=>`${['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'][wd]} d. ${d}. ${['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'][m]}`,
+  tiers:[['Gnist','Funke'],['Flamme','Flamme'],['Ild','Feuer'],['Lejrbål','Lagerfeuer'],['Bavn','Signalfeuer'],['Sankthansbål','Johannisfeuer']], /* Streak-Stufen (TIERS) mit deutscher Bedeutung */
+  /* Wortliste, bevor es vocab.txt gab. Neue Sprachen brauchen das nicht */
+  list0:{ids:'1-1365',les:['Lektion 1','Lektion 2','Lektion 3','Lektion 4','Lektion 5','Lektion 6','Lektion 7','Lektion 8','Lektion 9','Lektion 10','Jul','Sankthans']}
+};
+</script>
+<!-- SPRACHE-ENDE -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Lær Dansk">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#131316" media="(prefers-color-scheme:dark)">
 <script>
 /* The words are in vocab.txt; fetched here so they load alongside the page. The saved theme is set early to avoid a flash. */
 const VOCAB=fetch('vocab.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()});VOCAB.catch(()=>{});
-try{const t=JSON.parse(localStorage.getItem('gloser-proto-v1')).set.theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+try{const t=JSON.parse(localStorage.getItem(LANG.key)).set.theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
 </script>
 <style>
 .boot>*{visibility:hidden}
@@ -52,7 +84,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:calc(15px*var(--fs,1));margin-right:auto}
 .brand svg{border-radius:2px}
 </style>
-<header class="top"><div class="brand"><svg width="22" height="16" viewBox="0 0 37 28" aria-hidden="true"><rect width="37" height="28" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg>Lær Dansk</div></header>
+<header class="top"><div class="brand"><svg id="flag" width="22" height="16" viewBox="0 0 37 28" aria-hidden="true"></svg><span id="appName"></span></div></header>
 
 <style>
 main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
@@ -172,7 +204,7 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
   </div>
   <div class="today" id="todayBox">
     <div class="tmain">
-      <div class="ttl" id="tTitle">Dagens øvelse</div>
+      <div class="ttl" id="tTitle"></div>
       <div class="tsub2" id="hToday">Heutige Übung</div>
       <div class="bar"><i id="hBar" style="width:0%"></i></div>
       <div class="tnew" id="goSub"></div>
@@ -313,7 +345,7 @@ input[type=range]{accent-color:var(--acc)}
     </div>
     <label>Hoher Kontrast<input type="checkbox" id="setHc"></label>
     <label>Erscheinungsbild<select id="setTheme"><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
-    <div class="lab mut" style="display:block">Vorschau: <b style="color:var(--ink)">Hvordan går det?</b></div>
+    <div class="lab mut" style="display:block">Vorschau: <b style="color:var(--ink)" id="sample"></b></div>
   </div>
   <div class="set">
     <h2>Tägliches Lernen</h2>
@@ -334,10 +366,10 @@ input[type=range]{accent-color:var(--acc)}
   </div>
   <div class="set">
     <h2>Abfragearten freischalten</h2>
-    <label><span>3 · Deutsch &amp; Hören → Dänisch</span><input type="checkbox" id="setUse3"></label>
+    <label><span>3 · Deutsch &amp; Hören → <span class="lname"></span></span><input type="checkbox" id="setUse3"></label>
     <label id="u3row"><span>Typ 3 ab<small>Tagen in Typ 1</small></span><input type="number" id="setU3" min="0" max="60"></label>
     <label><span>2 · Nur Hören → Deutsch<small>ab Tagen in Typ 1</small></span><input type="number" id="setU2" min="0" max="60"></label>
-    <label><span>4 · Deutsch → Dänisch<small id="u4note">ab Tagen in Typ 1</small></span><input type="number" id="setU4" min="0" max="60"></label>
+    <label><span>4 · Deutsch → <span class="lname"></span><small id="u4note">ab Tagen in Typ 1</small></span><input type="number" id="setU4" min="0" max="60"></label>
     <label><span>Leichte Art pausieren<small>ab Tagen der schweren</small></span><input type="number" id="setRet" min="7" max="120"></label>
   </div>
   <div class="set">
@@ -428,7 +460,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
       <div id="fbBox"></div>
       <form class="ans" id="ansForm" autocomplete="off">
         <input id="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Antwort">
-        <div class="keys" id="keys"><button type="button" data-k="æ">æ</button><button type="button" data-k="ø">ø</button><button type="button" data-k="å">å</button></div>
+        <div class="keys" id="keys"></div>
         <div class="acts" id="acts"></div>
         <div class="hint" id="hint" aria-live="polite"></div>
       </form>
@@ -443,15 +475,16 @@ function noWords(e){console.error('vocab.txt:',e);document.body.className='';
 VOCAB.then(start,noWords);
 function start(TXT){
 /* ---------------- data: vocab.txt ---------------- */
-/* W: [Dänisch, Deutsch, Lektion, Abschnitt, nur verstehen], sorted by lesson and section; IDS: the number of each word's ID */
-const LES=[],W=[],IDS=[],BAD=[];
+/* „da“ stands for the language being learned, whichever it is (the first app was Danish, and saved progress uses that name), „de“ for German.
+   W: [Lernsprache, Deutsch, Lektion, Abschnitt, nur verstehen], sorted by lesson and section; IDS: the number of each word's ID */
+const LES=[],W=[],IDS=[],BAD=[],IDRE=new RegExp(`^${LANG.id}-(\\d+)$`);
 {const rows=[],seen=new Set(),secs=[];
 TXT.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((line,n)=>{
   if(!line.trim()||line[0]==='#')return;
-  const [id,da,de,tg='']=line.split('\t').map(x=>x.trim()),tags=tg.split(/\s+/),num=+(/^ld-(\d+)$/.exec(id)||[])[1];
+  const [id,da,de,tg='']=line.split('\t').map(x=>x.trim()),tags=tg.split(/\s+/),num=+(IDRE.exec(id)||[])[1];
   const [les,sec]=(tags.find(t=>t.includes('::'))||'').replace(/_/g,' ').split('::');
   const free=!tags.some(t=>t&&t!=='nur_verstehen'),p=tags.includes('nur_verstehen')?1:0; /* no lesson tag = belongs to no lesson */
-  const err=!num?'ID fehlt oder ist ungültig':seen.has(num)?'ID gibt es schon':!da||!de?'Dänisch oder Deutsch fehlt':!free&&(!les||!sec)?'Lektion::Abschnitt fehlt':'';
+  const err=!num?'ID fehlt oder ist ungültig':seen.has(num)?'ID gibt es schon':!da||!de?`${LANG.name} oder Deutsch fehlt`:!free&&(!les||!sec)?'Lektion::Abschnitt fehlt':'';
   if(err){BAD.push(`Zeile ${n+1}: ${err}`);return}
   seen.add(num);if(free){rows.push({num,l:1e9,s:0,w:[da,de,1e9,'',p]});return}
   let l=LES.indexOf(les);if(l<0){l=LES.push(les)-1;secs.push([])}
@@ -464,6 +497,9 @@ if(!W.length){noWords(BAD[0]||'empty');return}
 const N0=W.length;let N=N0;
 const LSH=LES.map((n,l)=>l===NL?'–':n.startsWith('Lektion ')?n.slice(8):n[0]);
 const $=id=>document.getElementById(id);
+/* words of the language block that stand in the page itself */
+$('flag').innerHTML=LANG.flag;$('appName').textContent=LANG.app;$('sample').textContent=LANG.sample;document.querySelectorAll('.lname').forEach(e=>e.textContent=LANG.name);
+$('keys').innerHTML=LANG.keys.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------------- text matching ---------------- */
@@ -519,11 +555,14 @@ function speakText(da){
   if(/[.?!]$/.test(s.trim())&&s.includes(' ')) return s.replace(/…/g,'');
   return s.split(', ').filter(p=>!/^[-–]/.test(p.trim())).map(p=>p.split(' / ').join(', ')).join(', ').replace(/\//g,'').replace(/…|\.\.\./g,'').trim();
 }
+/* leading words that may be left out, „en kop“ = „kop“ */
+const SMALL=new RegExp(`^(${Object.keys(LANG.small).join('|')}) `),bare=s=>s.replace(SMALL,''),gen=s=>LANG.small[(SMALL.exec(s)||[])[1]]||'';
+const plain=s=>LANG.accents?s.normalize('NFD').replace(LANG.accents,'').normalize('NFC'):s;
 const mkD=([da,de,l,sec,p])=>({da:daAlts(da),de:deAlts(de),ds:deSoft(de),sent:deSentence(de),spk:speakText(da),p:!!p});
 const D=W.map(mkD);
 const DAIDX=new Map(),DEIDX=new Map();
 const addIdx=(m,k,i)=>{if(!m.has(k))m.set(k,new Set());m.get(k).add(i)};
-const idxWord=(d,i)=>{d.da.forEach(a=>{addIdx(DAIDX,a,i);addIdx(DAIDX,a.replace(/^(at|en|et) /,''),i)});d.de.forEach(a=>addIdx(DEIDX,a,i))};
+const idxWord=(d,i)=>{d.da.forEach(a=>{addIdx(DAIDX,a,i);addIdx(DAIDX,bare(a),i)});d.de.forEach(a=>addIdx(DEIDX,a,i))};
 D.forEach(idxWord);
 function sameMeaning(i){const s=new Set([i]);for(const a of D[i].de){if(a.length<3)continue;for(const j of DEIDX.get(a)||[])s.add(j)}return s}
 /* Damerau-Levenshtein: Einfügen, Löschen, Ersetzen und ein Buchstabendreher (danahc statt danach) zählen je 1 */
@@ -539,22 +578,25 @@ function check(i,input,lang){
   const da=lang==='da';
   const x=da?norm(input):normDe(input);
   if(!x) return {res:'wrong'};
-  const strip=s=>da?s.replace(/^(at|en|et) /,''):s.replace(/^(der|die|das|ein|eine|einen|zu) /,'');
+  const strip=s=>da?bare(s):s.replace(/^(der|die|das|ein|eine|einen|zu) /,'');
   const xs=strip(x);
   const own=(da?D[i].da:D[i].de.concat(D[i].ds)).concat(accN(i,lang));
-  for(const a of own) if(a===x||strip(a)===xs) return {res:'ok'};
-  if(da){for(const j of sameMeaning(i)){if(j===i)continue;for(const a of D[j].da) if(a===x||strip(a)===xs) return {res:'ok',alt:j}}}
+  /* right word, wrong gender („el casa“) */
+  const art=a=>da&&gen(x)&&gen(a)&&gen(x)!==gen(a);
+  let wa=false;for(const a of own) if(a===x||strip(a)===xs){if(!art(a)) return {res:'ok'};wa=true}
+  if(wa) return {res:'typo',art:true};
+  if(da){for(const j of sameMeaning(i)){if(j===i)continue;for(const a of D[j].da) if((a===x||strip(a)===xs)&&!art(a)) return {res:'ok',alt:j}}}
   const idx=da?DAIDX:DEIDX;
   const hit=idx.get(x)||idx.get(xs);
   if(hit){for(const j of hit) if(j!==i) return {res:'other',j}}
   let bd=99;for(const a of own){const d=Math.min(lev(x,a),lev(xs,strip(a)));if(d<bd&&d<=tol(a))bd=d}
-  if(bd<99) return {res:'typo'};
+  if(bd<99||da&&LANG.accents&&own.some(a=>plain(strip(a))===plain(xs))) return {res:'typo'};
   return {res:'wrong'};
 }
 
 /* ---------------- state ---------------- */
-const KEY='gloser-proto-v1';
-const DEF={v:2,w:{},log:{},set:{goal:50,max:200,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,voice:'christel',fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
+const KEY=LANG.key,VOICES=LANG.voices,VDEF=Object.keys(VOICES)[0]||'phone'; /* VDEF: preset voice */
+const DEF={v:2,w:{},log:{},set:{goal:50,max:200,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,voice:VDEF,fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
 let S=null;
 const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const dkey=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
@@ -563,9 +605,9 @@ const MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','De
    Progress of words that are gone waits in S.off, in case they come back. */
 const packIds=a=>{const r=[];for(const x of a){const l=r[r.length-1];if(l&&x===l[1]+1)l[1]=x;else r.push([x,x])}return r.map(([a,b])=>a===b?a:a+'-'+b).join()};
 const openIds=s=>s.split(',').flatMap(p=>{const [a,b=a]=p.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i)});
-const LIST={ids:packIds(IDS),les:LES.slice(0,NL)},LIST0={ids:'1-1365',les:['Lektion 1','Lektion 2','Lektion 3','Lektion 4','Lektion 5','Lektion 6','Lektion 7','Lektion 8','Lektion 9','Lektion 10','Jul','Sankthans']}; /* LIST0: before vocab.txt */
+const LIST={ids:packIds(IDS),les:LES.slice(0,NL)};
 function fitList(s){
-  const was=s.list||LIST0;s.list=LIST;if(was.ids===LIST.ids&&was.les.join()===LIST.les.join())return;
+  const was=s.list||LANG.list0||LIST;s.list=LIST;if(was.ids===LIST.ids&&was.les.join()===LIST.les.join())return;
   const old=openIds(was.ids),at=new Map(IDS.map((id,i)=>[id,i])),off=s.off||{};
   const to=i=>i<old.length?at.get(old[i]):N0+i-old.length;
   const move=(o,f)=>{const r={};for(const key in o||{}){const [i,t]=key.split(':'),j=to(+i);
@@ -583,15 +625,18 @@ function load(){
 }
 
 /* ---------------- audio ---------------- */
-const SS=window.speechSynthesis||null;let daVoice=null;
-function pickVoice(){if(!SS)return;try{const v=SS.getVoices();daVoice=v.find(x=>/^da([-_]|$)/i.test(x.lang))||null}catch(e){}voiceNote()}
+const SS=window.speechSynthesis||null;let daVoice=null; /* the device's own voice for LANG */
+/* The first one that fits: LANG.region before other countries, Apple's robot voices (Eloquence: Eddy, Flo …) last */
+const VRE=new RegExp(`^${LANG.code}([-_]|$)`,'i'),vRank=v=>(v.lang.replace('_','-').toLowerCase()===LANG.region.toLowerCase()?1:0)-(/eloquence|^(eddy|flo|grandma|grandpa|großmutter|großvater|oma|opa|reed|rocko|sandy|shelley)\b/i.test(v.name)||/eloquence/i.test(v.voiceURI)?2:0);
+function pickVoice(){if(!SS)return;try{daVoice=SS.getVoices().filter(x=>VRE.test(x.lang)).reduce((a,v)=>a&&vRank(a)>=vRank(v)?a:v,null)}catch(e){}voiceNote()}
 if(SS){pickVoice();try{SS.addEventListener('voiceschanged',pickVoice)}catch(e){}}
 let toastT=0;function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3500)}
-/* Aufgenommene Stimmen (Microsoft Azure): je eine Datei normal und eine für „Langsam“ (halbes Tempo). Geladen wird nur die gewählte Stimme.
+/* Aufgenommene Stimmen (LANG.voices, Microsoft Azure): je eine Datei normal und eine für „Langsam“ (halbes Tempo). Geladen wird nur die gewählte Stimme.
    Aufbau: 4 Byte Länge, dann JSON {Text:[Anfang,Länge]}, dann die MP3s. Bleibt fürs Offline-Lernen gespeichert.
    Die Stimme des Geräts spricht, wenn sie gewählt ist, solange die Datei noch fehlt und bei Wörtern, die nicht in der Datei sind. */
-const VOICES={christel:{n:'Christel HD',f:['voice/christel-c5a18a26.bin','voice/christel-langsam-a7780c57.bin']},jeppe:{n:'Jeppe',f:['voice/jeppe-3259c728.bin','voice/jeppe-langsam-45dbd101.bin']}},VCACHE='laerdansk-voice',packs={},packP={};
-const usePhone=()=>S.set.voice==='phone'&&!!daVoice,voice=()=>VOICES[S.set.voice]||VOICES.christel;
+const VCACHE=LANG.voiceCache,packs={},packP={};
+const usePhone=()=>!!daVoice&&(S.set.voice==='phone'||!VOICES[VDEF]),voice=()=>VOICES[S.set.voice]||VOICES[VDEF]||{n:'',f:[]};
+const NOVOICE=`Auf diesem Gerät gibt es keine Stimme für ${LANG.name}`;
 function loadPack(f){
   if(!packP[f]){packP[f]=(async()=>{
     let c=null,r=null;try{c=await caches.open(VCACHE);r=await c.match(f)}catch(e){}
@@ -609,6 +654,7 @@ setTimeout(()=>{if(!daVoice)pickVoice();loadVoice().catch(()=>{})},2500);
 const AU=new Audio(),HUSH='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';let auURL='';
 function sayFile(text,slow,seq,doneF,tap){
   const f=voice().f[slow?1:0],fail=m=>{if(seq!==sayN)return;doneF();toast(m)};
+  if(!f)return fail(NOVOICE);
   const play=()=>{if(seq!==sayN)return;const p=packs[f],at=p&&p.at[text];if(!at)return fail('Vorlesen ging nicht');
     if(auURL)URL.revokeObjectURL(auURL);auURL=URL.createObjectURL(new Blob([new Uint8Array(p.b,p.o+at[0],at[1])],{type:'audio/mpeg'}));
     /* „Langsam“ ist eine eigene Aufnahme und läuft unverändert; Sprechtempo 0.9 (Standard) = wie aufgenommen */
@@ -625,8 +671,8 @@ function voiceNote(){
   const el=$('voiceNote'),se=$('setVoice');if(!S||!el)return;
   const o=Object.entries(VOICES).map(([k,v])=>[k,v.n]);if(daVoice)o.push(['phone','Stimme des Geräts']);
   if(se.options.length!==o.length)se.innerHTML=o.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
-  se.value=usePhone()?'phone':VOICES[S.set.voice]?S.set.voice:'christel';
-  const f=voice().f;el.textContent=usePhone()?'Aktiv: '+daVoice.name:f.every(x=>packs[x])?'Computerstimme von Microsoft Azure':f.some(x=>packP[x]&&!packs[x])?voice().n+' wird geladen …':'Noch nicht geladen, dafür ist Internet nötig';
+  se.value=usePhone()?'phone':VOICES[S.set.voice]?S.set.voice:VDEF;
+  const f=voice().f;el.textContent=usePhone()?'Aktiv: '+daVoice.name:!f.length?NOVOICE:f.every(x=>packs[x])?'Computerstimme von Microsoft Azure':f.some(x=>packP[x]&&!packs[x])?voice().n+' wird geladen …':'Noch nicht geladen, dafür ist Internet nötig';
 }
 let sayN=0;
 /* wait: lieber auf die gewählte Stimme warten, als so lange die des Geräts zu nehmen */
@@ -659,7 +705,7 @@ const autoSay=i=>{if(S.set.auto)say(D[i].spk)};
 const SPK='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
 
 /* ---------------- scheduling (FSRS-5) ---------------- */
-/* Abfragearten: t1 Lesen & Hören → Deutsch, t2 Nur Hören → Deutsch, t3 Deutsch & Hören → Dänisch, t4 Deutsch → Dänisch */
+/* Abfragearten: t1 Lesen & Hören → Deutsch, t2 Nur Hören → Deutsch, t3 Deutsch & Hören → Lernsprache, t4 Deutsch → Lernsprache */
 const TYPES={t1:{ans:'de'},t2:{ans:'de'},t3:{ans:'da'},t4:{ans:'da'}};
 const CREDIT={t2:['t1'],t3:['t1'],t4:['t3','t1']};
 const FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
@@ -812,13 +858,13 @@ function buildLI(){LI=LES.map(()=>[]);for(let i=0;i<N0;i++)LI[W[i][2]].push(i);(
 
 /* ---------------- views ---------------- */
 function lesStats(li,v){const es=[];for(const i of LI[li]){const e=strength(i,v);if(e!=='na')es.push(e)}return {es,st:es.filter(e=>e!==null).sort((a,b)=>b-a)}}
-const secName=s=>s==='Einstieg'||s==='Værd at læse'?s:s==='Extra'?'Eigene Wörter':s?'Abschnitt '+s:'Weitere Wörter';
+const secName=s=>s==='Einstieg'||LANG.sections[s]?s:s==='Extra'?'Eigene Wörter':s?'Abschnitt '+s:'Weitere Wörter';
 function openWord(i){selWord=i;showDetail(i);$('sheet').hidden=false;document.querySelectorAll('.k.sel').forEach(b=>b.classList.remove('sel'));const b=BK.els[i];if(b&&b.classList.contains('tile'))b.classList.add('sel');$('sheet').querySelector('.sheetbody').scrollTop=0;autoSay(i)}
 function closeWord(){$('sheet').hidden=true;selWord=null;document.querySelectorAll('.k.sel').forEach(b=>b.classList.remove('sel'))}
 function openLesson(li){closeWord();if(tab!=='book'){BK.needReset=true;showTab('book')}else if(BK.mode==='les')resetBook();scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>openLes(li)))}
 /* ---------------- book stage: Buch → Lektion → Abschnitt ---------------- */
 const BK={built:false,needReset:true,mode:'book',cur:null,focus:null,B:null,L:null,H:400,W:0,pick:false,SL:[],LB:[],LG:[],els:[],at:[],mv:[]};
-const secShort=s=>s==='Einstieg'?'E':s==='Værd at læse'?'V':s==='Extra'?'+':s||'•';
+const secShort=s=>s==='Einstieg'?'E':LANG.sections[s]||(s==='Extra'?'+':s||'•');
 const tileText=da=>da.replace(/,\s*-.*$/,'');
 function inkOf(e){if(e===null||e==='na')return 'var(--mut)';const t=Math.min(1,Math.log(1+e)/Math.log(31));return t>.3&&t<.66?'#1b1b1f':'#fff'}
 let _cv=null;function twd(t,f){if(!_cv)_cv=document.createElement('canvas').getContext('2d');_cv.font=f+' '+getComputedStyle(document.body).fontFamily;return _cv.measureText(t).width}
@@ -907,8 +953,8 @@ function renderBook(){buildStage();recolor();
 
 let tab='home',view='all',selWord=null;
 function showTab(t){tab=t;['home','book','words','set'].forEach(k=>$('s-'+k).hidden=k!==t);document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t));if(document.querySelector(`nav button[data-tab="${t}"]`))document.querySelector(`nav button[data-tab="${t}"]`).setAttribute('aria-current','page');render();scrollTo(0,0)}
-/* Streak-Stufen: ab min Tagen in Folge, dänischer Name, deutsche Bedeutung, Größe auf der Startseite */
-const TIERS=[{min:1,n:'Gnist',de:'Funke',z:28},{min:5,n:'Flamme',de:'Flamme',z:30},{min:10,n:'Ild',de:'Feuer',z:33},{min:25,n:'Lejrbål',de:'Lagerfeuer',z:36},{min:50,n:'Bavn',de:'Signalfeuer',z:39},{min:100,n:'Sankthansbål',de:'Johannisfeuer',z:43}];
+/* Streak-Stufen: ab min Tagen in Folge, Größe auf der Startseite, Name in der Lernsprache, deutsche Bedeutung */
+const TIERS=[[1,28],[5,30],[10,33],[25,36],[50,39],[100,43]].map(([min,z],k)=>({min,z,n:LANG.tiers[k][0],de:LANG.tiers[k][1]}));
 const tierOf=n=>TIERS.filter(x=>n>=x.min).pop();
 /* Bilder dazu: 64 × 64, Boden bei y = 60, Flammen sind das 🔥-Emoji */
 const flame=(x,y,z)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle">🔥</text>`,
@@ -923,20 +969,18 @@ const FIRES=[
   log(4,60,30,50,6)+log(60,60,34,50,6)+log(17,61,32,48,6)+log(47,61,32,48,6)+flame(13,55,28)+flame(51,55,28)+flame(32,48,54)+flame(32,58,28)+spark(8,20)+spark(55,16)+spark(15,8)+spark(49,5)+spark(60,30)];
 /* t = Eintrag aus TIERS; ohne Streak das erste Feuer in Grau */
 const fire=t=>`<svg class="fire${t?'':' off'}" style="--fz:${(t||TIERS[0]).z}" viewBox="0 0 64 64" aria-hidden="true">${FIRES[TIERS.indexOf(t||TIERS[0])]}</svg>`;
-const DKD=['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'],DKM=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
-function homeHead(){const d=new Date(today()*864e5),s=`${DKD[d.getUTCDay()]} d. ${d.getUTCDate()}. ${DKM[d.getUTCMonth()]}`;$('hDate').textContent=s[0].toUpperCase()+s.slice(1);
-  const h=new Date().getHours();$('hGreet').textContent=(h<5?'God nat':h<10?'God morgen':h<17?'Goddag':h<22?'God aften':'God nat')+' 👋'}
+function homeHead(){const d=new Date(today()*864e5);$('hDate').textContent=LANG.date(d.getUTCDay(),d.getUTCDate(),d.getUTCMonth());$('hGreet').textContent=LANG.greet(new Date().getHours())+' 👋'}
 /* Startseite ohne Scrollen: Kalender-Karte füllt den Rest des Bildschirms, Kästchen so groß wie möglich (gut lesbar) */
 function layoutHomeCal(){const el=$('hCal');if(!el||$('s-home').hidden)return;const wd=el.clientWidth||320;el.innerHTML=calSVG(Math.max(8,Math.floor((wd-22)/17)),14,true)}
 function streakUI(n){const t=tierOf(n),nx=TIERS.find(x=>x.min>n),pv=t?t.min:0;
   $('hFire').innerHTML=fire(t);
-  $('hDk').textContent=n===0?'Lær lidt i dag':`Dag ${n} i træk`;
+  $('hDk').textContent=n===0?LANG.streak0:LANG.streak(n);
   $('hLab').textContent=n===0?'Heute lernen, um zu starten':`${t.n} · ${n} ${n===1?'Tag':'Tage'} in Folge`;
   $('hNext').innerHTML=nx?`Noch ${nx.min-n} ${nx.min-n===1?'Tag':'Tage'} bis ${fire(nx)} ${nx.n}<div class="sbar"><i style="width:${Math.round((n-pv)/(nx.min-pv)*100)}%"></i></div>`:'Alle Stufen geschafft'}
 /* ---------------- eigene Wörter: hinzufügen, teilen, übernehmen ---------------- */
 const isDel=i=>i>=N0&&!!(S.custom[i-N0]||{}).del;
 function applyCustom(){S.custom=S.custom||[];for(let k=W.length-N0;k<S.custom.length;k++){const c=S.custom[k],w=[c.da,c.de,lx(c.l),'Extra',c.p?1:0],i=W.length;W.push(w);D.push(mkD(w));if(!c.del)idxWord(D[i],i)}N=W.length;buildLI();SR.idx=null}
-function unindex(i){for(const a of D[i].da){DAIDX.get(a)?.delete(i);DAIDX.get(a.replace(/^(at|en|et) /,''))?.delete(i)}for(const a of D[i].de)DEIDX.get(a)?.delete(i)}
+function unindex(i){for(const a of D[i].da){DAIDX.get(a)?.delete(i);DAIDX.get(bare(a))?.delete(i)}for(const a of D[i].de)DEIDX.get(a)?.delete(i)}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function cwExists(da,de){const a=snorm(da),b=snorm(de);for(let i=0;i<N;i++){if(isDel(i))continue;if(snorm(W[i][0])===a&&snorm(W[i][1])===b)return i}return -1}
 function addCustoms(list){let n=0;const nx=[];for(const c of list){if(cwExists(c.da,c.de)>=0)continue;S.custom.push({id:c.id||rid(),da:c.da.trim(),de:c.de.trim(),l:c.l,p:!!c.p,ts:Date.now()});if(c.nx)nx.push(N0+S.custom.length-1);n++}if(n){applyCustom();setNext(nx,true);if(BK.built){ensureEls();recolor()}}return n}
@@ -945,11 +989,12 @@ function moveCustom(k,l){const i=N0+k;S.custom[k].l=l;W[i][2]=lx(l);save();build
 function delCustom(k){const c=S.custom[k];if(!c||c.del)return;c.del=true;const i=N0+k;delete S.w[i];delete S.hold[i];unindex(i);save();buildLI();SR.idx=null;if(BK.built)ensureEls();render();toast(`„${c.da}“ gelöscht`)}
 function openSheet(html){$('detail').innerHTML=html;$('sheet').hidden=false;$('sheet').querySelector('.sheetbody').scrollTop=0}
 let cwRecent=[];
-function cwAddSheet(){cwRecent=[];openSheet(`<div class="shh">Eigenes Wort</div><form class="cwf" id="cwForm"><label>Dänisch<input name="da" required autocomplete="off" autocapitalize="none" spellcheck="false"></label><label>Deutsch<input name="de" required autocomplete="off"></label><label>Lektion<select name="l">${lesOpts(-1)}</select></label><label class="chk"><input type="checkbox" name="p"><span>nur verstehen</span></label><label class="chk"><input type="checkbox" name="x" checked><span>in die Warteschlange packen</span></label><button class="btn pri" type="submit">Hinzufügen</button></form><div class="cwrec" id="cwRec"></div>`);setTimeout(()=>{const f=$('cwForm');if(f)f.elements.da.focus()},60)}
+function cwAddSheet(){cwRecent=[];openSheet(`<div class="shh">Eigenes Wort</div><form class="cwf" id="cwForm"><label>${LANG.name}<input name="da" required autocomplete="off" autocapitalize="none" spellcheck="false"></label><label>Deutsch<input name="de" required autocomplete="off"></label><label>Lektion<select name="l">${lesOpts(-1)}</select></label><label class="chk"><input type="checkbox" name="p"><span>nur verstehen</span></label><label class="chk"><input type="checkbox" name="x" checked><span>in die Warteschlange packen</span></label><button class="btn pri" type="submit">Hinzufügen</button></form><div class="cwrec" id="cwRec"></div>`);setTimeout(()=>{const f=$('cwForm');if(f)f.elements.da.focus()},60)}
 function b64e(s){const by=new TextEncoder().encode(s);let b='';for(const x of by)b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}
-const cwCode=cs=>'G1.'+b64e(JSON.stringify(cs.map(c=>[c.id,c.da,c.de,c.l,c.p?1:0])));
-function cwDecode(txt){const m=/G1\.([A-Za-z0-9_-]+)/.exec(txt||'');if(!m)return null;try{const a=JSON.parse(b64d(m[1]));if(!Array.isArray(a))return null;
+const cwCode=cs=>LANG.share+'.'+b64e(JSON.stringify(cs.map(c=>[c.id,c.da,c.de,c.l,c.p?1:0])));
+const SHARE=new RegExp(LANG.share+'\\.([A-Za-z0-9_-]+)');
+function cwDecode(txt){const m=SHARE.exec(txt||'');if(!m)return null;try{const a=JSON.parse(b64d(m[1]));if(!Array.isArray(a))return null;
   return a.filter(x=>Array.isArray(x)&&typeof x[1]==='string'&&typeof x[2]==='string'&&x[1].trim()&&x[2].trim()).map(x=>({id:String(x[0]||''),da:x[1].slice(0,120),de:x[2].slice(0,160),l:Number.isInteger(x[3])&&x[3]>=0&&x[3]<NL?x[3]:-1,p:!!x[4]}))}catch(e){return null}}
 /* Check list for sharing and importing: one box per word, one per lesson, one for all. items: {da,de,l,p,have} */
 function pickHTML(items){const by=new Map();items.forEach((c,n)=>{const l=lx(c.l);if(!by.has(l))by.set(l,[]);by.get(l).push(n)});
@@ -963,7 +1008,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.pkg){docume
   else if(t.dataset.pk)pickSync();else if(t.dataset.wl){const i=+t.dataset.wl;if(t.checked)WL.sel.add(i);else WL.sel.delete(i);wlSync()}else if(t.id==='wlAll'){WL.sel=new Set(t.checked?wlNow:[]);renderWL()}else if(t.id==='wlL'){WL.l=t.value;WL.sel=null;WL.n=40;renderWL()}else if(t.dataset.cwles)moveCustom(+t.dataset.cwles,+t.value)});
 let shareText='',shareItems=[];
 function shareSync(){const cs=picked().map(n=>shareItems[n]),url=(/^http/.test(location.protocol)?location.origin+location.pathname+'#':'')+cwCode(cs);
-  shareText=cs.length?`Dänisch – ${cs.length} ${cs.length===1?'eigenes Wort':'eigene Wörter'}:\n${cs.map(c=>`• ${c.da} – ${c.de}${c.l<0?'':` (${LES[c.l]})`}`).join('\n')}\n\nZum Übernehmen antippen:\n${url}`:'';
+  shareText=cs.length?`${LANG.name} – ${cs.length} ${cs.length===1?'eigenes Wort':'eigene Wörter'}:\n${cs.map(c=>`• ${c.da} – ${c.de}${c.l<0?'':` (${LES[c.l]})`}`).join('\n')}\n\nZum Übernehmen antippen:\n${url}`:'';
   $('shTxt').value=shareText;for(const id of ['shGo','shCopy'])if($(id))$(id).disabled=!cs.length}
 function cwShareSheet(){shareItems=S.custom.filter(c=>!c.del);if(!shareItems.length){toast('Noch keine eigenen Wörter');return}
   openSheet(`<div class="shh">Eigene Wörter teilen</div>${pickHTML(shareItems)}<textarea class="shta" id="shTxt" readonly aria-label="Text zum Teilen"></textarea><div class="tools stick">${navigator.share?'<button class="btn pri" id="shGo">Teilen …</button>':''}<button class="btn${navigator.share?'':' pri'}" id="shCopy">Kopieren</button></div>`);pickSync()}
@@ -1011,9 +1056,10 @@ function wlAct(a){const is=wlNow.filter(i=>WL.sel.has(i)),n=is.length,w=n===1?`�
   WL.sel=null;touched()}
 
 /* ---------------- Sicherung: herunterladen / hochladen ---------------- */
-function exportProgress(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'gloser',format:1,exported:new Date().toISOString(),S})],{type:'application/json'}));a.download=`laer-dansk-fortschritt-${dkey(today())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Sicherung heruntergeladen')}catch(e){toast('Herunterladen geht hier nicht')}}
+function exportProgress(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:LANG.backup,format:1,exported:new Date().toISOString(),S})],{type:'application/json'}));a.download=`${LANG.file}-fortschritt-${dkey(today())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Sicherung heruntergeladen')}catch(e){toast('Herunterladen geht hier nicht')}}
 let impState=null;
-function readBackup(txt){let o;try{o=JSON.parse(txt)}catch(e){return null}const s=o&&o.app==='gloser'&&o.S?o.S:o;if(!s||typeof s!=='object'||typeof s.w!=='object'||typeof s.log!=='object'||!(s.v>=2))return null;return {s,when:o.exported||null}}
+function readBackup(txt){let o;try{o=JSON.parse(txt)}catch(e){return null}if(o&&o.app&&o.app!==LANG.backup)return null; /* from the app of another language */
+  const s=o&&o.app&&o.S?o.S:o;if(!s||typeof s!=='object'||typeof s.w!=='object'||typeof s.log!=='object'||!(s.v>=2))return null;return {s,when:o.exported||null}}
 function showImpInfo(b){const s=b.s,started=Object.keys(s.w||{}).length,days=Object.values(s.log||{}).filter(e=>(e.n||0)+(e.p||0)>0).length,cw=(s.custom||[]).filter(c=>!c.del).length,dt=b.when?new Date(b.when).toLocaleDateString('de-DE'):'unbekannt';
   $('impInfo').innerHTML=`<div style="background:var(--soft);border-radius:12px;padding:12px 14px">Sicherung vom <b>${esc(dt)}</b>: ${started} Wörter begonnen · ${days} Lerntage${cw?` · ${cw} ${cw===1?'eigenes Wort':'eigene Wörter'}`:''}.<br><span class="mut">Ersetzt den jetzigen Fortschritt.</span><div class="tools" style="margin-top:10px"><button class="btn danger" id="impGo">Ersetzen</button><button class="btn" id="impNo">Abbrechen</button></div></div>`}
 function applyBackup(){if(!impState)return;try{localStorage.setItem(KEY,JSON.stringify(impState.s))}catch(e){toast('Speichern nicht möglich');return}
@@ -1022,8 +1068,9 @@ function applyBackup(){if(!impState)return;try{localStorage.setItem(KEY,JSON.str
   load();applyVis();applyCustom();BK.needReset=true;SR.idx=null;impState=null;$('impInfo').innerHTML='';toast('Fortschritt übernommen');showTab('home')}
 
 /* ---------------- Nachschlagen (Antwort-Karte) ---------------- */
-/* Suche verzeiht fehlende Sonderzeichen: ä/ae/a, ø/oe/o, å/aa/a, ü/ue/u … werden gleich behandelt */
-const snorm=s=>s.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[éè]/g,'e').replace(/[^a-z0-9]+/g,' ').replace(/(ae|oe|ue|aa)/g,m=>m[0]).trim();
+/* Suche verzeiht fehlende Sonderzeichen: ä/ae/a, ü/ue/u … und die aus LANG.fold (ø/oe/o, å/aa/a) werden gleich behandelt */
+const FOLD={'ä':'ae','ö':'oe','ü':'ue','ß':'ss','é':'e','è':'e',...LANG.fold};
+const snorm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,c=>FOLD[c]||' ').replace(/ +/g,' ').replace(/(ae|oe|ue|aa)/g,m=>m[0]).trim();
 const SR={idx:null,top:null};
 function slev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1.25));p=c}return p[b.length]}
 function sIdx(){if(SR.idx)return SR.idx;SR.idx=W.map(([da,de],i)=>{if(isDel(i))return null;let hw=da,f='';if(!/[.?!…]$/.test(da)&&da.includes(', ')){const k=da.indexOf(', ');hw=da.slice(0,k);f=da.slice(k+2)}return {i,hw,f,nhw:snorm(hw),nda:snorm(da),nde:snorm(de),nalt:(D[i].de||[]).map(snorm)}}).filter(Boolean);return SR.idx}
@@ -1032,9 +1079,8 @@ function wsearch(q){const n=snorm(q);if(!n)return [];const R=[];
   if(!R.length&&n.length>=3){const lim=n.length>=7?2:1;for(const x of sIdx()){let b=9,sd='',whole=false;for(const [f,s2] of [[x.nhw,'da'],[x.nde,'de']])for(const tk of f.split(' ')){const d=slev(tk,n);if(d<b||(d===b&&tk===f&&!whole)){b=d;sd=s2;whole=tk===f}}if(b<=lim*1.25)R.push({x,s:20-b*3+(whole?2:0),side:sd,fz:true})}}
   return R.sort((a,b)=>b.s-a.s||W[a.x.i][0].length-W[b.x.i][0].length)}
 /* markiert die Fundstelle – auch bei ä/ae, ø/oe usw.; bevorzugt Wortanfänge */
-const NMAP={'æ':'ae','ø':'oe','å':'aa','ä':'ae','ö':'oe','ü':'ue','ß':'ss','é':'e','è':'e'};
 function hlN(s,q){const n=snorm(q);if(!n)return esc(s);const ex=[];
-  for(let k=0;k<s.length;k++){const c=s[k].toLowerCase(),r=NMAP[c]||(/[a-z0-9]/.test(c)?c:' ');for(const ch of r)ex.push([ch,k])}
+  for(let k=0;k<s.length;k++){const c=s[k].toLowerCase(),r=FOLD[c]||(/[a-z0-9]/.test(c)?c:' ');for(const ch of r)ex.push([ch,k])}
   let ns='',m0=[],m1=[];for(let j=0;j<ex.length;j++){const ch=ex[j][0];if(ch===' '&&ns.endsWith(' '))continue;
     const two=ex[j+1]&&ch+ex[j+1][0];if(two&&/^(ae|oe|ue|aa)$/.test(two)){ns+=ch;m0.push(ex[j][1]);m1.push(ex[j+1][1]);j++;continue}
     ns+=ch;m0.push(ex[j][1]);m1.push(ex[j][1])}
@@ -1046,7 +1092,7 @@ function renderSearch(){const q=$('hq').value;$('hqx').hidden=!q;const el=$('hre
   const top=R.find(r=>r.x.i===SR.top)||R[0],x=top.x,i=x.i,[da,de,l,sec]=W[i],rest=R.filter(r=>r!==top).slice(0,8);
   const hlq=(s,ok=true)=>ok?hlN(s,q):esc(s);
   el.innerHTML=`${top.fz&&top===R[0]?`<p class="mean">Meintest du <button data-mean="${esc(x.hw)}">${esc(x.hw)}</button>?</p>`:''}
-  <div class="acard"><div class="dir">${top.side==='de'?'Deutsch → Dänisch':'Dänisch → Deutsch'}</div>${pausedBar(i)}
+  <div class="acard"><div class="dir">${top.side==='de'?'Deutsch → '+LANG.name:LANG.name+' → Deutsch'}</div>${pausedBar(i)}
   <div class="dw"><b>${hlq(x.hw,top.side==='da')}</b><button class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>
   ${x.f?`<div class="forms">Formen: ${esc(x.f)}</div>`:''}
   <div class="ade">${hlq(de,top.side==='de')}</div>${accChips(i,'de')}
@@ -1065,7 +1111,7 @@ function render(){
     const a=answersToday(),p=plan(),tg=updTgt(a,p);$('hBar').style.width=(tg?Math.min(100,a/tg*100):100)+'%';
     const b=$('goBtn');
     const done=!p.rev.length&&!p.news.length&&!p.rel.length;$('todayBox').classList.toggle('isdone',done);$('moreActs').hidden=!done;if(done){const m=moreUI(),b=$('moreActs').firstChild;b.classList.toggle('grey',m.grey);b.innerHTML='Weiter üben'+(m.small?`<small>${m.small}</small>`:'')}
-    $('tTitle').textContent=done?'I dag er klaret!':'Dagens øvelse';$('hToday').textContent=tg?`${done?'Heute erledigt':'Heutige Übung'} · ${a} von ${tg}`:'Heute nichts fällig';
+    $('tTitle').textContent=done?LANG.done:LANG.todo;$('hToday').textContent=tg?`${done?'Heute erledigt':'Heutige Übung'} · ${a} von ${tg}`:'Heute nichts fällig';
     $('goSub').textContent=p.news.length?newTxt(p.news.length):'Keine neuen Wörter';
     layoutHomeCal();
   }
@@ -1097,7 +1143,7 @@ function stepper(i){
 }
 function showDetail(i){
   const [da,de,l,sec]=W[i];
-  $('detail').innerHTML=`<div class="sm mut">${esc(LES[l])} · ${esc(secName(sec))}${D[i].p?' · kursiv':''}</div>${pausedBar(i)}<h3><span>${esc(da)}</span><button class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></h3>${accChips(i,'da').replace('class="alts"','class="alts big"')}<div class="de">${esc(de)}</div>${accChips(i,'de')}<form class="accadd" data-accform="${i}"><input name="v" placeholder="Weitere Antwort" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Weitere richtige Antwort"><select name="l" aria-label="Sprache"><option value="de">Deutsch</option>${D[i].p?'':'<option value="da">Dänisch</option>'}</select><button class="btn" type="submit">Hinzufügen</button></form>${stepper(i)}${S.w[i]&&S.hold[i]?'':`<div class="tools">${nextBtn(i)}${holdBtn(i)}</div>`}${i>=N0?`<label class="cwles">Lektion<select data-cwles="${i-N0}">${lesOpts(S.custom[i-N0].l)}</select></label>`:''}`;
+  $('detail').innerHTML=`<div class="sm mut">${esc(LES[l])} · ${esc(secName(sec))}${D[i].p?' · kursiv':''}</div>${pausedBar(i)}<h3><span>${esc(da)}</span><button class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></h3>${accChips(i,'da').replace('class="alts"','class="alts big"')}<div class="de">${esc(de)}</div>${accChips(i,'de')}<form class="accadd" data-accform="${i}"><input name="v" placeholder="Weitere Antwort" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Weitere richtige Antwort"><select name="l" aria-label="Sprache"><option value="de">Deutsch</option>${D[i].p?'':`<option value="da">${LANG.name}</option>`}</select><button class="btn" type="submit">Hinzufügen</button></form>${stepper(i)}${S.w[i]&&S.hold[i]?'':`<div class="tools">${nextBtn(i)}${holdBtn(i)}</div>`}${i>=N0?`<label class="cwles">Lektion<select data-cwles="${i-N0}">${lesOpts(S.custom[i-N0].l)}</select></label>`:''}`;
 }
 
 /* ---------------- study session ---------------- */
@@ -1138,7 +1184,7 @@ function startSession(m){
   showCard();
 }
 function endSession(){$('study').hidden=true;document.body.style.overflow='';render()}
-/* Eingabefeld und æ ø å nur, solange man tippen kann */
+/* Eingabefeld und Sondertasten (LANG.keys) nur, solange man tippen kann */
 function typing(on){$('ans').hidden=!on;$('keys').hidden=!on||TYPES[cur.t].ans!=='da'}
 function setActs(html){const a=$('acts');a.innerHTML=html;a.classList.toggle('four',a.children.length>3)}
 function showCard(){
@@ -1161,12 +1207,12 @@ function showCard(){
   else if(tr.head&&!tr.reps&&!cur.rep&&!cur.prac)$('firstBar').innerHTML='<div class="firstbar">Neue Abfrageart</div>';
   chip.className='chip'+(cur.prac?' prac':' rep');chip.textContent=[cur.prac&&'Üben',cur.rep&&'Nochmal'].filter(Boolean).join(' · ');chip.hidden=!chip.textContent;
   typing(true);inp.value='';inp.classList.remove('no');
-  const ansDa=TYPES[t].ans==='da';inp.lang=ansDa?'da':'de';
+  const ansDa=TYPES[t].ans==='da';inp.lang=ansDa?LANG.code:'de';
   let pr='';
   if(t==='t1'){pr=`<div class="prompt"><div class="big">${esc(da)}</div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>`;inp.placeholder='Auf Deutsch …'}
   else if(t==='t2'){pr=`<div class="listen"><button type="button" class="play" data-say="${i}" aria-label="Anhören"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="btn" data-slow="${i}">Langsam</button></div>`;inp.placeholder='Auf Deutsch …'}
-  else if(t==='t3'){pr=`<div class="prompt"><div class="big">${esc(de)}</div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>`;inp.placeholder='Auf Dänisch …'}
-  else {pr=`<div class="prompt"><div class="big">${esc(de)}</div></div>`;inp.placeholder='Auf Dänisch …'}
+  else if(t==='t3'){pr=`<div class="prompt"><div class="big">${esc(de)}</div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>`;inp.placeholder=`Auf ${LANG.name} …`}
+  else {pr=`<div class="prompt"><div class="big">${esc(de)}</div></div>`;inp.placeholder=`Auf ${LANG.name} …`}
   $('promptBox').innerHTML=pr;
   if(t!=='t4')autoSay(i);
   if(S.set.flip&&!ansDa){typing(false);setActs('<button type="submit" class="btn pri">Antwort zeigen</button>');actFocus();return}
@@ -1175,7 +1221,7 @@ function showCard(){
   if(self)$('hint').textContent='Selbst vergleichen.';
   inp.focus({preventScroll:true});
 }
-/* Nur die Antwort, die Frage steht ja noch oben. Beim Hören auch das dänische Wort, es steht sonst nirgends */
+/* Nur die Antwort, die Frage steht ja noch oben. Beim Hören auch das Wort selbst, es steht sonst nirgends */
 function solutionHTML(i,mine,cls){
   const [da,de]=W[i],t=cur.t,ansDe=TYPES[t].ans==='de';
   return `<div class="sol">${t==='t1'?'':`<div class="da">${esc(da)}${t==='t4'?`<button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button>`:''}</div>${accChips(i,'da').replace('class="alts"','class="alts big"')}`}${ansDe?`<div class="de${t==='t1'?' only':''}">${esc(de)}</div>${accChips(i,'de')}`:''}${mine?`<div class="mine">Deine Antwort: ${cls==='bad'?'<s>'+esc(mine)+'</s>':esc(mine)}</div>`:''}</div>`;
@@ -1184,7 +1230,7 @@ function feedback(cls,msg,i,mine){$('fbBox').innerHTML=`<div class="fb ${cls}" a
 const kindOf=tr=>cur.rep?'rep':tr.st==='new'?'first':'rev';
 function addAcc(i,lang,val){val=(val||'').trim();const n=(lang==='da'?norm:normDe)(val);if(!n)return false;S.acc=S.acc||{};const a=S.acc[i]||(S.acc[i]={});const l=a[lang]||(a[lang]=[]);if(l.some(x=>(x.n||x)===n))return false;l.push({t:val,n});save();return true}
 function rmAcc(i,lang,n){const a=(S.acc||{})[i];if(!a||!a[lang])return;a[lang]=a[lang].filter(x=>(x.n||x)!==n);if(!a[lang].length)delete a[lang];if(!a.de&&!a.da)delete S.acc[i];save()}
-function accChips(i,lang){const l=((S.acc||{})[i]||{})[lang]||[];return l.length?`<div class="alts">${l.map(x=>`<span class="alt">${esc(x.t||x)}<em>${lang==='de'?'DE':'DA'}</em><button type="button" class="chipx" data-rmi="${i}" data-rml="${lang}" data-rmn="${esc(x.n||x)}" aria-label="Entfernen">×</button></span>`).join('')}</div>`:''}
+function accChips(i,lang){const l=((S.acc||{})[i]||{})[lang]||[];return l.length?`<div class="alts">${l.map(x=>`<span class="alt">${esc(x.t||x)}<em>${lang==='de'?'DE':LANG.code.toUpperCase()}</em><button type="button" class="chipx" data-rmi="${i}" data-rml="${lang}" data-rmn="${esc(x.n||x)}" aria-label="Entfernen">×</button></span>`).join('')}</div>`:''}
 function sentExact(i,val){const x=normDe(val);return !!x&&[normDe(deClean(W[i][1]))].concat(D[i].ds,accN(i,'de')).includes(x)}
 /* Nach einem Fehler: erst weiter, wenn die richtige Antwort abgetippt ist. wrongVal = falsche Antwort, für „Meine Antwort stimmt“ */
 let wrongVal='';const NOTED='Gemerkt – deine Antwort zählt ab jetzt als richtig.';
@@ -1251,7 +1297,7 @@ function submit(dontKnow,know){
   if(t==='t2'||t==='t4')autoSay(i);
   if(r.res==='ok'){const alt=r.alt!==undefined;feedback('ok',alt?'Auch richtig! Im Buch steht hier:':'Richtig!',i,alt?val:'');return correct()}
   if(r.res==='typo'){
-    if(lang==='de')feedback('ok','Richtig – kleiner Tippfehler.',i,val);else feedback('typo','Richtig – kleiner Tippfehler. So schreibt man es:',i,val);
+    if(r.art)feedback('typo','Richtig, nur der Artikel stimmt nicht:',i,val);else if(lang==='de')feedback('ok','Richtig – kleiner Tippfehler.',i,val);else feedback('typo','Richtig – kleiner Tippfehler. So schreibt man es:',i,val);
     $('fbBox').firstChild.insertAdjacentHTML('beforeend','<button type="button" class="bbtn" id="typoOk">Meine Antwort stimmt</button>');return correct();
   }
   if(r.res==='other'){const [oda,ode]=W[r.j];feedback('bad',`Das ist ein anderes Wort: ${esc(lang==='da'?oda:ode)} = ${esc(lang==='da'?ode:oda)}. Gesucht war:`,i,val)}
@@ -1272,7 +1318,7 @@ document.addEventListener('click',e=>{
   const cw=e.target.closest('[data-cw]');if(cw){const a=cw.dataset.cw;if(a==='add')cwAddSheet();else if(a==='share')cwShareSheet();else cwImpSheet();return}
   const cd=e.target.closest('[data-cwdel]');if(cd){if(cd.dataset.arm)delCustom(+cd.dataset.cwdel);else{cd.dataset.arm='1';cd.textContent='Löschen?';setTimeout(()=>{if(cd.isConnected){delete cd.dataset.arm;cd.textContent='×'}},3000)}return}
   if(e.target.id==='shCopy'){const ta=$('shTxt');const ok=()=>toast('Kopiert');(navigator.clipboard?navigator.clipboard.writeText(shareText):Promise.reject()).then(ok).catch(()=>{try{ta.removeAttribute('readonly');ta.select();document.execCommand('copy');ta.setAttribute('readonly','');ok()}catch(err){toast('Bitte Text markieren und kopieren')}});return}
-  if(e.target.id==='shGo'){navigator.share({title:'Dänisch-Wörter',text:shareText}).catch(()=>{});return}
+  if(e.target.id==='shGo'){navigator.share({title:`${LANG.name}-Wörter`,text:shareText}).catch(()=>{});return}
   if(e.target.closest('[data-impgo]')){const nx=$('impNx').checked,n=addCustoms(picked().map(k=>({...impItems[k],nx})));closeWord();toast(`${n} ${n===1?'Wort':'Wörter'} übernommen`);render();return}
   const pm=e.target.closest('[data-pickm]');if(pm){const m=pm.dataset.pickm;if(m==='on'||m==='off')BK.pick=m==='on';else setNext(GR[BK.cur][BK.focus].is,m==='all');bkHead();return}
   const nb=e.target.closest('[data-next]');if(nb){setNext([+nb.dataset.next],nb.getAttribute('aria-pressed')!=='true');touched();return}
@@ -1312,7 +1358,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='cwForm')return;e.preven
   const ex=cwExists(da,de);if(ex>=0){const add=nx&&!S.w[ex];if(add){setNext([ex],true);render()}toast(`„${da}“ gibt es schon (${LES[W[ex][2]]})${add?' und ist jetzt in der Warteschlange':''}`);return}
   addCustoms([{da,de,l,p,nx}]);WL.f='own';WL.l='all';WL.sel=null;cwRecent.push(`✓ ${da} – ${de}`);$('cwRec').innerHTML=cwRecent.map(esc).join('<br>');f.elements.da.value='';f.elements.de.value='';f.elements.p.checked=false;f.elements.da.focus();render()});
 document.addEventListener('input',e=>{if(e.target.id==='impTxt')impPreview()});
-$('impFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const b=readBackup(String(r.result||''));if(!b){$('impInfo').innerHTML='<span style="color:var(--red)">Keine Lær-Dansk-Sicherung, oder sie ist zu alt.</span>';impState=null;return}impState=b;showImpInfo(b)};r.readAsText(f)});
+$('impFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const b=readBackup(String(r.result||''));if(!b){$('impInfo').innerHTML='<span style="color:var(--red)">Keine '+LANG.app.replace(/ /g,'-')+'-Sicherung, oder sie ist zu alt.</span>';impState=null;return}impState=b;showImpInfo(b)};r.readAsText(f)});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-accform]');if(!f)return;e.preventDefault();const i=+f.dataset.accform,v=f.elements.v.value;if(addAcc(i,f.elements.l.value,v)){showDetail(i);const nf=document.querySelector('[data-accform]');if(nf){nf.elements.l.value=f.elements.l.value;nf.elements.v.focus()}}else{f.elements.v.value=''}});
 $('stage').addEventListener('click',e=>{const r=$('stage').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   if(BK.mode==='book'){const B=BK.B;if(!B||y>B.top+B.fh+10)return;const c=B.cell;for(let li=0;li<LI.length;li++){const g=B.g[li];if(x>=g.x0-c*.62&&x<=g.x0+g.w+c*.62){openLes(li);return}}return}
@@ -1341,8 +1387,8 @@ $('setFlip').addEventListener('change',e=>{S.set.flip=e.target.checked;save()});
 $('setPing').addEventListener('change',e=>{S.set.ping=e.target.checked;save();ping()});
 $('setAuto').addEventListener('change',e=>{S.set.auto=e.target.checked;save()});
 $('setRate').addEventListener('input',e=>{S.set.rate=+e.target.value;save()});
-$('setRate').addEventListener('change',()=>say('Hej, hvordan går det?'));
-$('setVoice').addEventListener('change',e=>{S.set.voice=e.target.value;save();voiceNote();say('Hej, hvordan går det?',false,null,true);loadVoice().catch(()=>{})});
+$('setRate').addEventListener('change',()=>say(LANG.hello));
+$('setVoice').addEventListener('change',e=>{S.set.voice=e.target.value;save();voiceNote();say(LANG.hello,false,null,true);loadVoice().catch(()=>{})});
 
 /* iPhone: Safari zoomt sonst trotzdem mit zwei Fingern */
 if(navigator.maxTouchPoints)document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
@@ -1350,7 +1396,7 @@ if(navigator.maxTouchPoints)document.addEventListener('gesturestart',e=>e.preven
 /* ---------------- boot ---------------- */
 load();applyVis();applyCustom();document.body.classList.remove('boot');render();
 if(BAD.length){console.warn('vocab.txt',BAD);toast(`vocab.txt, ${BAD[0]}${BAD.length>1?` (und ${BAD.length-1} weitere)`:''}`)}
-if(/G1\./.test(location.hash)){cwImpSheet(decodeURIComponent(location.hash));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+if(SHARE.test(location.hash)){cwImpSheet(decodeURIComponent(location.hash));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 }
 </script>
 <script>

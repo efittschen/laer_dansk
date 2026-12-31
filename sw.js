@@ -3,7 +3,10 @@
      So replacing index.html or vocab.txt on the server is enough to update the app.
    - Fonts, icons, manifest: saved copy first, refreshed in the background.
    Learning progress is in localStorage; nothing here touches it. */
-const CACHE = 'laer-dansk-v1';
+/* SPRACHE-ANFANG: in jeder Sprache ein anderer Name, später nie ändern */
+const APP = 'laer-dansk';
+/* SPRACHE-ENDE */
+const CACHE = APP + '-v1';
 const PAGE = './';
 const WORDS = 'vocab.txt';
 const FILES = [
@@ -35,7 +38,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('laer-dansk-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(APP + '-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
