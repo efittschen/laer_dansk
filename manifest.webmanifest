@@ -1,7 +1,7 @@
 {
-  "name": "Lær Dansk",
-  "short_name": "Lær Dansk",
-  "description": "Dänische Vokabeln lernen: tippen, hören, wiederholen.",
+  "name": "Name der App",
+  "short_name": "Name der App",
+  "description": "Vokabeln lernen: tippen, hören, wiederholen.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

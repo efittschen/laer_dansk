@@ -4,7 +4,7 @@
    - Fonts, icons, manifest: saved copy first, refreshed in the background.
    Learning progress is in localStorage; nothing here touches it. */
 /* SPRACHE-ANFANG: in jeder Sprache ein anderer Name, später nie ändern */
-const APP = 'laer-dansk';
+const APP = 'xx';
 /* SPRACHE-ENDE */
 const CACHE = APP + '-v1';
 const PAGE = './';

@@ -7,33 +7,32 @@
      Branch main = das Gerüst, je Sprache ein eigener Branch (dansk, espanol …). Änderungen am Gerüst kommen in main
      und von dort mit „git merge main“ in die Sprachen.
      Zur Sprache gehören außerdem vocab.txt, manifest.webmanifest, icons/, voice/ und der Name in sw.js. -->
-<title>Lær Dansk</title>
-<meta name="apple-mobile-web-app-title" content="Lær Dansk">
+<title>Name der App</title>
+<meta name="apple-mobile-web-app-title" content="Name der App">
 <script>
+/* Vorlage: im Branch der Sprache ausfüllen. Ausgefüllte Beispiele stehen in den Branches dansk und espanol. */
 const LANG={
-  app:'Lær Dansk',
-  name:'Dänisch', /* auch für „Auf Dänisch …“ */
-  code:'da',region:'da-DK', /* für die Stimme des Geräts */
+  app:'Name der App',
+  name:'Lernsprache', /* auf Deutsch, auch für „Auf Spanisch …“ */
+  code:'xx',region:'xx-XX', /* für die Stimme des Geräts, z. B. es und es-ES */
   /* Speicherorte und Kennungen: in jeder Sprach-App anders, sonst überschreiben sie sich gegenseitig den Fortschritt. Später nie ändern. */
-  key:'gloser-proto-v1',voiceCache:'laerdansk-voice',backup:'gloser',file:'laer-dansk',share:'G1',id:'ld',
-  flag:'<rect width="37" height="28" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/>', /* 37 × 28 */
+  key:'xx-v1',voiceCache:'xx-voice',backup:'xx',file:'xx',share:'XX1',id:'xx',
+  flag:'', /* Inhalt eines SVG, 37 × 28 */
   /* Schreiben und Suchen */
-  keys:['æ','ø','å'], /* Tasten unter dem Eingabefeld */
-  small:{at:'',en:'',et:''}, /* Wörtchen davor, die man weglassen darf. Mit Geschlecht (z. B. 'm', 'f') gilt ein falscher Artikel als kleiner Fehler */
+  keys:[], /* Tasten unter dem Eingabefeld */
+  small:{the:''}, /* Wörtchen davor, die man weglassen darf. Mit Geschlecht (z. B. 'm', 'f') gilt ein falscher Artikel als kleiner Fehler */
   accents:null, /* Akzente, die man vergessen darf (zählt als Tippfehler), z. B. /[\u0301\u0308]/g */
-  fold:{'æ':'ae','ø':'oe','å':'aa'}, /* so findet die Suche Wörter auch ohne Sonderzeichen */
-  sections:{'Værd at læse':'V'}, /* Abschnitte mit eigenem Namen und ihr Kürzel im Buch */
-  /* Aufgenommene Stimmen, die erste ist voreingestellt: Name, Datei normal, Datei „Langsam“. Leer = nur die Stimme des Geräts */
-  voices:{christel:{n:'Christel HD',f:['voice/christel-c5a18a26.bin','voice/christel-langsam-a7780c57.bin']},jeppe:{n:'Jeppe',f:['voice/jeppe-3259c728.bin','voice/jeppe-langsam-45dbd101.bin']}},
-  /* Texte */
-  hello:'Hej, hvordan går det?',sample:'Hvordan går det?',
-  todo:'Dagens øvelse',done:'I dag er klaret!',
-  streak0:'Lær lidt i dag',streak:n=>`Dag ${n} i træk`,
-  greet:h=>h<5?'God nat':h<10?'God morgen':h<17?'Goddag':h<22?'God aften':'God nat',
-  date:(wd,d,m)=>`${['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'][wd]} d. ${d}. ${['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'][m]}`,
-  tiers:[['Gnist','Funke'],['Flamme','Flamme'],['Ild','Feuer'],['Lejrbål','Lagerfeuer'],['Bavn','Signalfeuer'],['Sankthansbål','Johannisfeuer']], /* Streak-Stufen (TIERS) mit deutscher Bedeutung */
-  /* Wortliste, bevor es vocab.txt gab. Neue Sprachen brauchen das nicht */
-  list0:{ids:'1-1365',les:['Lektion 1','Lektion 2','Lektion 3','Lektion 4','Lektion 5','Lektion 6','Lektion 7','Lektion 8','Lektion 9','Lektion 10','Jul','Sankthans']}
+  fold:{}, /* so findet die Suche Wörter auch ohne Sonderzeichen, z. B. {'ñ':'n'} */
+  sections:{}, /* Abschnitte mit eigenem Namen und ihr Kürzel im Buch */
+  /* Aufgenommene Stimmen, die erste ist voreingestellt: {kürzel:{n:'Name',f:['Datei normal','Datei „Langsam“']}}. Leer = nur die Stimme des Geräts */
+  voices:{},
+  /* Texte in der Lernsprache */
+  hello:'Hallo, wie geht’s?',sample:'Wie geht’s?',
+  todo:'Übung des Tages',done:'Für heute geschafft!',
+  streak0:'Lern heute etwas',streak:n=>`${n}. Tag in Folge`,
+  greet:h=>h<5?'Gute Nacht':h<11?'Guten Morgen':h<18?'Guten Tag':h<22?'Guten Abend':'Gute Nacht',
+  date:(wd,d,m)=>`${['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][wd]}, ${d}. ${['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][m]}`,
+  tiers:[['Funke','Funke'],['Flamme','Flamme'],['Feuer','Feuer'],['Lagerfeuer','Lagerfeuer'],['Signalfeuer','Signalfeuer'],['Johannisfeuer','Johannisfeuer']] /* Streak-Stufen (TIERS) mit deutscher Bedeutung */
 };
 </script>
 <!-- SPRACHE-ENDE -->
