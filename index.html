@@ -326,9 +326,9 @@ input[type=range]{accent-color:var(--acc)}
     <h2>Ton und Aussprache</h2>
     <label>Ton bei richtiger Antwort<input type="checkbox" id="setPing"></label>
     <label>Automatisch vorlesen<input type="checkbox" id="setAuto"></label>
+    <label>Stimme<select id="setVoice"></select></label>
     <label>Sprechtempo<input type="range" id="setRate" min="0.6" max="1.2" step="0.05"></label>
-    <label>Tempo „Langsam“<input type="range" id="setSlow" min="0.1" max="0.6" step="0.05"></label>
-    <div class="lab sm mut" id="voiceNote">Suche dänische Stimme …</div>
+    <div class="lab sm mut" id="voiceNote" aria-live="polite"></div>
   </div>
   <div class="set">
     <h2>Abfragearten freischalten</h2>
@@ -396,6 +396,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .sol .da{font-size:calc(21px*var(--fs,1));font-weight:600;display:flex;align-items:center;gap:10px}
 .sol .da .spk{width:38px;height:38px}
 .sol .de{font-size:calc(16px*var(--fs,1));margin-top:2px}
+.sol .de.only{font-size:calc(21px*var(--fs,1));font-weight:600}
 .mine{font-size:calc(14px*var(--fs,1));margin-top:6px;color:var(--mut)}
 .mine s{color:var(--red)}
 .fb .bbtn{display:block;margin:10px 0 2px;padding:4px 16px;min-height:44px}
@@ -404,7 +405,6 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .ans input:focus{border-color:var(--ink)}
 .ans input.no{border-color:var(--red);animation:shake .35s ease-in-out}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-.ans input[readonly]{background:var(--soft)}
 .keys{display:flex;gap:8px;margin-top:8px}
 .keys button{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:calc(20px*var(--fs,1))}
 .acts{display:flex;gap:10px;margin-top:12px}
@@ -524,10 +524,11 @@ const addIdx=(m,k,i)=>{if(!m.has(k))m.set(k,new Set());m.get(k).add(i)};
 const idxWord=(d,i)=>{d.da.forEach(a=>{addIdx(DAIDX,a,i);addIdx(DAIDX,a.replace(/^(at|en|et) /,''),i)});d.de.forEach(a=>addIdx(DEIDX,a,i))};
 D.forEach(idxWord);
 function sameMeaning(i){const s=new Set([i]);for(const a of D[i].de){if(a.length<3)continue;for(const j of DEIDX.get(a)||[])s.add(j)}return s}
+/* Damerau-Levenshtein: Einfügen, Löschen, Ersetzen und ein Buchstabendreher (danahc statt danach) zählen je 1 */
 function lev(a,b){
   if(Math.abs(a.length-b.length)>3) return 9;
-  let p=Array.from({length:b.length+1},(_,j)=>j);
-  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c.push(Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1])));p=c}
+  let pp=null,p=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){let d=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d=Math.min(d,pp[j-2]+1);c.push(d)}pp=p;p=c}
   return p[b.length];
 }
 function tol(a){const L=a.replace(/ /g,'').length;if(a.includes(' '))return Math.max(1,Math.floor(L/6));return L<=3?0:L<=7?1:2}
@@ -551,7 +552,7 @@ function check(i,input,lang){
 
 /* ---------------- state ---------------- */
 const KEY='gloser-proto-v1';
-const DEF={v:2,w:{},log:{},set:{goal:50,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,slow:0.2,fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
+const DEF={v:2,w:{},log:{},set:{goal:50,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,voice:'christel',fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
 let S=null;
 const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const dkey=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
@@ -580,51 +581,65 @@ function load(){
 }
 
 /* ---------------- audio ---------------- */
-const SS=window.speechSynthesis||null;let daVoice=null,pack=null,packP=null;
+const SS=window.speechSynthesis||null;let daVoice=null;
 function pickVoice(){if(!SS)return;try{const v=SS.getVoices();daVoice=v.find(x=>/^da([-_]|$)/i.test(x.lang))||null}catch(e){}voiceNote()}
 if(SS){pickVoice();try{SS.addEventListener('voiceschanged',pickVoice)}catch(e){}}
 let toastT=0;function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3500)}
-/* Ersatzstimme: eine Datei mit allen Wörtern als MP3, nur geladen, wenn das Gerät keine dänische Stimme hat.
-   Aufbau: 4 Byte Länge, dann JSON {Text:[Anfang,Länge]}, dann die MP3s. Bleibt fürs Offline-Lernen gespeichert. */
-const VFILE='voice/da-840f7d4a.bin',VCACHE='laerdansk-voice';
-function loadPack(){
-  if(!packP){packP=(async()=>{
-    let c=null,r=null;try{c=await caches.open(VCACHE);r=await c.match(VFILE)}catch(e){}
-    const saved=!!r;if(!r){r=await fetch(VFILE);if(!r.ok)throw new Error('HTTP '+r.status)}
-    try{const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true);pack={b,o:4+n,at:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))}}
-    catch(e){if(saved)await c.delete(VFILE);throw e}
-    if(c&&!saved)try{for(const k of await c.keys())await c.delete(k);await c.put(VFILE,new Response(pack.b))}catch(e){}
+/* Aufgenommene Stimmen (Microsoft Azure): je eine Datei normal und eine für „Langsam“ (halbes Tempo). Geladen wird nur die gewählte Stimme.
+   Aufbau: 4 Byte Länge, dann JSON {Text:[Anfang,Länge]}, dann die MP3s. Bleibt fürs Offline-Lernen gespeichert.
+   Die Stimme des Geräts spricht, wenn sie gewählt ist, solange die Datei noch fehlt und bei Wörtern, die nicht in der Datei sind. */
+const VOICES={christel:{n:'Christel HD',f:['voice/christel-c5a18a26.bin','voice/christel-langsam-a7780c57.bin']},jeppe:{n:'Jeppe',f:['voice/jeppe-3259c728.bin','voice/jeppe-langsam-45dbd101.bin']}},VCACHE='laerdansk-voice',packs={},packP={};
+const usePhone=()=>S.set.voice==='phone'&&!!daVoice,voice=()=>VOICES[S.set.voice]||VOICES.christel;
+function loadPack(f){
+  if(!packP[f]){packP[f]=(async()=>{
+    let c=null,r=null;try{c=await caches.open(VCACHE);r=await c.match(f)}catch(e){}
+    const saved=!!r;if(!r){r=await fetch(f);if(!r.ok)throw new Error('HTTP '+r.status)}
+    let p;try{const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true);p={b,o:4+n,at:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))}}
+    catch(e){if(saved)await c.delete(f);throw e}
+    if(c&&!saved)try{const all=Object.values(VOICES).flatMap(v=>v.f);for(const k of await c.keys())if(!all.some(x=>k.url.endsWith('/'+x)))await c.delete(k);await c.put(f,new Response(p.b))}catch(e){}
+    packs[f]=p;for(const k in packs)if(!voice().f.includes(k)){delete packs[k];delete packP[k]}
     voiceNote();if(tab==='home'&&$('study').hidden&&!$('hq').value)render();
-  })();packP.catch(()=>{packP=null;voiceNote()});voiceNote()}
-  return packP;
+  })();packP[f].catch(()=>{delete packP[f];voiceNote()});voiceNote()}
+  return packP[f];
 }
-setTimeout(()=>{if(!daVoice)pickVoice();if(!daVoice)loadPack().catch(()=>{})},2500);
+const loadVoice=async()=>{if(!usePhone())for(const f of voice().f)await loadPack(f)};
+setTimeout(()=>{if(!daVoice)pickVoice();loadVoice().catch(()=>{})},2500);
 const AU=new Audio(),HUSH='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';let auURL='';
-function sayFile(text,slow,seq,doneF){
-  const fail=m=>{if(seq!==sayN)return;doneF();toast(m)};
-  const go=()=>{if(seq!==sayN)return;const at=pack.at[text];if(!at)return fail('Vorlesen ging nicht');
-    if(auURL)URL.revokeObjectURL(auURL);auURL=URL.createObjectURL(new Blob([new Uint8Array(pack.b,pack.o+at[0],at[1])],{type:'audio/mpeg'}));
-    /* aufgenommen mit Tempo 0.9; „Langsam“ 0.1–0.6 wird zu 0.5–0.8 */
-    AU.defaultPlaybackRate=slow?0.44+0.6*(S.set.slow||0.2):S.set.rate/0.9;AU.src=auURL;AU.playbackRate=AU.defaultPlaybackRate;AU.onended=doneF;
+function sayFile(text,slow,seq,doneF,tap){
+  const f=voice().f[slow?1:0],fail=m=>{if(seq!==sayN)return;doneF();toast(m)};
+  const play=()=>{if(seq!==sayN)return;const p=packs[f],at=p&&p.at[text];if(!at)return fail('Vorlesen ging nicht');
+    if(auURL)URL.revokeObjectURL(auURL);auURL=URL.createObjectURL(new Blob([new Uint8Array(p.b,p.o+at[0],at[1])],{type:'audio/mpeg'}));
+    /* „Langsam“ ist eine eigene Aufnahme und läuft unverändert; Sprechtempo 0.9 (Standard) = wie aufgenommen */
+    AU.defaultPlaybackRate=slow?1:S.set.rate/0.9;AU.src=auURL;AU.playbackRate=AU.defaultPlaybackRate;AU.onended=doneF;
     AU.play().catch(()=>fail('Vorlesen ging nicht'))};
-  if(pack)return go();
-  /* iPhone: Ton muss direkt beim Antippen starten, darum erst Stille, dann das Wort */
+  const go=()=>setTimeout(play,Math.max(0,pingEnd-Date.now()));
+  if(packs[f]&&tap&&pingEnd<=Date.now())return play();
+  /* iPhone: Ton muss direkt beim Antippen starten, darum erst Stille, dann das Wort. 30 ms, weil der Ping erst nach say() startet */
   AU.onended=null;AU.src=HUSH;AU.play().catch(()=>{});
-  loadPack().then(go,()=>fail('Keine dänische Stimme gefunden'));
+  if(packs[f])setTimeout(go,30);else loadPack(f).then(go,()=>fail('Stimme konnte nicht geladen werden'));
 }
-const audioOK=()=>!!(daVoice||pack);
-function voiceNote(){const el=$('voiceNote');if(el)el.textContent=daVoice?'Aktiv: '+daVoice.name:pack?'Aktiv: Ersatzstimme':packP?'Ersatzstimme wird geladen …':'Keine dänische Stimme gefunden'}
+const audioOK=()=>!!(daVoice||packs[voice().f[0]]);
+function voiceNote(){
+  const el=$('voiceNote'),se=$('setVoice');if(!S||!el)return;
+  const o=Object.entries(VOICES).map(([k,v])=>[k,v.n]);if(daVoice)o.push(['phone','Stimme des Geräts']);
+  if(se.options.length!==o.length)se.innerHTML=o.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+  se.value=usePhone()?'phone':VOICES[S.set.voice]?S.set.voice:'christel';
+  const f=voice().f;el.textContent=usePhone()?'Aktiv: '+daVoice.name:f.every(x=>packs[x])?'Computerstimme von Microsoft Azure':f.some(x=>packP[x]&&!packs[x])?voice().n+' wird geladen …':'Noch nicht geladen, dafür ist Internet nötig';
+}
 let sayN=0;
-function say(text,slow,btn){
+/* wait: lieber auf die gewählte Stimme warten, als so lange die des Geräts zu nehmen */
+function say(text,slow,btn,wait){
   if(!text)return;
   const seq=++sayN;
   let doneF=()=>{};
   if(btn){document.querySelectorAll('.busy').forEach(b=>b.classList.remove('busy'));btn.classList.add('busy');const tm=setTimeout(()=>btn.classList.remove('busy'),25000);doneF=()=>{clearTimeout(tm);if(seq===sayN)btn.classList.remove('busy')}}
   AU.pause();if(!daVoice)pickVoice();
-  if(!daVoice)return sayFile(text,slow,seq,doneF);
+  const p=packs[voice().f[slow?1:0]];
+  if(!daVoice||!usePhone()&&(p?p.at[text]:wait)){if(SS)try{SS.cancel()}catch(e){}return sayFile(text,slow,seq,doneF,btn)}
+  if(!p)loadVoice().catch(()=>{});
   try{SS.cancel();
-    /* Langsam: Wort für Wort mit eigenem Tempo (Einstellung, Standard 0.2) und Pausen dazwischen */
-    const parts=slow?text.split(/\s+/).filter(Boolean):[text],rate=slow?(S.set.slow||0.2):S.set.rate,gap=slow?Math.round(250+300*(0.6-Math.min(0.6,rate))):0;
+    /* Langsam mit der Stimme des Geräts: Wort für Wort, mit Pausen dazwischen */
+    const parts=slow?text.split(/\s+/).filter(Boolean):[text],rate=slow?0.2:S.set.rate,gap=slow?370:0;
     let k=0;const next=()=>{if(seq!==sayN)return;if(k>=parts.length){doneF();return}const u=new SpeechSynthesisUtterance(parts[k++]);u.voice=daVoice;u.lang=daVoice.lang;u.rate=rate;u.onend=()=>setTimeout(next,gap);u.onerror=e=>{if(seq===sayN&&!/^(canceled|interrupted|not-allowed)$/.test(e.error))sayFile(text,slow,seq,doneF);else doneF()};SS.speak(u)};
     setTimeout(()=>setTimeout(next,Math.max(0,pingEnd-Date.now())),30)}catch(e){doneF();toast('Vorlesen ging nicht')}
 }
@@ -1044,7 +1059,7 @@ function render(){
   }
   if(tab==='set'){
     document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fs===(S.set.fs||1))));$('setHc').checked=!!S.set.hc;$('setTheme').value=S.set.theme||'auto';
-    const s=S.set;$('setDr').value=String(s.dr);$('setGoal').value=s.goal;$('setNew').value=s.newMax;$('setPassive').checked=s.passive;$('setFlip').checked=s.flip;$('setPing').checked=s.ping;$('setAuto').checked=s.auto;$('setRate').value=s.rate;$('setSlow').value=s.slow;$('setU3').value=s.u3;$('setUse3').checked=s.use3;$('u3row').hidden=!s.use3;$('u4note').textContent=`ab Tagen in Typ ${s.use3?3:1}`;$('setU2').value=s.u2;$('setU4').value=s.u4;$('setRet').value=s.ret;voiceNote();
+    const s=S.set;$('setDr').value=String(s.dr);$('setGoal').value=s.goal;$('setNew').value=s.newMax;$('setPassive').checked=s.passive;$('setFlip').checked=s.flip;$('setPing').checked=s.ping;$('setAuto').checked=s.auto;$('setRate').value=s.rate;$('setU3').value=s.u3;$('setUse3').checked=s.use3;$('u3row').hidden=!s.use3;$('u4note').textContent=`ab Tagen in Typ ${s.use3?3:1}`;$('setU2').value=s.u2;$('setU4').value=s.u4;$('setRet').value=s.ret;voiceNote();
   }
 }
 const LOCK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',TICK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
@@ -1106,6 +1121,8 @@ function startSession(m){
   showCard();
 }
 function endSession(){$('study').hidden=true;document.body.style.overflow='';render()}
+/* Eingabefeld und æ ø å nur, solange man tippen kann */
+function typing(on){$('ans').hidden=!on;$('keys').hidden=!on||TYPES[cur.t].ans!=='da'}
 function setActs(html){const a=$('acts');a.innerHTML=html;a.classList.toggle('four',a.children.length>3)}
 function showCard(){
   if(pos>=Q.length)return finish();
@@ -1117,7 +1134,7 @@ function showCard(){
   if(t==='info'){
     phase='info';chip.className='chip ok';chip.textContent='Neues Wort';chip.hidden=false;
     $('promptBox').innerHTML=`<div class="info"><div class="infot">Zum Stapel hinzugefügt</div><div class="prompt"><div class="big">${esc(da)}<div class="sub">${esc(de)}</div></div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div><div class="sm mut">${esc(secName(sec))}${D[i].p?' · nur zum Verstehen':''}</div></div><div class="know">Wie gut kennst du das Wort?</div>`;
-    inp.hidden=true;$('keys').hidden=true;
+    typing(false);
     setActs(`<button type="submit" class="btn pri">Nicht</button><button type="button" class="btn" data-know="1">Okay</button><button type="button" class="btn" data-know="2">Gut</button>`);
     autoSay(i);
     return;
@@ -1126,8 +1143,8 @@ function showCard(){
   if(tr.st==='new'&&!cur.rep&&!cur.prac)$('firstBar').innerHTML='<div class="firstbar">Zum ersten Mal gefragt</div>';
   else if(tr.head&&!tr.reps&&!cur.rep&&!cur.prac)$('firstBar').innerHTML='<div class="firstbar">Neue Abfrageart</div>';
   chip.className='chip'+(cur.prac?' prac':' rep');chip.textContent=[cur.prac&&'Üben',cur.rep&&'Nochmal'].filter(Boolean).join(' · ');chip.hidden=!chip.textContent;
-  inp.hidden=false;inp.value='';inp.readOnly=false;inp.classList.remove('no');
-  const ansDa=TYPES[t].ans==='da';inp.lang=ansDa?'da':'de';$('keys').hidden=!ansDa;
+  typing(true);inp.value='';inp.classList.remove('no');
+  const ansDa=TYPES[t].ans==='da';inp.lang=ansDa?'da':'de';
   let pr='';
   if(t==='t1'){pr=`<div class="prompt"><div class="big">${esc(da)}</div><button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>`;inp.placeholder='Auf Deutsch …'}
   else if(t==='t2'){pr=`<div class="listen"><button type="button" class="play" data-say="${i}" aria-label="Anhören"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="btn" data-slow="${i}">Langsam</button></div>`;inp.placeholder='Auf Deutsch …'}
@@ -1135,15 +1152,16 @@ function showCard(){
   else {pr=`<div class="prompt"><div class="big">${esc(de)}</div></div>`;inp.placeholder='Auf Dänisch …'}
   $('promptBox').innerHTML=pr;
   if(t!=='t4')autoSay(i);
-  if(S.set.flip&&!ansDa){inp.hidden=true;setActs('<button type="submit" class="btn pri">Antwort zeigen</button>');actFocus();return}
+  if(S.set.flip&&!ansDa){typing(false);setActs('<button type="submit" class="btn pri">Antwort zeigen</button>');actFocus();return}
   const self=(t==='t1'||t==='t2')&&D[i].sent;
   setActs(`<button type="button" class="btn" id="idk">Weiß nicht</button><button type="submit" class="btn pri">${self?'Vergleichen':'Prüfen'}</button>`);
   if(self)$('hint').textContent='Selbst vergleichen.';
   inp.focus({preventScroll:true});
 }
+/* Nur die Antwort, die Frage steht ja noch oben. Beim Hören auch das dänische Wort, es steht sonst nirgends */
 function solutionHTML(i,mine,cls){
-  const [da,de]=W[i];
-  return `<div class="sol"><div class="da">${esc(da)}<button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button></div>${accChips(i,'da').replace('class="alts"','class="alts big"')}<div class="de">${esc(de)}</div>${accChips(i,'de')}${mine?`<div class="mine">Deine Antwort: ${cls==='bad'?'<s>'+esc(mine)+'</s>':esc(mine)}</div>`:''}</div>`;
+  const [da,de]=W[i],t=cur.t,ansDe=TYPES[t].ans==='de';
+  return `<div class="sol">${t==='t1'?'':`<div class="da">${esc(da)}${t==='t4'?`<button type="button" class="spk" data-say="${i}" aria-label="Vorlesen">${SPK}</button>`:''}</div>${accChips(i,'da').replace('class="alts"','class="alts big"')}`}${ansDe?`<div class="de${t==='t1'?' only':''}">${esc(de)}</div>${accChips(i,'de')}`:''}${mine?`<div class="mine">Deine Antwort: ${cls==='bad'?'<s>'+esc(mine)+'</s>':esc(mine)}</div>`:''}</div>`;
 }
 function feedback(cls,msg,i,mine){$('fbBox').innerHTML=`<div class="fb ${cls}" aria-live="polite"><b>${msg}</b>${solutionHTML(i,mine,cls)}</div>`}
 const kindOf=tr=>cur.rep?'rep':tr.st==='new'?'first':'rev';
@@ -1154,7 +1172,7 @@ function sentExact(i,val){const x=normDe(val);return !!x&&[normDe(deClean(W[i][1
 /* Nach einem Fehler: erst weiter, wenn die richtige Antwort abgetippt ist. wrongVal = falsche Antwort, für „Meine Antwort stimmt“ */
 let wrongVal='';const NOTED='Gemerkt – deine Antwort zählt ab jetzt als richtig.';
 function showWrong(canOverride){
-  const inp=$('ans');wrongVal=inp.value.trim();phase='wrong';inp.value='';inp.readOnly=false;inp.placeholder='Richtig abtippen …';
+  const inp=$('ans');wrongVal=inp.value.trim();phase='wrong';typing(true);inp.value='';inp.placeholder='Richtig abtippen …';
   $('hint').textContent='Kommt nochmal.';
   setActs((canOverride?`<button type="button" class="btn" id="override">Meine Antwort stimmt</button>`:'')+`<button type="submit" class="btn pri">Weiter</button>`);
   inp.focus({preventScroll:true});inp.scrollIntoView({block:'center'});
@@ -1173,11 +1191,11 @@ function retyped(i,val,lang){
 function applyWrong(){if(cur.prac){logPractice(cur.i,false,cur.t,cur.rep);Q.push({i:cur.i,t:cur.t,prac:true,rep:true});return}const {i,t}=cur;const tr=S.w[i][t];const kind=kindOf(tr);fsrs(tr,1);logAnswer(false,!cur.rep,i,kind);save();Q.push({i,t,rep:true})}
 function logPractice(i,ok,t,isRep){const k=dkey(today());const e=S.log[k]||(S.log[k]={n:0,c:0,a:0});e.p=(e.p||0)+1;if(t){const key=i+':'+t;S.pr=S.pr||{};if(!ok)delete S.pr[key];else if(!isRep)S.pr[key]=Date.now()}e.k=e.k||{};e.k.prac=(e.k.prac||0)+1;e.w=e.w||{};e.w[i]=(e.w[i]||0)+1;if(!ok){e.x=e.x||{};e.x[i]=(e.x[i]||0)+1}S.best=Math.max(S.best||0,streak().cur);save()}
 function correct(){
-  const {i,t}=cur;const tr=S.w[i][t];$('ans').readOnly=true;$('hint').textContent='';ping();
-  if(cur.prac){logPractice(i,true,t,cur.rep);phase='next';setActs(`<button type="submit" class="btn pri">Weiter</button>`);return}
+  const {i,t}=cur;const tr=S.w[i][t];typing(false);$('hint').textContent='';ping();
+  if(cur.prac){logPractice(i,true,t,cur.rep);phase='next';setActs(`<button type="submit" class="btn pri">Weiter</button>`);return actFocus()}
   if(cur.rep){const kind=kindOf(tr);fsrs(tr,3);logAnswer(true,false,i,kind);unlock(i);save();
-    $('hint').textContent=`Wieder in ${fmtIv(tr.iv)}.`;phase='next';setActs(`<button type="submit" class="btn pri">Weiter</button>`);return}
-  phase='rate';setActs(rateBtns(tr));
+    $('hint').textContent=`Wieder in ${fmtIv(tr.iv)}.`;phase='next';setActs(`<button type="submit" class="btn pri">Weiter</button>`);return actFocus()}
+  phase='rate';setActs(rateBtns(tr));actFocus();
 }
 function rateBtns(tr){const pv=g=>fmtIv(fsrs(JSON.parse(JSON.stringify(tr)),g).iv);
   return `<button type="button" class="btn rate" data-g="2">Schwer<small>${pv(2)}</small></button><button type="submit" class="btn pri rate">Gut<small>${pv(3)}</small></button><button type="button" class="btn rate" data-g="4">Leicht<small>${pv(4)}</small></button>`}
@@ -1188,6 +1206,7 @@ function rate(g){
 }
 /* S.set.flip: German answers are not typed. „Antwort zeigen“, then the learner rates themselves; nothing to retype after „Falsch“. */
 const actFocus=()=>$('acts').querySelector('[type=submit]').focus({preventScroll:true});
+function refocus(){if(!$('ans').hidden)$('ans').focus({preventScroll:true});else if(phase!=='info'&&phase!=='self')actFocus()}
 function reveal(){
   const {i,t}=cur,tr=S.w[i][t];phase='flip';feedback('neu','Wusstest du es?',i);if(t==='t2')autoSay(i);
   setActs('<button type="button" class="btn rate" data-g="1">Falsch<small>nochmal</small></button>'+(cur.prac||cur.rep?'<button type="submit" class="btn pri rate">Richtig<small>weiter</small></button>':rateBtns(tr)));actFocus();
@@ -1207,13 +1226,13 @@ function submit(dontKnow,know){
   if(S.set.flip&&lang==='de')return reveal();
   if((t==='t1'||t==='t2')&&D[i].sent&&!dontKnow&&sentExact(i,val)){if(t==='t2')autoSay(i);feedback('ok','Richtig!',i);return correct()}
   if((t==='t1'||t==='t2')&&D[i].sent&&!dontKnow){
-    phase='self';inp.readOnly=true;feedback('neu','Vergleiche selbst:',i,val||'—');if(t==='t2')autoSay(i);
+    phase='self';typing(false);feedback('neu','Vergleiche selbst:',i,val||'—');if(t==='t2')autoSay(i);
     setActs(`<button type="button" class="btn" data-self="0">Falsch</button><button type="button" class="btn pri" data-self="1">Richtig</button>`);return;
   }
   if(!val&&!dontKnow){$('hint').textContent='Antwort eingeben oder „Weiß nicht“.';return}
   const r=dontKnow?{res:'wrong'}:check(i,val,lang);
   if(t==='t2'||t==='t4')autoSay(i);
-  if(r.res==='ok'){feedback('ok',r.alt!==undefined?'Auch richtig! Im Buch steht hier:':'Richtig!',i);return correct()}
+  if(r.res==='ok'){const alt=r.alt!==undefined;feedback('ok',alt?'Auch richtig! Im Buch steht hier:':'Richtig!',i,alt?val:'');return correct()}
   if(r.res==='typo'){
     if(lang==='de')feedback('ok','Richtig – kleiner Tippfehler.',i,val);else feedback('typo','Richtig – kleiner Tippfehler. So schreibt man es:',i,val);
     $('fbBox').firstChild.insertAdjacentHTML('beforeend','<button type="button" class="bbtn" id="typoOk">Meine Antwort stimmt</button>');return correct();
@@ -1248,18 +1267,18 @@ document.addEventListener('click',e=>{
   if(e.target.id==='wlMore'){WL.n+=100;renderWL();return}
   const wa=e.target.closest('[data-wa]');if(wa){wlAct(wa.dataset.wa);return}
   const lr=e.target.closest('[data-les]');if(lr){openLesson(+lr.dataset.les);return}
-  const sp=e.target.closest('[data-say]');if(sp){say(D[+sp.dataset.say].spk,false,sp);if(!$('study').hidden)$('ans').focus({preventScroll:true});return}
-  const sl=e.target.closest('[data-slow]');if(sl){say(D[+sl.dataset.slow].spk,true,sl);$('ans').focus({preventScroll:true});return}
-  const k=e.target.closest('[data-k]');if(k){const inp=$('ans');if(inp.readOnly)return;const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.setRangeText(k.dataset.k,a,b,'end');inp.focus();return}
-  const sf=e.target.closest('[data-self]');if(sf&&phase==='self'){const ok=sf.dataset.self==='1';$('fbBox').querySelector('.fb').className='fb '+(ok?'ok':'bad');if(ok){addAcc(cur.i,'de',$('ans').value.trim());correct()}else showWrong(false);$('ans').focus({preventScroll:true});return}
+  const sp=e.target.closest('[data-say]');if(sp){say(D[+sp.dataset.say].spk,false,sp);if(!$('study').hidden)refocus();return}
+  const sl=e.target.closest('[data-slow]');if(sl){say(D[+sl.dataset.slow].spk,true,sl);refocus();return}
+  const k=e.target.closest('[data-k]');if(k){const inp=$('ans');const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.setRangeText(k.dataset.k,a,b,'end');inp.focus();return}
+  const sf=e.target.closest('[data-self]');if(sf&&phase==='self'){const ok=sf.dataset.self==='1';$('fbBox').querySelector('.fb').className='fb '+(ok?'ok':'bad');if(ok){addAcc(cur.i,'de',$('ans').value.trim());correct()}else showWrong(false);return}
   const rx=e.target.closest('[data-rmi]');if(rx){rmAcc(+rx.dataset.rmi,rx.dataset.rml,rx.dataset.rmn);const c=rx.closest('.alt');if(c)c.remove();return}
   const rb=e.target.closest('[data-g]');if(rb&&phase==='rate'){rate(+rb.dataset.g);return}if(rb&&phase==='flip'){flipped(+rb.dataset.g);return}
-  if(e.target.id==='typoOk'){addAcc(cur.i,TYPES[cur.t].ans,$('ans').value);feedback('ok',NOTED,cur.i);$('ans').focus({preventScroll:true});return}
+  if(e.target.id==='typoOk'){addAcc(cur.i,TYPES[cur.t].ans,$('ans').value);feedback('ok',NOTED,cur.i);refocus();return}
   if(e.target.id==='override'&&phase==='wrong'){$('ans').value=wrongVal;$('ans').classList.remove('no');addAcc(cur.i,TYPES[cur.t].ans,wrongVal);const fb=$('fbBox').querySelector('.fb');fb.className='fb ok';fb.querySelector('b').textContent=NOTED;$('hint').textContent='';correct();return}
   const wr=e.target.closest('[data-word]');if(wr&&$('study').hidden){openWord(+wr.dataset.word);return}
   const sv=e.target.closest('[data-view]');if(sv){view=sv.dataset.view;render();return}
   const kn=e.target.closest('[data-know]');if(kn&&phase==='info'){submit(false,+kn.dataset.know);return}
-  if(e.target.id==='idk'){submit(true);$('ans').focus({preventScroll:true});return}
+  if(e.target.id==='idk'){submit(true);refocus();return}
   if(e.target.closest('#goBtn')){startSession();return}
   const ac=e.target.closest('[data-act]');if(ac){startSession(ac.dataset.act);if($('study').hidden&&ac.dataset.act==='prac')ac.textContent='Noch nichts zum Üben';return}
   if(e.target.closest('#closeStudy')||e.target.id==='fin'){endSession();return}
@@ -1306,8 +1325,7 @@ $('setPing').addEventListener('change',e=>{S.set.ping=e.target.checked;save();pi
 $('setAuto').addEventListener('change',e=>{S.set.auto=e.target.checked;save()});
 $('setRate').addEventListener('input',e=>{S.set.rate=+e.target.value;save()});
 $('setRate').addEventListener('change',()=>say('Hej, hvordan går det?'));
-$('setSlow').addEventListener('input',e=>{S.set.slow=+e.target.value;save()});
-$('setSlow').addEventListener('change',()=>say('Hej, hvordan går det?',true));
+$('setVoice').addEventListener('change',e=>{S.set.voice=e.target.value;save();voiceNote();say('Hej, hvordan går det?',false,null,true);loadVoice().catch(()=>{})});
 
 /* ---------------- boot ---------------- */
 load();applyVis();applyCustom();document.body.classList.remove('boot');render();

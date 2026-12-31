@@ -1,0 +1,5 @@
+# keys and passwords, never upload
+azure-speech.env
+.env
+*.env
+.DS_Store

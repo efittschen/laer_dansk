@@ -1,8 +1,11 @@
-da-*.bin holds the spoken words as MP3s. The app downloads it only when a device
-has no Danish voice of its own (see loadPack in index.html).
+These files hold the spoken words as MP3s, one file per voice and speed
+("langsam" = half speed). The app downloads only the voice picked in the
+settings (see VOICES and loadPack in index.html).
 
-The speech is computer generated with Piper (https://github.com/OHF-Voice/piper1-gpl)
-and its Danish voice da_DK-talesyntese-medium.
-Voice: https://huggingface.co/rhasspy/piper-voices/tree/main/da/da_DK/talesyntese/medium
-Its model card lists the Danish recordings (Språkbanken, sbr-21) as CC0, and says the
-voice was fine-tuned from Piper's English "lessac" voice.
+The speech is computer generated with Microsoft Azure Speech:
+  christel-*  da-DK-Christel:DragonLatestNeural ("Christel HD")
+  jeppe-*     da-DK-JeppeNeural ("Jeppe")
+The word "is" in christel-* is da-DK-ChristelNeural, because the HD voice got it
+wrong; its slow version is stretched.
+
+File format: 4 bytes length (little endian), JSON {text:[start,length]}, MP3s.
