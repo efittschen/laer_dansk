@@ -468,6 +468,10 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .tkcard{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:14px 16px;border:0;border-radius:18px;background:var(--acck);color:var(--ink);text-align:left;font-size:calc(16px*var(--fs,1));line-height:1.3}
 .tkcard .hph{font-size:calc(22px*var(--fs,1));color:var(--acc)}.tkcard b{display:block;font-weight:700}.tkcard small{display:block;color:var(--mut);font-size:calc(13.5px*var(--fs,1))}
 .tkrow+.tkrow{margin-top:0}#bkTalk .tkrow{margin:4px 0 8px}
+/* several in one lesson: one at a time, swipe from side to side; the dots show where you are */
+.tks{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.tks::-webkit-scrollbar{display:none}
+#bkTalk .tks .tkrow{flex:0 0 100%;margin-bottom:0;scroll-snap-align:start;scroll-snap-stop:always}.tks .tkrow:focus-visible{outline-offset:-2px}
+.tkd{display:flex;justify-content:center}.tkd button{display:grid;place-items:center;width:26px;height:24px;padding:0;border:0;background:none}.tkd i{width:7px;height:7px;border-radius:50%;background:var(--mut);opacity:.45}.tkd .on i{background:var(--acc);opacity:1}
 .tkh{font-size:calc(26px*var(--fs,1));font-weight:700;margin:4px 0 2px}
 .tkt h3,.tkq h3{font-size:calc(14px*var(--fs,1));font-weight:600;color:var(--mut);margin:0 0 6px}
 #talk .listen{margin:18px 0 10px}
@@ -1462,8 +1466,16 @@ const tkHeard=i=>{const r=(S.w[i]||{}).t2;return !!r&&(!!r.ok||r.st==='rev'&&r.r
 const tkLeft=t=>tkBest(t)?0:(t.w.length?t.w:LI[t.l].filter(i=>i<N0)).filter(i=>!tkHeard(i)).length;
 /* the rows of all conversations of lesson l; top: inside the open lesson, there the headphones say what it is; screen readers still get the word */
 const tkRows=(l,top)=>(TK||[]).map((t,k)=>{if(t.l!==l)return '';const b=tkBest(t),n=tkLeft(t),left=n?n===1?T('noch 1 Wort'):T('noch {0} Wörter',n):'',name=top?esc(t.n):T('Hörtest: {0}',esc(t.n)),al=top?` aria-label="${T('Hören: {0}',esc(t.n))}${left&&', '+left}${b?`, ${b[0]}/${b[1]}`:''}"`:'';if(n)return `<button type="button" class="tkrow lk" data-talk="${k}"${al} disabled>${EAR}<span>${name}<small>${left}</small></span>${TKLK}</button>`;return `<button type="button" class="tkrow" data-talk="${k}"${al}>${EAR}<span>${name}</span>${b?`<b>✓ ${b[0]}/${b[1]}</b>`:''}<i>›</i></button>`}).join('');
-/* at the top of an open lesson, locked or not; the squares below get the room that is left */
-function tkTop(){const c=$('bkTalk');if(!c)return;c.innerHTML=BK.mode==='les'?tkRows(BK.cur,true):'';BK.H=stageH()}
+/* at the top of an open lesson, locked or not; the squares below get the room that is left.
+   Several: a strip to swipe, it starts at the first one that is still to do and stays where it is while the lesson is open (tkAt = [lesson, place]) */
+let tkAt=[-1,0];
+function tkTop(){const c=$('bkTalk');if(!c)return;const l=BK.mode==='les'?BK.cur:-1,a=(TK||[]).filter(t=>t.l===l),n=a.length;
+  if(TK&&tkAt[0]!==l)tkAt=[l,Math.max(0,a.findIndex(t=>!tkBest(t)))];
+  c.innerHTML=n>1?`<div class="tks" role="group" aria-label="${T('Hörtest')}">${tkRows(l,true)}</div><div class="tkd">${a.map((t,k)=>`<button type="button" data-tkn="${k}" aria-label="${T('{0} von {1}',k+1,n)}"><i></i></button>`).join('')}</div>`:tkRows(l,true);
+  if(n>1){const s=c.firstChild,step=()=>s.children[1].offsetLeft-s.children[0].offsetLeft,dots=()=>c.querySelectorAll('.tkd button').forEach((b,k)=>{b.classList.toggle('on',k===tkAt[1]);b.setAttribute('aria-current',k===tkAt[1])});
+    s.scrollLeft=tkAt[1]*step();dots();s.onscroll=()=>{const w=step(),k=w&&Math.round(s.scrollLeft/w);if(w&&k!==tkAt[1]){tkAt[1]=k;dots()}};
+    c.lastChild.onclick=e=>{const b=e.target.closest('[data-tkn]');if(b)s.scrollTo({left:b.dataset.tkn*step(),behavior:calm.matches?'auto':'smooth'})}}
+  BK.H=stageH()}
 /* start page: the first unlocked test that is still to do */
 function tkHome(){const c=$('tkHome'),k=TK.findIndex(t=>!tkBest(t)&&!tkLeft(t)),t=TK[k];c.hidden=!t;if(!t)return;
   c.dataset.talk=k;c.innerHTML=`${EAR}<span><b>${T('Hörtest: {0}',esc(t.n))}</b><small>${esc(lesN(t.l))} · ${esc(t.at)}</small></span>`}
