@@ -1460,8 +1460,8 @@ const tkBest=t=>(S.tk||{})[t.id];
 const TKLK='<svg class="lck" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 018 0v3"/><rect x="5.5" y="11" width="13" height="9" rx="2"/></svg>';
 const tkHeard=i=>{const r=(S.w[i]||{}).t2;return !!r&&(!!r.ok||r.st==='rev'&&r.reps>0)};
 const tkLeft=l=>{const t=TK.get(l);return tkBest(t)?0:(t.w.length?t.w:LI[l].filter(i=>i<N0)).filter(i=>!tkHeard(i)).length};
-/* top: the row inside the open lesson, with the shorter name */
-const tkRow=(l,top)=>{const t=TK&&TK.get(l);if(!t)return '';const b=tkBest(t),n=tkLeft(l),name=T(top?'Hören: {0}':'Hörtest: {0}',esc(t.n));if(n)return `<button type="button" class="tkrow lk" data-talk="${l}" disabled>${EAR}<span>${name}<small>${n===1?T('noch 1 Wort'):T('noch {0} Wörter',n)}</small></span>${TKLK}</button>`;return `<button type="button" class="tkrow" data-talk="${l}">${EAR}<span>${name}</span>${b?`<b>✓ ${b[0]}/${b[1]}</b>`:''}<i>›</i></button>`};
+/* top: the row inside the open lesson, there the headphones say what it is; screen readers still get the word */
+const tkRow=(l,top)=>{const t=TK&&TK.get(l);if(!t)return '';const b=tkBest(t),n=tkLeft(l),left=n?n===1?T('noch 1 Wort'):T('noch {0} Wörter',n):'',name=top?esc(t.n):T('Hörtest: {0}',esc(t.n)),al=top?` aria-label="${T('Hören: {0}',esc(t.n))}${left&&', '+left}${b?`, ${b[0]}/${b[1]}`:''}"`:'';if(n)return `<button type="button" class="tkrow lk" data-talk="${l}"${al} disabled>${EAR}<span>${name}<small>${left}</small></span>${TKLK}</button>`;return `<button type="button" class="tkrow" data-talk="${l}"${al}>${EAR}<span>${name}</span>${b?`<b>✓ ${b[0]}/${b[1]}</b>`:''}<i>›</i></button>`};
 /* at the top of an open lesson, locked or not; the squares below get the room that is left */
 function tkTop(){const c=$('bkTalk');if(!c)return;c.innerHTML=BK.mode==='les'?tkRow(BK.cur,true):'';BK.H=stageH()}
 /* start page: the first unlocked test that is still to do */
