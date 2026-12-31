@@ -3,7 +3,8 @@
 #guid column:1
 #tags column:4
 # Word list. It can also be imported into Anki (File > Import).
-# One word per line with four columns separated by tabs, in this order - ID (like xx-0001, xx is LANG.id), word, German, tags.
-# The tags are Lesson::Section, plus nur_verstehen for words you only need to understand.
+# One word per line with four columns separated by tabs, in this order - ID (like xx-0001, xx is LANG.id), word, translation, tags.
+# The tags are Lesson::Section, or Book::Lesson::Section for several books to choose from, plus nur_verstehen for words you only need to understand.
+# Every lesson name may exist only once, in all books together.
 # Leave the lesson tag out for a word that belongs to no lesson.
 # New word: add a line anywhere and give it the next free ID. Never change or reuse an ID, learning progress is tied to it.
