@@ -242,8 +242,15 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 .stage{position:relative;overflow:hidden;margin-top:6px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #stIn{position:relative;height:100%}
 /* several books: choose one from the title, and swipe sideways through its lessons */
-.bbar{position:relative}#bkTtl.dd:after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .15em .22em .5em;border:solid var(--acc);border-width:0 .13em .13em 0;transform:rotate(45deg)}
-#bkSel{position:absolute;left:0;top:0;height:100%;opacity:0;font-size:16px;cursor:pointer}#bkSel:focus-visible{opacity:1}
+.bbar{position:relative}#bkTtl.dd:after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .15em .22em .5em;border:solid var(--acc);border-width:0 .13em .13em 0;transform:rotate(45deg);transition:transform .2s}#bkTtl.dd.open:after{transform:translateY(.22em) rotate(225deg)}
+#bkTtl.dd{flex:none}.dd~#bkSub{flex:0 1 auto;white-space:normal;text-align:right;line-height:1.2}
+#bkSel{position:absolute;left:-6px;top:-3px;height:calc(100% + 6px);border:0;border-radius:10px;background:none;padding:0}
+#bkMenu{position:absolute;left:0;top:calc(100% + 4px);z-index:4;width:calc(230px*var(--fs,1));max-width:100%;max-height:60vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform-origin:0 0;animation:popin .16s cubic-bezier(.2,.8,.2,1)}
+#bkMenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:calc(16px*var(--fs,1))}#bkMenu button:first-child{border-top:0}
+#bkMenu small{margin-left:auto;font-size:calc(13px*var(--fs,1));font-weight:400;color:var(--mut)}
+#bkMenu i{flex:none;width:.4em;height:.75em;margin:-.2em .2em 0 .1em;border:solid transparent;border-width:0 .14em .14em 0;transform:rotate(45deg)}
+#bkMenu [aria-checked=true]{font-weight:600;color:var(--acc)}#bkMenu [aria-checked=true] i{border-color:currentColor}
+#bkMenu button:focus-visible{outline:2px solid var(--acc);outline-offset:-3px;border-radius:14px}@media (hover:hover){#bkMenu button:hover{background:var(--soft)}}
 .stage.scr{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}.stage.scr::-webkit-scrollbar{display:none}
 @media (hover:hover){.stage.scr{scrollbar-width:thin}.stage.scr::-webkit-scrollbar{display:block;height:8px}}
 .stage .k{position:absolute;overflow:hidden;font-size:calc(13.5px*var(--fs,1));font-weight:600;cursor:pointer;transform-origin:0 0;transition:box-shadow .2s}
@@ -944,9 +951,15 @@ function applyLes(how){const li=BK.cur,f=BK.focus,L=BK.L=bkLes(li,f),dl={};
   BK.SL=GR[li].map((g,gi)=>{const sp=L.spans[gi],d=document.createElement('div'),me=gi===f;d.className='slb'+(me?' foc':'');d.textContent=me?secName(g.s):secShort(g.s);const wd=Math.max(sp.x1-sp.x0,14);d.style.left=(me?sp.x0:(sp.x0+sp.x1)/2-wd/2)+'px';d.style.width=wd+'px';if(f!==null&&!me)d.style.display='none';if(how!=='none')d.style.opacity='0';$('stIn').appendChild(d);return d});
   if(how!=='none')requestAnimationFrame(()=>requestAnimationFrame(()=>BK.SL.forEach(d=>{d.style.transitionDelay='.4s';d.style.opacity=''})));
   $('stage').style.height=(f===null?BK.H:Math.max(BK.H,L.maxBot+30))+'px';bkHead()}
+const bookStats=b=>{let a=0,s=0;LI.forEach((_,li)=>{if(li!==NL&&BOF[li]!==b)return;const q=lesStats(li,view);a+=q.es.length;s+=q.st.length});return `${s}/${a}`};
+/* the list of books under the title, only there if the word list has several */
+function bkMenu(on){const m=$('bkMenu');if(!m||on===!m.hidden)return;
+  if(on)m.innerHTML=BOOKS.map((b,i)=>`<button type="button" role="menuitemradio" aria-checked="${i===bookNow()}" data-book="${i}"><span>Buch ${esc(b)}</span><small>${bookStats(i)}</small><i></i></button>`).join('');
+  m.hidden=!on;$('bkSel').setAttribute('aria-expanded',on);$('bkTtl').classList.toggle('open',on);
+  if(on)m.querySelector('[aria-checked=true]').focus({preventScroll:true})}
 function bkHead(){$('s-book').classList.toggle('bk-les',BK.mode==='les');$('bookBelow').hidden=BK.mode==='les';if(BK.focus===null)BK.pick=false;$('stage').classList.toggle('pick',BK.pick);
-  const dd=BOOKS.length>1&&BK.mode==='book';$('bkTtl').classList.toggle('dd',dd);if($('bkSel'))$('bkSel').hidden=!dd;
-  if(BK.mode==='book'){let a=0,s=0;for(let li=0;li<LI.length;li++){if(!inBook(li))continue;const q=lesStats(li,view);a+=q.es.length;s+=q.st.length}$('bkTtl').textContent=('Buch '+BOOKS[bookNow()]).trim();$('bkSub').textContent=`${s}/${a} begonnen`;if(dd){$('bkSel').value=bookNow();$('bkSel').style.width=$('bkTtl').offsetWidth+'px'}}
+  const dd=BOOKS.length>1&&BK.mode==='book';$('bkTtl').classList.toggle('dd',dd);if($('bkSel')){$('bkSel').hidden=!dd;if(!dd)bkMenu(false)}
+  if(BK.mode==='book'){$('bkTtl').textContent=('Buch '+BOOKS[bookNow()]).trim();$('bkSub').textContent=bookStats(bookNow())+' begonnen';if(dd){$('bkSel').setAttribute('aria-label',$('bkTtl').textContent+', anderes Buch wählen');$('bkSel').style.width=$('bkTtl').offsetWidth+12+'px'}}
   else{$('bkTtl').textContent=LES[BK.cur];if(BK.focus===null){const q=lesStats(BK.cur,view);$('bkSub').textContent=`${q.st.length}/${q.es.length} begonnen`}
     else{const nw=GR[BK.cur][BK.focus].is.filter(i=>!S.w[i]),w=new Set(waiting()),n=nw.filter(i=>w.has(i)).length;if(!nw.length)BK.pick=false;
       if(BK.pick)$('bkTtl').textContent=`${n} von ${nw.length}`;
@@ -1387,7 +1400,13 @@ $('stage').addEventListener('click',e=>{const r=$('stage').getBoundingClientRect
   if(BK.focus!==null){setFocus(null);return}
   const L=BK.L,gi=L.ranges.findIndex(g=>x>=g.a&&x<=g.b);if(gi<0||y>L.ranges[gi].bot+16)return;setFocus(gi)});
 $('bkBack').addEventListener('click',bkBack);
-if(BOOKS.length>1){$('bkTtl').insertAdjacentHTML('afterend',`<select id="bkSel" aria-label="Buch wählen" hidden>${BOOKS.map((b,i)=>`<option value="${i}">Buch ${esc(b)}</option>`).join('')}</select>`);$('bkSel').addEventListener('change',e=>setBook(+e.target.value))}
+if(BOOKS.length>1){$('bkTtl').insertAdjacentHTML('afterend','<button id="bkSel" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="bkMenu" hidden></button><div id="bkMenu" role="menu" aria-label="Buch wählen" hidden></div>');
+  $('bkSel').addEventListener('click',()=>bkMenu($('bkMenu').hidden));
+  $('bkMenu').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){bkMenu(false);setBook(+b.dataset.book);$('bkSel').focus({preventScroll:true})}});
+  $('bkMenu').addEventListener('keydown',e=>{const o=[...$('bkMenu').children],k=o.indexOf(document.activeElement),n={ArrowDown:k+1,ArrowUp:k-1+o.length,Home:0,End:o.length-1}[e.key];
+    if(n!==undefined){e.preventDefault();o[n%o.length].focus()}else if(e.key==='Escape'||e.key==='Tab'){if(e.key==='Escape')e.preventDefault();e.stopPropagation();bkMenu(false);$('bkSel').focus({preventScroll:true})}});
+  /* a tap next to the open menu only closes it */
+  document.addEventListener('click',e=>{if(!$('bkMenu').hidden&&!e.target.closest('#bkMenu,#bkSel')){e.preventDefault();e.stopPropagation();bkMenu(false)}},true)}
 $('stage').addEventListener('scroll',()=>{if(BK.mode==='book'&&$('stage').classList.contains('scr'))BK.X=$('stage').scrollLeft},{passive:true});
 addEventListener('resize',()=>{if(tab==='home'){layoutHomeCal();return}if(tab!=='book'||!BK.built)return;const st=$('stage');if(st.clientWidth===BK.W)return;BK.W=st.clientWidth;st.classList.add('noanim');BK.H=stageH();if(BK.mode==='book')placeBook();else applyLes('none');void st.offsetWidth;st.classList.remove('noanim')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden){closeWord();return}if(e.key==='Escape'&&tab==='book'&&BK.mode==='les'&&$('study').hidden){bkBack();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.lesrow')){e.preventDefault();openLesson(+e.target.dataset.les)}});
