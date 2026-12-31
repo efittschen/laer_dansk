@@ -24,7 +24,8 @@ const LANG={
   accents:null, /* Akzente, die man vergessen darf (zählt als Tippfehler), z. B. /[\u0301\u0308]/g */
   fold:{}, /* so findet die Suche Wörter auch ohne Sonderzeichen, z. B. {'ñ':'n'} */
   /* Nur wenn die Übersetzungen nicht deutsch sind (siehe FROM): from:{name:'Englisch',adj:'Englische',code:'en',lead:['the','a','an','to'],typed:[],each:true}, */
-  /* Aufgenommene Stimmen, die erste ist voreingestellt: {kürzel:{n:'Name',f:['Datei normal','Datei „Langsam“']}}. Leer = nur die Stimme des Geräts */
+  /* Aufgenommene Stimmen, die erste ist voreingestellt: {kürzel:{n:'Name',f:['Datei normal','Datei „Langsam“']}}. Leer = nur die Stimme des Geräts.
+     Kommen sie erst später dazu: auch voicesLater:true, dann wechselt jede App einmal zur ersten davon */
   voices:{},
   /* Hörtests, ein oder mehrere Gespräche je Lektion: talks:{f:'talks.txt',a:'voice/talks-….bin'}. Aufbau der Datei siehe readTalks(). a = aufgenommene Stimmen, ohne spricht das Gerät. Weglassen = keine Hörtests */
   /* Texte in der Lernsprache */
@@ -731,6 +732,7 @@ function save(){S.list=LIST;try{localStorage.setItem(KEY,JSON.stringify(S))}catc
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   S=Object.assign(structuredClone(DEF),s||{});S.set=Object.assign({},DEF.set,(s&&s.set)||{});fitList(S);
+  if(LANG.voicesLater&&!S.vl){S.vl=1;if(S.set.voice==='phone')S.set.voice=VDEF} /* „Stimme des Geräts“ war bis dahin keine Wahl, es gab nichts anderes */
 }
 
 /* ---------------- audio ---------------- */
