@@ -463,14 +463,13 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 #talk .wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .hph{flex:none;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tkrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:-4px 0 6px;padding:6px 0 6px 10px;border:0;border-radius:12px;background:var(--soft);color:var(--acc);text-align:left;font-size:calc(14px*var(--fs,1))}
+.tkrow.lk,.tkrow.lk b{color:var(--mut);opacity:1;cursor:default}.tkrow.lk b{font-weight:400}.lck{flex:none;width:calc(18px*var(--fs,1));height:calc(18px*var(--fs,1));margin-right:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tkrow span{flex:1;min-width:0;overflow-wrap:anywhere}.tkrow b{color:var(--ok);font-weight:600;white-space:nowrap}.tkrow i{flex:none;width:1em;font-style:normal;font-size:calc(20px*var(--fs,1));line-height:1;color:var(--mut);text-align:right}
 .tkcard{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:14px 16px;border:0;border-radius:18px;background:var(--acck);color:var(--ink);text-align:left;font-size:calc(16px*var(--fs,1));line-height:1.3}
 .tkcard .hph{font-size:calc(22px*var(--fs,1));color:var(--acc)}.tkcard b{display:block;font-weight:700}.tkcard small{display:block;color:var(--mut);font-size:calc(13.5px*var(--fs,1))}
 #bkSub .tkb,#bkSub .tkb:first-child{display:inline-grid;place-items:center;width:44px;min-height:36px;padding:0;margin-left:8px;color:var(--acc);font-size:calc(15px*var(--fs,1));vertical-align:middle}
 .tkh{font-size:calc(26px*var(--fs,1));font-weight:700;margin:4px 0 2px}
-.tkg{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:calc(15px*var(--fs,1));line-height:1.35}
-.tkg h3,.tkt h3,.tkq h3{font-size:calc(14px*var(--fs,1));font-weight:600;color:var(--mut);margin:0 0 6px}
-.tkg div{padding:3px 0}.tkg b{font-weight:600}
+.tkt h3,.tkq h3{font-size:calc(14px*var(--fs,1));font-weight:600;color:var(--mut);margin:0 0 6px}
 #talk .listen{margin:18px 0 10px}
 .tkw{display:flex;flex-wrap:wrap;gap:8px}.tkw span{padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--mut);font-size:calc(14px*var(--fs,1));transition:background .15s,color .15s}.tkw .on{background:var(--acc);color:var(--onacc);font-weight:600}
 .tkq{margin-top:22px}.tkq h3{font-size:calc(17px*var(--fs,1));color:var(--ink);line-height:1.3;margin-bottom:8px}
@@ -550,7 +549,7 @@ const EN={
   'Noch nicht richtig.':'Not right yet.','Richtig!':'Right!','Vergleiche selbst:':'Compare it yourself:','Antwort eingeben oder „Weiß nicht“.':'Type an answer or tap “Don’t know”.','Auch richtig! Im Buch steht hier:':'Also right! The book has:','Richtig, nur der Artikel stimmt nicht:':'Right, only the article is wrong:','Richtig – kleiner Tippfehler.':'Right – a small typo.','Richtig – kleiner Tippfehler. So schreibt man es:':'Right – a small typo. This is the spelling:','Das ist ein anderes Wort: {0} = {1}. Gesucht war:':'That is a different word: {0} = {1}. The answer was:','Kein Problem – so heißt es:':'No problem – here it is:','Leider falsch. Richtig ist:':'Not quite. The right answer is:',
   'Tage in Folge':'days in a row','Neue Stufe: {0}':'New level: {0}','Übung beendet':'Practice finished','Für heute geschafft!':'Done for today!','Noch etwas offen':'Still something left','{0} von {1} für heute':'{0} of {1} for today','{0} Wiederholung':'{0} repeat','{0} Wiederholungen':'{0} repeats','{0} % richtig':'{0}% right',
   /* listening tests */
-  'Hörtest':'Listening test','Hörtest: {0}':'Listening test: {0}','{0} geschafft: {1}':'{0} finished: {1}','{0}/{1} richtig':'{0}/{1} right','Diese Wörter hast du noch nicht gelernt':'You have not learned these words yet','Abspielen':'Play','Anhalten':'Stop','Der Text kommt, wenn alle Fragen beantwortet sind.':'The text appears once all questions are answered.','{0} von {1} richtig':'{0} of {1} right','Eine Zeile antippen, um sie nochmal zu hören':'Tap a line to hear it again',
+  'Hörtest':'Listening test','Hörtest: {0}':'Listening test: {0}','{0} geschafft: {1}':'{0} finished: {1}','{0}/{1} richtig':'{0}/{1} right','noch {0} Wörter':'{0} words to go','noch 1 Wort':'1 word to go','Abspielen':'Play','Anhalten':'Stop','Der Text kommt, wenn alle Fragen beantwortet sind.':'The text appears once all questions are answered.','{0} von {1} richtig':'{0} of {1} right','Eine Zeile antippen, um sie nochmal zu hören':'Tap a line to hear it again',
   /* voice */
   'Auf diesem Gerät gibt es keine Stimme für {0}':'This device has no voice for {0}','Vorlesen ging nicht':'Reading aloud did not work','Stimme konnte nicht geladen werden':'The voice could not be loaded','Stimme des Geräts':'Voice of this device','Aktiv: {0}':'Active: {0}','Computerstimme von Microsoft Azure':'Computer voice by Microsoft Azure','{0} wird geladen …':'{0} is loading …','Noch nicht geladen, dafür ist Internet nötig':'Not loaded yet, this needs internet'
 };
@@ -1049,7 +1048,7 @@ function bkMenu(on){const m=$('bkMenu');if(!m||on===!m.hidden)return;m.setAttrib
 function bkHead(){$('s-book').classList.toggle('bk-les',BK.mode==='les');$('bookBelow').hidden=BK.mode==='les';if(BK.focus===null)BK.pick=false;$('stage').classList.toggle('pick',BK.pick);
   const dd=BOOKS.length>1&&BK.mode==='book';$('bkTtl').classList.toggle('dd',dd);if($('bkSel')){$('bkSel').hidden=!dd;if(!dd)bkMenu(false)}
   if(BK.mode==='book'){$('bkTtl').textContent=T('Buch {0}',BOOKS[bookNow()]).trim();$('bkSub').textContent=T('{0} begonnen',bookStats(bookNow()));if(dd){$('bkSel').setAttribute('aria-label',T('{0}, anderes Buch wählen',$('bkTtl').textContent));$('bkSel').style.width=$('bkTtl').offsetWidth+12+'px'}}
-  else{$('bkTtl').textContent=lesN(BK.cur);if(BK.focus===null){const q=lesStats(BK.cur,view);const n=`${q.st.length}/${q.es.length}`;$('bkSub').textContent=T('{0} begonnen',n);if(TK&&TK.has(BK.cur))$('bkSub').innerHTML=n+`<button type="button" class="bbtn tkb" data-talk="${BK.cur}" aria-label="${T('Hörtest')}">${EAR}</button>`}
+  else{$('bkTtl').textContent=lesN(BK.cur);if(BK.focus===null){const q=lesStats(BK.cur,view);const n=`${q.st.length}/${q.es.length}`;$('bkSub').textContent=T('{0} begonnen',n);if(TK&&TK.has(BK.cur)&&!tkLeft(BK.cur))$('bkSub').innerHTML=n+`<button type="button" class="bbtn tkb" data-talk="${BK.cur}" aria-label="${T('Hörtest')}">${EAR}</button>`}
     else{const nw=GR[BK.cur][BK.focus].is.filter(i=>!S.w[i]),w=new Set(waiting()),n=nw.filter(i=>w.has(i)).length;if(!nw.length)BK.pick=false;
       if(BK.pick)$('bkTtl').textContent=T('{0} von {1}',n,nw.length);
       $('bkSub').innerHTML=!nw.length?'':BK.pick?`<button class="bbtn" data-pickm="${n<nw.length?'all':'none'}">${T(n<nw.length?'Alle':'Keine')}</button><button class="bbtn pri" data-pickm="off">${T('Fertig')}</button>`:`<button class="bbtn" data-pickm="on" aria-label="${T('In die Warteschlange packen')}">${T('+ Warteschlange')}</button>`}}}
@@ -1439,11 +1438,12 @@ function finish(){
      Name: line | translation
      ? question | right answer | wrong | wrong
      # note
-   The words to learn before it are in vocab.txt like all others, as the last section of the lesson: „Vor dem Gespräch“ (TKS).
+   The words to learn before it are in vocab.txt like all others, as the last section of the lesson: „Vor dem Gespräch“.
+   A test is locked until all words of its lesson are started (tkLeft).
    Recordings: a pack like the voices of the words, with „voice|line“ as key and a „-“ in front of the slow ones.
    S.tk: best result for each conversation, [right, of, day]. It does not count for the daily goal. */
 const EAR='<svg class="hph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.5a8 8 0 0116 0V16"/><path d="M4 15.5A1.5 1.5 0 015.5 14H7v6H5.5A1.5 1.5 0 014 18.5zM20 15.5A1.5 1.5 0 0018.5 14H17v6h1.5a1.5 1.5 0 001.5-1.5z"/></svg>';
-const TKS='Vor dem Gespräch';let TK=null,tk=null; /* TK: lesson → conversation, tk: the open one */
+let TK=null,tk=null; /* TK: lesson → conversation, tk: the open one */
 function readTalks(txt){const all=new Map();let t=null;
   for(const line of txt.replace(/^\uFEFF/,'').split(/\r?\n/)){const c=line[0],r=line.slice(c==='='?2:1).trim(),p=r.split('|').map(x=>x.trim());if(!r||c==='#')continue;
     if(c==='='){t={id:p[0],n:p[1],at:p[2]||'',v:{},z:[],q:[]};const [les,bk='']=p[0].replace(/_/g,' ').split('::').reverse(),l=LES.findIndex((x,i)=>x===les&&BOOKS[BOF[i]]===bk);if(l>=0)all.set(l,t);else console.warn('talks:',p[0])}
@@ -1453,14 +1453,15 @@ function readTalks(txt){const all=new Map();let t=null;
     else{const m=/^([^:|]+): *(.+?) *\| *(.+)$/.exec(line);if(m)t.z.push([m[1],m[2],m[3]])}}
   return all}
 const tkBest=t=>(S.tk||{})[t.id];
-const tkRow=l=>{const t=TK&&TK.get(l);if(!t)return '';const b=tkBest(t);return `<button type="button" class="tkrow" data-talk="${l}">${EAR}<span>${T('Hörtest: {0}',esc(t.n))}</span>${b?`<b>✓ ${b[0]}/${b[1]}</b>`:''}<i>›</i></button>`};
+const TKLK='<svg class="lck" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 018 0v3"/><rect x="5.5" y="11" width="13" height="9" rx="2"/></svg>';
+const tkLeft=l=>tkBest(TK.get(l))?0:LI[l].filter(i=>!(i>=N0||S.w[i]||S.hold[i]||D[i].p&&!S.set.passive)).length;
+const tkRow=l=>{const t=TK&&TK.get(l);if(!t)return '';const b=tkBest(t),n=tkLeft(l);if(n)return `<button type="button" class="tkrow lk" data-talk="${l}" disabled>${EAR}<span>${T('Hörtest: {0}',esc(t.n))}</span><b>${n===1?T('noch 1 Wort'):T('noch {0} Wörter',n)}</b>${TKLK}</button>`;return `<button type="button" class="tkrow" data-talk="${l}">${EAR}<span>${T('Hörtest: {0}',esc(t.n))}</span>${b?`<b>✓ ${b[0]}/${b[1]}</b>`:''}<i>›</i></button>`};
 /* start page: the first lesson whose words are all started and whose test is still to do */
-function tkHome(){const c=$('tkHome'),l=[...TK.keys()].sort((a,b)=>a-b).find(l=>!tkBest(TK.get(l))&&LI[l].every(i=>i>=N0||S.w[i]||S.hold[i]||D[i].p&&!S.set.passive));c.hidden=l===undefined;if(c.hidden)return;
+function tkHome(){const c=$('tkHome'),l=[...TK.keys()].sort((a,b)=>a-b).find(l=>!tkBest(TK.get(l))&&!tkLeft(l));c.hidden=l===undefined;if(c.hidden)return;
   c.dataset.talk=l;c.innerHTML=`${EAR}<span><b>${T('Hörtest: {0}',esc(TK.get(l).n))}</b><small>${T('{0} geschafft: {1}',esc(lesN(l)),esc(TK.get(l).at))}</small></span>`}
-function tkOpen(l){const t=TK.get(l),nw=LI[l].filter(i=>W[i][3]===TKS&&!S.w[i]),mix=()=>{const a=[1,2,3];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function tkOpen(l){const t=TK.get(l),mix=()=>{const a=[1,2,3];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   tk={l,t,ans:t.q.map(()=>0),ord:t.q.map(mix)};
   $('talk').innerHTML=`<div class="wrap"><div class="stTop"><button type="button" class="x" data-tkx aria-label="${T('Schließen')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="where">${esc(lesN(l))}</span></div><div class="infot">${T('Hörtest')}</div><h2 class="tkh">${esc(t.n)}</h2><div class="sm mut">${esc(t.at)}</div>
-${nw.length?`<div class="tkg"><h3>${T('Diese Wörter hast du noch nicht gelernt')}</h3>${nw.map(i=>`<div><b lang="${LANG.code}">${esc(W[i][0])}</b> – ${esc(W[i][1])}</div>`).join('')}</div>`:''}
 <div class="listen"><button type="button" class="play" data-tkp="0"></button><button type="button" class="btn" data-tkp="1">${T('Langsam')}</button></div><div class="tkw" aria-hidden="true">${[...new Set(t.z.map(z=>z[0]))].map(n=>`<span data-who="${esc(n)}">${esc(n)}</span>`).join('')}</div>
 <div id="tkQ"></div><div id="tkEnd" aria-live="polite"></div></div>`;
   $('talk').setAttribute('aria-label',T('Hörtest'));$('talk').hidden=false;$('talk').scrollTop=0;document.body.style.overflow='hidden';tkMark(-1);tkQs();$('talk').querySelector('.play').focus({preventScroll:true});if(TKA)loadPack(TKA).catch(()=>{})}
