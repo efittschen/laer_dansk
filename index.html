@@ -26,7 +26,7 @@ const LANG={
   /* Nur wenn die Übersetzungen nicht deutsch sind (siehe FROM): from:{name:'Englisch',adj:'Englische',code:'en',lead:['the','a','an','to'],typed:[],each:true}, */
   /* Aufgenommene Stimmen, die erste ist voreingestellt: {kürzel:{n:'Name',f:['Datei normal','Datei „Langsam“']}}. Leer = nur die Stimme des Geräts */
   voices:{},
-  /* Hörtests, ein Gespräch je Lektion: talks:{f:'talks.txt',a:'voice/talks-….bin'}. Aufbau der Datei siehe readTalks(). a = aufgenommene Stimmen, ohne spricht das Gerät. Weglassen = keine Hörtests */
+  /* Hörtests, ein oder mehrere Gespräche je Lektion: talks:{f:'talks.txt',a:'voice/talks-….bin'}. Aufbau der Datei siehe readTalks(). a = aufgenommene Stimmen, ohne spricht das Gerät. Weglassen = keine Hörtests */
   /* Texte in der Lernsprache */
   hello:'Hallo, wie geht’s?',sample:'Wie geht’s?',
   todo:'Übung des Tages',done:'Für heute geschafft!',
@@ -468,7 +468,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .tkrow span{flex:1;min-width:0;overflow-wrap:anywhere}.tkrow b{color:var(--ok);font-weight:600;white-space:nowrap}.tkrow i{flex:none;width:1em;font-style:normal;font-size:calc(20px*var(--fs,1));line-height:1;color:var(--mut);text-align:right}
 .tkcard{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:14px 16px;border:0;border-radius:18px;background:var(--acck);color:var(--ink);text-align:left;font-size:calc(16px*var(--fs,1));line-height:1.3}
 .tkcard .hph{font-size:calc(22px*var(--fs,1));color:var(--acc)}.tkcard b{display:block;font-weight:700}.tkcard small{display:block;color:var(--mut);font-size:calc(13.5px*var(--fs,1))}
-#bkTalk .tkrow{margin:4px 0 8px}
+.tkrow+.tkrow{margin-top:0}#bkTalk .tkrow{margin:4px 0 8px}
 .tkh{font-size:calc(26px*var(--fs,1));font-weight:700;margin:4px 0 2px}
 .tkt h3,.tkq h3{font-size:calc(14px*var(--fs,1));font-weight:600;color:var(--mut);margin:0 0 6px}
 #talk .listen{margin:18px 0 10px}
@@ -1065,8 +1065,8 @@ function bkBack(){if(BK.mode!=='les')return;closeWord();if(BK.focus!==null){setF
 function resetBook(){BK.mode='book';BK.cur=null;BK.focus=null;BK.SL.forEach(d=>d.remove());BK.SL=[];const st=$('stage');st.classList.add('noanim');BK.mv.forEach((_,i)=>halt(i));BK.LG.forEach(d=>d.classList.remove('gone'));BK.els.forEach(e=>e.classList.remove('tile','sel'));tkTop();BK.H=stageH();BK.W=st.clientWidth;placeBook();void st.offsetWidth;st.classList.remove('noanim');bkHead()}
 function renderBelow(){
   $('lesList').innerHTML=LI.map((l,li)=>{if(!l.length||!inBook(li))return '';const q=lesStats(li,view);
-    if(!q.es.length)return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(lesN(li))}</span><span class="sm mut">${T(l.some(i=>S.hold[i])?'pausiert':'nur Lesetexte')}</span><b>–</b><span class="chev">›</span></div>`+tkRow(li);
-    return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(lesN(li))}</span><span class="stk">${q.st.map(e=>`<i style="width:${100/q.es.length}%;background:${col(e)}"></i>`).join('')}</span><b>${q.st.length}/${q.es.length}</b><span class="chev">›</span></div>`+tkRow(li)}).join('');
+    if(!q.es.length)return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(lesN(li))}</span><span class="sm mut">${T(l.some(i=>S.hold[i])?'pausiert':'nur Lesetexte')}</span><b>–</b><span class="chev">›</span></div>`+tkRows(li);
+    return `<div class="lesrow" data-les="${li}" role="button" tabindex="0"><span>${esc(lesN(li))}</span><span class="stk">${q.st.map(e=>`<i style="width:${100/q.es.length}%;background:${col(e)}"></i>`).join('')}</span><b>${q.st.length}/${q.es.length}</b><span class="chev">›</span></div>`+tkRows(li)}).join('');
 }
 function renderBook(){buildStage();recolor();
   if(BK.needReset){BK.needReset=false;resetBook()}
@@ -1434,8 +1434,9 @@ function finish(){
 }
 
 /* ---------------- listening tests (LANG.talks) ---------------- */
-/* One conversation per lesson, in a file of its own:
+/* One or more conversations per lesson, in a file of their own:
      == Book::Lesson | title | where it takes place
+     == Book::Lesson::key | …           a further one; all before the first | is the name its result is saved under, so never change it
      @ Name=voice Name=voice            only for the recordings
      + ID ID ID                         the words of vocab.txt one needs to understand it; without this line: all words of the lesson
      Name: line | translation
@@ -1446,37 +1447,37 @@ function finish(){
    Recordings: a pack like the voices of the words, with „voice|line“ as key and a „-“ in front of the slow ones.
    S.tk: best result for each conversation, [right, of, day]. It does not count for the daily goal. */
 const EAR='<svg class="hph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.5a8 8 0 0116 0V16"/><path d="M4 15.5A1.5 1.5 0 015.5 14H7v6H5.5A1.5 1.5 0 014 18.5zM20 15.5A1.5 1.5 0 0018.5 14H17v6h1.5a1.5 1.5 0 001.5-1.5z"/></svg>';
-let TK=null,tk=null; /* TK: lesson → conversation, tk: the open one */
-function readTalks(txt){const all=new Map();let t=null;
+let TK=null,tk=null; /* TK: all conversations in the order of the book, l = lesson; tk: the open one */
+function readTalks(txt){const all=[];let t=null;
   for(const line of txt.replace(/^\uFEFF/,'').split(/\r?\n/)){const c=line[0],r=line.slice(c==='='?2:1).trim(),p=r.split('|').map(x=>x.trim());if(!r||c==='#')continue;
-    if(c==='='){t={id:p[0],n:p[1],at:p[2]||'',v:{},w:[],z:[],q:[]};const [les,bk='']=p[0].replace(/_/g,' ').split('::').reverse(),l=LES.findIndex((x,i)=>x===les&&BOOKS[BOF[i]]===bk);if(l>=0)all.set(l,t);else console.warn('talks:',p[0])}
+    if(c==='='){t={id:p[0],n:p[1],at:p[2]||'',v:{},w:[],z:[],q:[]};const k=p[0].replace(/_/g,' ').split('::'),[bk,les]=k.length>1?k:['',k[0]];t.l=LES.findIndex((x,i)=>x===les&&BOOKS[BOF[i]]===bk);if(t.l>=0&&!all.some(x=>x.id===t.id))all.push(t);else console.warn('talks:',p[0])}
     else if(!t)continue;
     else if(c==='@')for(const x of r.split(/\s+/)){const k=x.indexOf('=');t.v[x.slice(0,k)]=x.slice(k+1)}
     else if(c==='+')for(const x of r.split(/\s+/)){const i=IDS.indexOf(+(IDRE.exec(x)||[])[1]);if(i<0)console.warn('talks:',x);else t.w.push(i)}
     else if(c==='?')t.q.push(p);
     else{const m=/^([^:|]+): *(.+?) *\| *(.+)$/.exec(line);if(m)t.z.push([m[1],m[2],m[3]])}}
-  return all}
+  return all.map((x,i)=>[x,i]).sort((a,b)=>a[0].l-b[0].l||a[1]-b[1]).map(x=>x[0])}
 const tkBest=t=>(S.tk||{})[t.id];
 const TKLK='<svg class="lck" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 018 0v3"/><rect x="5.5" y="11" width="13" height="9" rx="2"/></svg>';
 const tkHeard=i=>{const r=(S.w[i]||{}).t2;return !!r&&(!!r.ok||r.st==='rev'&&r.reps>0)};
-const tkLeft=l=>{const t=TK.get(l);return tkBest(t)?0:(t.w.length?t.w:LI[l].filter(i=>i<N0)).filter(i=>!tkHeard(i)).length};
-/* top: the row inside the open lesson, there the headphones say what it is; screen readers still get the word */
-const tkRow=(l,top)=>{const t=TK&&TK.get(l);if(!t)return '';const b=tkBest(t),n=tkLeft(l),left=n?n===1?T('noch 1 Wort'):T('noch {0} Wörter',n):'',name=top?esc(t.n):T('Hörtest: {0}',esc(t.n)),al=top?` aria-label="${T('Hören: {0}',esc(t.n))}${left&&', '+left}${b?`, ${b[0]}/${b[1]}`:''}"`:'';if(n)return `<button type="button" class="tkrow lk" data-talk="${l}"${al} disabled>${EAR}<span>${name}<small>${left}</small></span>${TKLK}</button>`;return `<button type="button" class="tkrow" data-talk="${l}"${al}>${EAR}<span>${name}</span>${b?`<b>✓ ${b[0]}/${b[1]}</b>`:''}<i>›</i></button>`};
+const tkLeft=t=>tkBest(t)?0:(t.w.length?t.w:LI[t.l].filter(i=>i<N0)).filter(i=>!tkHeard(i)).length;
+/* the rows of all conversations of lesson l; top: inside the open lesson, there the headphones say what it is; screen readers still get the word */
+const tkRows=(l,top)=>(TK||[]).map((t,k)=>{if(t.l!==l)return '';const b=tkBest(t),n=tkLeft(t),left=n?n===1?T('noch 1 Wort'):T('noch {0} Wörter',n):'',name=top?esc(t.n):T('Hörtest: {0}',esc(t.n)),al=top?` aria-label="${T('Hören: {0}',esc(t.n))}${left&&', '+left}${b?`, ${b[0]}/${b[1]}`:''}"`:'';if(n)return `<button type="button" class="tkrow lk" data-talk="${k}"${al} disabled>${EAR}<span>${name}<small>${left}</small></span>${TKLK}</button>`;return `<button type="button" class="tkrow" data-talk="${k}"${al}>${EAR}<span>${name}</span>${b?`<b>✓ ${b[0]}/${b[1]}</b>`:''}<i>›</i></button>`}).join('');
 /* at the top of an open lesson, locked or not; the squares below get the room that is left */
-function tkTop(){const c=$('bkTalk');if(!c)return;c.innerHTML=BK.mode==='les'?tkRow(BK.cur,true):'';BK.H=stageH()}
+function tkTop(){const c=$('bkTalk');if(!c)return;c.innerHTML=BK.mode==='les'?tkRows(BK.cur,true):'';BK.H=stageH()}
 /* start page: the first unlocked test that is still to do */
-function tkHome(){const c=$('tkHome'),l=[...TK.keys()].sort((a,b)=>a-b).find(l=>!tkBest(TK.get(l))&&!tkLeft(l));c.hidden=l===undefined;if(c.hidden)return;
-  c.dataset.talk=l;c.innerHTML=`${EAR}<span><b>${T('Hörtest: {0}',esc(TK.get(l).n))}</b><small>${esc(lesN(l))} · ${esc(TK.get(l).at)}</small></span>`}
-function tkOpen(l){const t=TK.get(l),mix=()=>{const a=[1,2,3];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-  tk={l,t,ans:t.q.map(()=>0),ord:t.q.map(mix)};
-  $('talk').innerHTML=`<div class="wrap"><div class="stTop"><button type="button" class="x" data-tkx aria-label="${T('Schließen')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="where">${esc(lesN(l))}</span></div><div class="infot">${T('Hörtest')}</div><h2 class="tkh">${esc(t.n)}</h2><div class="sm mut">${esc(t.at)}</div>
+function tkHome(){const c=$('tkHome'),k=TK.findIndex(t=>!tkBest(t)&&!tkLeft(t)),t=TK[k];c.hidden=!t;if(!t)return;
+  c.dataset.talk=k;c.innerHTML=`${EAR}<span><b>${T('Hörtest: {0}',esc(t.n))}</b><small>${esc(lesN(t.l))} · ${esc(t.at)}</small></span>`}
+function tkOpen(k){const t=TK[k],mix=()=>{const a=[1,2,3];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  tk={k,t,ans:t.q.map(()=>0),ord:t.q.map(mix)};
+  $('talk').innerHTML=`<div class="wrap"><div class="stTop"><button type="button" class="x" data-tkx aria-label="${T('Schließen')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="where">${esc(lesN(t.l))}</span></div><div class="infot">${T('Hörtest')}</div><h2 class="tkh">${esc(t.n)}</h2><div class="sm mut">${esc(t.at)}</div>
 <div class="listen"><button type="button" class="play" data-tkp="0"></button><button type="button" class="btn" data-tkp="1">${T('Langsam')}</button></div><div class="tkw" aria-hidden="true">${[...new Set(t.z.map(z=>z[0]))].map(n=>`<span data-who="${esc(n)}">${esc(n)}</span>`).join('')}</div>
 <div id="tkQ"></div><div id="tkEnd" aria-live="polite"></div></div>`;
   $('talk').setAttribute('aria-label',T('Hörtest'));$('talk').hidden=false;$('talk').scrollTop=0;document.body.style.overflow='hidden';tkMark(-1);tkQs();$('talk').querySelector('.play').focus({preventScroll:true});if(TKA)loadPack(TKA).catch(()=>{})}
 function tkQs(){const {t,ans,ord}=tk;
   $('tkQ').innerHTML=t.q.map((q,k)=>`<div class="tkq" role="group" aria-label="${esc(q[0])}"><h3>${esc(q[0])}</h3>${ord[k].map(o=>`<button type="button" data-tkq="${k}" data-tko="${o}"${ans[k]?' disabled':''}${ans[k]&&o===1?' class="ok"':ans[k]===o?' class="bad"':''}>${ans[k]&&(o===1||ans[k]===o)?(o===1?'✓ ':'✗ '):''}${esc(q[o])}</button>`).join('')}</div>`).join('');
   const n=ans.filter(a=>a===1).length,of=t.q.length;if(!ans.every(a=>a)){$('tkEnd').innerHTML=`<p class="sm mut" style="margin:16px 0 0">${T('Der Text kommt, wenn alle Fragen beantwortet sind.')}</p>`;return}
-  $('tkEnd').innerHTML=`<div class="fb ${n===of?'ok':'neu'}" style="margin-top:22px"><b>${T('{0} von {1} richtig',n,of)}</b></div><div class="tkt"><h3>${T('Eine Zeile antippen, um sie nochmal zu hören')}</h3>${t.z.map(([a,b,c],k)=>`<button type="button" class="ln" data-tkl="${k}"><em>${esc(a)}</em><span lang="${LANG.code}">${esc(b)}</span><small>${esc(c)}</small></button>`).join('')}</div><div class="acts"><button type="button" class="btn" data-talk="${tk.l}">${T('Nochmal')}</button><button type="button" class="btn pri" data-tkx>${T('Fertig')}</button></div>`}
+  $('tkEnd').innerHTML=`<div class="fb ${n===of?'ok':'neu'}" style="margin-top:22px"><b>${T('{0} von {1} richtig',n,of)}</b></div><div class="tkt"><h3>${T('Eine Zeile antippen, um sie nochmal zu hören')}</h3>${t.z.map(([a,b,c],k)=>`<button type="button" class="ln" data-tkl="${k}"><em>${esc(a)}</em><span lang="${LANG.code}">${esc(b)}</span><small>${esc(c)}</small></button>`).join('')}</div><div class="acts"><button type="button" class="btn" data-talk="${tk.k}">${T('Nochmal')}</button><button type="button" class="btn pri" data-tkx>${T('Fertig')}</button></div>`}
 function tkAnswer(k,o){if(tk.ans[k])return;tk.ans[k]=o;if(o===1)ping();
   if(tk.ans.every(a=>a)){const n=tk.ans.filter(a=>a===1).length,b=tkBest(tk.t);S.tk=S.tk||{};if(!b||n>=b[0]||b[1]!==tk.t.q.length)S.tk[tk.t.id]=[n,tk.t.q.length,today()];save()}
   tkQs()}
