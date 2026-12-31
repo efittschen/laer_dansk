@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Lær Dansk</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -33,6 +33,7 @@ try{const t=JSON.parse(localStorage.getItem('gloser-proto-v1')).set.theme;if(t==
 :root[data-hc] .stage .k span{font-weight:700}
 :root[data-theme=dark]{color-scheme:dark;--bg:#131316;--ink:#f0f0f3;--mut:#a4a4ae;--line:#2b2b31;--soft:#1d1d22;--red:#ff5468;--redk:#3b1a20;--acc:#6cb2f0;--acck:#16283a;--onacc:#0b1a2a;--ok:#62d48c;--okk:#15301f;--warn:#f2c14e;--warnk:#33280f;--g0:#23262c;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;--new:#36363e}
 *{box-sizing:border-box;min-width:0}
+html{touch-action:pan-x pan-y} /* am Handy wischen ja, zoomen nein */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -69,7 +70,12 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 .hnext .sbar{height:6px;border-radius:3px;background:rgba(0,0,0,.09);overflow:hidden;margin-top:6px}
 .hnext .sbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#f59f00,#e8590c)}
 .calcard{border:1px solid var(--line);border-radius:18px;padding:12px 12px 8px;margin-bottom:8px}
-.calcard #hCal{width:100%}.calcard svg{display:block;width:100%;height:auto}
+.calcard #hCal{width:100%;position:relative}.csel{stroke:var(--ink);stroke-width:2}
+.ctip{position:absolute;z-index:3;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 11px;font-size:calc(15px*var(--fs,1));font-weight:600;line-height:1.25;text-align:center;white-space:nowrap;pointer-events:none}
+.ctip small{display:block;font-size:calc(12px*var(--fs,1));font-weight:400;opacity:.8}
+.ctip::after{content:'';position:absolute;left:var(--x);top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.ctip.dn::after{top:auto;bottom:100%;border-top:0;border-bottom:6px solid var(--ink)}
+.calcard svg{display:block;width:100%;height:auto}
 /* Feuer je Streak-Stufe (FIRES), ohne Bewegung. --fz = Größe in px */
 .fire{display:block;flex:none;width:calc(var(--fz,28)*1px*var(--fs,1));height:calc(var(--fz,28)*1px*var(--fs,1));pointer-events:none}
 .fire.off{filter:grayscale(1);opacity:.4}
@@ -90,6 +96,7 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 .today.isdone .tchk{display:grid}
 .acts{display:flex;gap:10px;margin:0 0 12px}
 .bigact{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(58px*var(--fs,1));border:0;border-radius:16px;background:var(--acc);color:var(--onacc);font-weight:700;font-size:calc(16px*var(--fs,1));box-shadow:0 4px 12px rgba(0,0,0,.12);padding:8px}
+.bigact.grey{background:var(--soft);color:var(--mut);box-shadow:none}.btn.grey{background:var(--soft);color:var(--mut)}
 .bigact small{font-size:calc(11.5px*var(--fs,1));font-weight:500;opacity:.92;margin-top:1px}
 .gob{flex:none;width:92px;border:0;background:var(--acc);color:var(--onacc);font-size:calc(24px*var(--fs,1));font-weight:800;letter-spacing:.05em;display:grid;place-items:center;cursor:pointer}
 .bar{height:10px;border-radius:6px;background:var(--g0);overflow:hidden;margin-top:8px}
@@ -173,7 +180,7 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
     <button class="gob" id="goBtn" aria-label="Lernen starten">GO</button>
     <div class="tchk" aria-hidden="true"><span>✓</span></div>
   </div>
-  <div class="acts" id="moreActs" hidden><button class="bigact" data-act="prac">Üben<small>ohne Wertung</small></button><button class="bigact" data-act="new">+5 neue Wörter<small>weiterlernen</small></button></div>
+  <div class="acts" id="moreActs" hidden><button class="bigact" data-act="prac">Weiter üben</button></div>
   <div class="calcard"><div id="hCal" aria-label="Lerntage der letzten Wochen"></div></div>
 </section>
 
@@ -243,12 +250,6 @@ main{padding-bottom:calc(84px*var(--fs,1) + env(safe-area-inset-bottom))}
 .accadd input{flex:1 1 100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:calc(16px*var(--fs,1))}
 .accadd select{padding:8px;border:1px solid var(--line);border-radius:10px;background-color:var(--bg);font-size:calc(15px*var(--fs,1))}
 .accadd .btn{padding:8px 12px;min-height:40px}
-.wc{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:calc(15px*var(--fs,1))}
-.wc>span:first-child{flex:1}.wc small{display:block;color:var(--mut);font-size:calc(13px*var(--fs,1))}
-.wc .cnt{text-align:right;font-weight:600;font-size:calc(17px*var(--fs,1))}
-.brk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.brk div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:calc(13px*var(--fs,1));color:var(--mut)}
-.brk b{display:block;font-size:calc(20px*var(--fs,1));color:var(--ink);font-weight:600}
 </style>
 <section id="s-book" class="screen wrap" hidden>
   <div class="seg" role="group" aria-label="Ansicht">
@@ -318,6 +319,7 @@ input[type=range]{accent-color:var(--acc)}
     <h2>Tägliches Lernen</h2>
     <label><span>Behaltensquote</span><select id="setDr"><option value="0.9">90 %</option><option value="0.95">95 %</option></select></label>
     <label>Tagesziel (Antworten)<input type="number" id="setGoal" min="10" max="500" step="10"></label>
+    <label><span>Höchstens pro Tag<small>Antworten, mit „Weiter üben“ nach dem Ziel</small></span><input type="number" id="setMax" min="10" max="1000" step="10"></label>
     <label>Höchstens neue Wörter pro Tag<input type="number" id="setNew" min="0" max="100" step="1"></label>
     <label><span>Kursive Wörter aus Lesetexten</span><input type="checkbox" id="setPassive"></label>
     <label><span>Deutsche Antworten aufdecken statt tippen</span><input type="checkbox" id="setFlip"></label>
@@ -552,7 +554,7 @@ function check(i,input,lang){
 
 /* ---------------- state ---------------- */
 const KEY='gloser-proto-v1';
-const DEF={v:2,w:{},log:{},set:{goal:50,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,voice:'christel',fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
+const DEF={v:2,w:{},log:{},set:{goal:50,max:200,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,voice:'christel',fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
 let S=null;
 const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const dkey=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
@@ -708,7 +710,8 @@ function logAnswer(ok,counted,i,kind){const k=dkey(today());const e=S.log[k]||(S
   const w=S.w[i];if(w){if(w.n===undefined)w.n=asks(i);else w.n++;if(!ok)w.m=(w.m||0)+1}
   S.best=Math.max(S.best||0,streak().cur)}
 const answersToday=()=>(S.log[dkey(today())]||{n:0}).n;
-function updTgt(a,p){const tg=a+p.rev.length+p.news.length;const e=S.log[dkey(today())];if(e&&e.tg!==tg){e.tg=tg;save()}return tg}
+/* Ziel für heute: das Tagesziel, oder weniger, wenn es heute nicht so viele Wörter gibt */
+function updTgt(a,p){const tg=Math.min(S.set.goal,a+p.rev.length+p.news.length);const e=S.log[dkey(today())];if(e&&e.tg!==tg){e.tg=tg;save()}return tg}
 const newToday=()=>S.nd&&S.nd.d===today()?S.nd.n:0;
 /* S.next: the queue („Warteschlange“), in the order the words were added. They come before all other new words. */
 const waiting=()=>(S.next||[]).filter(i=>i<N&&!S.w[i]&&!S.hold[i]&&!isDel(i));
@@ -722,6 +725,7 @@ function touched(){if(selWord!==null&&!$('sheet').hidden)showDetail(selWord);if(
 function setNext(is,on){const q=new Set(waiting());for(const i of is){if(S.w[i])continue;if(on){q.add(i);delete S.hold[i]}else q.delete(i);const e=BK.els[i];if(e)e.classList.toggle('nx',on)}S.next=[...q];save()}
 const nextBtn=i=>{if(S.w[i])return '';const on=waiting().includes(i);return `<button type="button" class="btn${on?' on':''}" data-next="${i}" aria-pressed="${on}">${on?'✓ In der Warteschlange':'In die Warteschlange packen'}</button>`};
 function nextNew(k){const out=waiting().slice(0,k),q=new Set(out);for(const a of LI)for(const i of a){if(out.length>=k)return out;if(S.w[i]||S.hold[i]||q.has(i))continue;if(D[i].p&&!S.set.passive)continue;out.push(i)}return out}
+/* extra: so viele Karten über das Tagesziel hinaus */
 function plan(extra){
   for(const i in S.w)if(!S.hold[i])unlock(+i);
   const rel=[],due=[];
@@ -729,11 +733,17 @@ function plan(extra){
   const td=today();
   for(const i in S.w){if(S.hold[i])continue;const t=pickDue(+i);if(!t)continue;const tr=S.w[i][t];if(tr.st==='rel'&&tr.last>=td)rel.push({i:+i,t,d:tr.due});else due.push({i:+i,t,d:tr.st==='rel'?-1e9:tr.due})}
   due.sort((a,b)=>a.d-b.d);
-  const budget=extra||Math.max(0,S.set.goal-answersToday());
+  const budget=extra??Math.max(0,S.set.goal-answersToday());
   const rev=due.slice(0,budget);
-  const nNew=Math.max(0,Math.min(extra?Math.ceil(extra/4):S.set.newMax-newToday(),budget-rev.length));
+  const nNew=Math.max(0,Math.min(S.set.newMax-newToday(),budget-rev.length));
   return {rel,rev,news:nextNew(nNew)};
 }
+/* „Weiter üben“ nach dem Tagesziel: normal weiterlernen, erst fällige, dann neue Wörter (höchstens S.set.newMax neue und S.set.max Antworten am Tag). Ist davon nichts mehr übrig, wird der Knopf grau und man übt nur noch ohne Wertung (practiceList) */
+const ROUND=25; /* Karten pro Runde „Weiter üben“ */
+const leftToday=()=>Math.max(0,S.set.max-answersToday());
+const moreRound=()=>plan(Math.min(ROUND,leftToday()));
+const newTxt=k=>`${k} ${k===1?'neues Wort':'neue Wörter'}`;
+function moreUI(){const p=moreRound(),k=p.news.length,grey=!k&&!p.rev.length;return {grey,small:grey?'ohne Wertung':k?newTxt(k):''}}
 
 /* ---------------- streak & calendar ---------------- */
 function streak(){
@@ -762,6 +772,21 @@ function calSVG(weeks,cell,fit){
   const Wd=left+weeks*step,H=top+7*step;
   return `<svg viewBox="0 0 ${Wd} ${H}" ${fit?'width="100%"':`width="${Wd}" height="${H}" style="display:block;max-width:none"`} role="img" aria-label="Lernkalender">${h}</svg>`;
 }
+/* Tipp auf einen Tag im Kalender: kleines Schild, wie viele verschiedene Wörter dran waren. Es zählt das nächste Kästchen */
+function calTip(ev){
+  const box=$('hCal'),old=box.querySelector('.ctip'),was=old?+old.dataset.d:null;
+  if(old){old.remove();box.querySelector('.csel').classList.remove('csel')}
+  if(!ev.target.closest('#hCal'))return;
+  let hit=null,near=14;for(const c of box.querySelectorAll('[data-d]')){const q=c.getBoundingClientRect(),m=Math.hypot(Math.max(q.left-ev.clientX,0,ev.clientX-q.right),Math.max(q.top-ev.clientY,0,ev.clientY-q.bottom));if(m<near){near=m;hit=c}}
+  if(!hit||+hit.dataset.d===was)return;
+  const d=+hit.dataset.d,e=S.log[dkey(d)]||{},w=Object.keys(e.w||{}).length,a=e.a??e.n??0,dt=new Date(d*864e5),n=w||a;
+  const t=document.createElement('div');t.className='ctip';t.dataset.d=d;t.setAttribute('role','status');
+  t.innerHTML=`${n} ${w||!a?(n===1?'Wort':'Wörter'):(n===1?'Antwort':'Antworten')}<small>${d===today()?'Heute':['So','Mo','Di','Mi','Do','Fr','Sa'][dt.getUTCDay()]+', '+dt.getUTCDate()+'. '+MO[dt.getUTCMonth()]}</small>`;
+  box.append(t);hit.classList.add('csel');
+  const q=hit.getBoundingClientRect(),b=box.getBoundingClientRect(),mid=q.left+q.width/2-b.left,x=Math.max(0,Math.min(b.width-t.offsetWidth,mid-t.offsetWidth/2)),dn=q.top-t.offsetHeight-8<0;
+  t.classList.toggle('dn',dn);t.style.left=x+'px';t.style.top=(dn?q.bottom-b.top+8:q.top-b.top-t.offsetHeight-8)+'px';t.style.setProperty('--x',mid-x+'px');
+}
+document.addEventListener('click',calTip);
 
 /* ---------------- word strength & dot field ---------------- */
 const eff=tr=>!tr?null:tr.st==='rev'?tr.iv:0;
@@ -785,14 +810,6 @@ function buildLI(){LI=LES.map(()=>[]);for(let i=0;i<N0;i++)LI[W[i][2]].push(i);(
   POS=[];LI.forEach(a=>a.forEach((i,k)=>POS[i]=k));
   GR=LI.map(a=>{const g=[];a.forEach(i=>{const s=W[i][3];if(!g.length||g[g.length-1].s!==s)g.push({s,is:[]});g[g.length-1].is.push(i)});return g})}
 
-function wcRow(i,n,x,xlabel){const [da,de]=W[i];return `<div class="wc" data-word="${i}"><span><b>${esc(da)}</b><small>${esc(de)}</small></span><span class="cnt">${n}×${x?`<small>${x}× ${xlabel||'falsch'}</small>`:''}</span></div>`}
-function dayBreakdown(d){
-  const e=S.log[dkey(d)];if(!e||!e.a&&!e.n)return '';
-  if(!e.w)return '';
-  const k=e.k||{},L=[['info','neue Wörter vorgestellt'],['first','neue Wörter zum ersten Mal gefragt'],['rev','fällige Wörter'],['rep','nochmal nach Fehlern'],['prac','freiwillig geübt (ohne Wertung)'],['neu','neue Wörter (alte Version)'],['lern','Lernrunden (alte Version)']];
-  const ids=Object.keys(e.w).map(Number).sort((x,y)=>e.w[y]-e.w[x]);
-  return `<h3 style="font-size:calc(17px*var(--fs,1));font-weight:600;margin:0 0 8px">${(e.a??e.n)+(e.p||0)} Antworten</h3><div class="brk">${L.filter(([c])=>k[c]).map(([c,l])=>`<div><b>${k[c]}</b>${l}</div>`).join('')}</div><h3 style="font-size:calc(17px*var(--fs,1));font-weight:600;margin:18px 0 4px">Pro Wort</h3>${ids.map(i=>wcRow(i,e.w[i],(e.x||{})[i],'nach Fehler')).join('')}`;
-}
 /* ---------------- views ---------------- */
 function lesStats(li,v){const es=[];for(const i of LI[li]){const e=strength(i,v);if(e!=='na')es.push(e)}return {es,st:es.filter(e=>e!==null).sort((a,b)=>b-a)}}
 const secName=s=>s==='Einstieg'||s==='Værd at læse'?s:s==='Extra'?'Eigene Wörter':s?'Abschnitt '+s:'Weitere Wörter';
@@ -1047,9 +1064,9 @@ function render(){
     homeHead();streakUI(st.cur);
     const a=answersToday(),p=plan(),tg=updTgt(a,p);$('hBar').style.width=(tg?Math.min(100,a/tg*100):100)+'%';
     const b=$('goBtn');
-    const done=!p.rev.length&&!p.news.length&&!p.rel.length;$('todayBox').classList.toggle('isdone',done);$('moreActs').hidden=!done;
+    const done=!p.rev.length&&!p.news.length&&!p.rel.length;$('todayBox').classList.toggle('isdone',done);$('moreActs').hidden=!done;if(done){const m=moreUI(),b=$('moreActs').firstChild;b.classList.toggle('grey',m.grey);b.innerHTML='Weiter üben'+(m.small?`<small>${m.small}</small>`:'')}
     $('tTitle').textContent=done?'I dag er klaret!':'Dagens øvelse';$('hToday').textContent=tg?`${done?'Heute erledigt':'Heutige Übung'} · ${a} von ${tg}`:'Heute nichts fällig';
-    $('goSub').textContent=p.news.length?`${p.news.length} ${p.news.length===1?'neues Wort':'neue Wörter'}`:'Keine neuen Wörter';
+    $('goSub').textContent=p.news.length?newTxt(p.news.length):'Keine neuen Wörter';
     layoutHomeCal();
   }
   if(tab==='words'){renderSearch();renderWL()}
@@ -1059,7 +1076,7 @@ function render(){
   }
   if(tab==='set'){
     document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fs===(S.set.fs||1))));$('setHc').checked=!!S.set.hc;$('setTheme').value=S.set.theme||'auto';
-    const s=S.set;$('setDr').value=String(s.dr);$('setGoal').value=s.goal;$('setNew').value=s.newMax;$('setPassive').checked=s.passive;$('setFlip').checked=s.flip;$('setPing').checked=s.ping;$('setAuto').checked=s.auto;$('setRate').value=s.rate;$('setU3').value=s.u3;$('setUse3').checked=s.use3;$('u3row').hidden=!s.use3;$('u4note').textContent=`ab Tagen in Typ ${s.use3?3:1}`;$('setU2').value=s.u2;$('setU4').value=s.u4;$('setRet').value=s.ret;voiceNote();
+    const s=S.set;$('setDr').value=String(s.dr);$('setGoal').value=s.goal;$('setMax').value=s.max;$('setNew').value=s.newMax;$('setPassive').checked=s.passive;$('setFlip').checked=s.flip;$('setPing').checked=s.ping;$('setAuto').checked=s.auto;$('setRate').value=s.rate;$('setU3').value=s.u3;$('setUse3').checked=s.use3;$('u3row').hidden=!s.use3;$('u4note').textContent=`ab Tagen in Typ ${s.use3?3:1}`;$('setU2').value=s.u2;$('setU4').value=s.u4;$('setRet').value=s.ret;voiceNote();
   }
 }
 const LOCK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',TICK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
@@ -1090,7 +1107,7 @@ let mode='normal';
 const NEXTN=10; /* so many queued words at once with „Jetzt lernen“ */
 /* Üben: jedes (Wort, Abfrageart)-Paar zählt für sich. Zuerst Paare, die in den letzten 6 Stunden nicht
    (richtig) geübt wurden – die wackeligsten zuerst; reicht das nicht, wird mit schon geübten aufgefüllt (von vorn).
-   Ein Fehler beim Üben macht das Paar wieder „ungeübt“, auch wenn die Wiederholung klappt. Die 20 Karten werden gemischt.
+   Ein Fehler beim Üben macht das Paar wieder „ungeübt“, auch wenn die Wiederholung klappt. Die Karten werden gemischt.
    Ändert keine Abstände. */
 const PRAC_WIN=6*3600e3;
 function practiceList(k){
@@ -1106,10 +1123,10 @@ function practiceList(k){
 }
 function startSession(m){
   mode=m||'normal';
-  if(mode==='prac'){Q=practiceList(20)}
+  const more=mode==='prac'?moreRound():null;if(more&&(more.rev.length||more.news.length))mode='more';
+  if(mode==='prac'){Q=practiceList(ROUND)}
   else{
-    const p=plan();let news=p.news;
-    if(mode==='new')news=nextNew(5);
+    const p=more||plan();let news=p.news;
     if(mode==='next'){news=waiting().slice(0,NEXTN);p.rev=[];p.rel=[]}
     const asksQ=p.rev.map(r=>({i:r.i,t:r.t}));
     news.forEach(i=>asksQ.splice(Math.floor(Math.random()*(asksQ.length+1)),0,{i,t:'t1'}));
@@ -1244,8 +1261,8 @@ function submit(dontKnow,know){
 function finish(){
   $('card').hidden=true;const b=$('doneBox');b.hidden=false;$('sBar').style.width='100%';$('sLeft').textContent='';
   const a=answersToday(),g=updTgt(a,plan()),e=S.log[dkey(today())]||{n:0,c:0},st=streak(),tr=tierOf(st.cur),rp=(e.a??e.n)-e.n;
-  const pl=plan(),dn=!pl.rev.length&&!pl.news.length&&!pl.rel.length;
-  b.innerHTML=`<b class="big">${fire(tr)}${st.cur}</b><p class="mut">Tage in Folge${tr&&tr.min===st.cur?` · 🎉 Neue Stufe: ${tr.n}${tr.de===tr.n?'':` (${tr.de})`}`:''}</p><h2 style="font-size:calc(24px*var(--fs,1));margin:18px 0 6px">${mode==='prac'?'Übung beendet':a>=g?'Für heute geschafft!':'Noch etwas offen'}</h2><p class="mut">${a} von ${g} für heute${rp>0?` + ${rp} ${rp===1?'Wiederholung':'Wiederholungen'}`:''} · ${(e.a??e.n)?Math.round(e.c/(e.a??e.n)*100):0} % richtig</p><div class="tools" style="justify-content:center;margin-top:20px">${dn?'<button class="btn" data-act="prac">Üben</button><button class="btn" data-act="new">+5 neue Wörter</button>':''}<button class="btn pri" id="fin">Fertig</button></div><div style="text-align:left;margin-top:28px">${dayBreakdown(today())}</div>`;
+  const pl=plan(),dn=!pl.rev.length&&!pl.news.length&&!pl.rel.length,m=moreUI();
+  b.innerHTML=`<b class="big">${fire(tr)}${st.cur}</b><p class="mut">Tage in Folge${tr&&tr.min===st.cur?` · 🎉 Neue Stufe: ${tr.n}${tr.de===tr.n?'':` (${tr.de})`}`:''}</p><h2 style="font-size:calc(24px*var(--fs,1));margin:18px 0 6px">${mode==='prac'||mode==='more'?'Übung beendet':a>=g?'Für heute geschafft!':'Noch etwas offen'}</h2><p class="mut">${a} von ${g} für heute${rp>0?` + ${rp} ${rp===1?'Wiederholung':'Wiederholungen'}`:''} · ${(e.a??e.n)?Math.round(e.c/(e.a??e.n)*100):0} % richtig</p><div class="tools" style="justify-content:center;margin-top:20px">${dn?`<button class="btn${m.grey?' grey':''}" data-act="prac">Weiter üben</button>`:''}<button class="btn pri" id="fin">Fertig</button></div>`;
 }
 
 /* ---------------- events ---------------- */
@@ -1314,7 +1331,7 @@ $('hres').addEventListener('click',e=>{const b=e.target.closest('[data-top]');if
   const j=e.target.closest('[data-jump]');if(j){$('hq').blur();jumpToWord(+j.dataset.jump);return}
   const c=e.target.closest('[data-card]');if(c){openWord(+c.dataset.card);return}});
 const num=(id,k,min,max)=>$(id).addEventListener('change',()=>{let v=+$(id).value;if(!isFinite(v))v=DEF.set[k];S.set[k]=Math.max(min,Math.min(max,v));save()});
-num('setGoal','goal',10,500);num('setNew','newMax',0,100);num('setU3','u3',0,60);num('setU2','u2',0,60);num('setU4','u4',0,60);num('setRet','ret',7,120);
+num('setGoal','goal',10,500);num('setMax','max',10,1000);num('setNew','newMax',0,100);num('setU3','u3',0,60);num('setU2','u2',0,60);num('setU4','u4',0,60);num('setRet','ret',7,120);
 $('setPassive').addEventListener('change',e=>{S.set.passive=e.target.checked;save()});
 $('setHc').addEventListener('change',e=>{S.set.hc=e.target.checked;save();applyVis()});
 $('setTheme').addEventListener('change',e=>{S.set.theme=e.target.value;save();applyVis()});
@@ -1326,6 +1343,9 @@ $('setAuto').addEventListener('change',e=>{S.set.auto=e.target.checked;save()});
 $('setRate').addEventListener('input',e=>{S.set.rate=+e.target.value;save()});
 $('setRate').addEventListener('change',()=>say('Hej, hvordan går det?'));
 $('setVoice').addEventListener('change',e=>{S.set.voice=e.target.value;save();voiceNote();say('Hej, hvordan går det?',false,null,true);loadVoice().catch(()=>{})});
+
+/* iPhone: Safari zoomt sonst trotzdem mit zwei Fingern */
+if(navigator.maxTouchPoints)document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 
 /* ---------------- boot ---------------- */
 load();applyVis();applyCustom();document.body.classList.remove('boot');render();
