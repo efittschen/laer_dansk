@@ -17,13 +17,13 @@ const LANG={
   code:'xx',region:'xx-XX', /* für die Stimme des Geräts, z. B. es und es-ES. Mehrere Länder nach Vorliebe: ['es-CL','es-MX'] */
   /* Speicherorte und Kennungen: in jeder Sprach-App anders, sonst überschreiben sie sich gegenseitig den Fortschritt. Später nie ändern. */
   key:'xx-v1',voiceCache:'xx-voice',backup:'xx',file:'xx',share:'XX1',id:'xx',
-  flag:'', /* Inhalt eines SVG, 37 × 28 */
+  flag:'', /* Inhalt eines SVG, 37 × 28. Oben in der App und im Eingabefeld, wenn in dieser Sprache geschrieben wird */
   /* Schreiben und Suchen */
   keys:[], /* Tasten unter dem Eingabefeld */
   small:{the:''}, /* Wörtchen davor, die man weglassen darf. Mit Geschlecht (z. B. 'm', 'f') gilt ein falscher Artikel als kleiner Fehler */
   accents:null, /* Akzente, die man vergessen darf (zählt als Tippfehler), z. B. /[\u0301\u0308]/g */
   fold:{}, /* so findet die Suche Wörter auch ohne Sonderzeichen, z. B. {'ñ':'n'} */
-  /* Nur wenn die Übersetzungen nicht deutsch sind (siehe FROM): from:{name:'Englisch',adj:'Englische',code:'en',lead:['the','a','an','to'],typed:[],each:true}, */
+  /* Nur wenn die Übersetzungen nicht deutsch sind (siehe FROM): from:{name:'Englisch',adj:'Englische',code:'en',lead:['the','a','an','to'],typed:[],each:true,flag:'…'}, flag = Flagge im Eingabefeld, wie oben */
   /* Aufgenommene Stimmen, die erste ist voreingestellt: {kürzel:{n:'Name',f:['Datei normal','Datei „Langsam“']}}. Leer = nur die Stimme des Geräts.
      Kommen sie erst später dazu: auch voicesLater:true, dann wechselt jede App einmal zur ersten davon */
   voices:{},
@@ -450,7 +450,10 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .ans{margin-top:16px}
 .ans input{width:100%;font-size:calc(20px*var(--fs,1));padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);outline:none}
 .ans input:focus{border-color:var(--ink)}
-.ans input.no{border-color:var(--red);animation:shake .35s ease-in-out}
+/* flag of the language to write, at the left end of the field */
+.fld{position:relative}.fld input{display:block}.fld.f input{padding-left:calc(60px + 12px*var(--fs,1))}
+.afl{position:absolute;left:2px;top:2px;bottom:2px;width:calc(46px + 12px*var(--fs,1));border-right:1px solid var(--line);border-radius:12px 0 0 12px;overflow:hidden;pointer-events:none}.afl svg{display:block;width:100%;height:100%}
+.ans input.no{border-color:var(--red)}.ans input.no,.no+.afl{animation:shake .35s ease-in-out}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .keys{display:flex;gap:8px;margin-top:8px}
 .keys button{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:calc(20px*var(--fs,1))}
@@ -495,7 +498,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
       <div id="promptBox"></div>
       <div id="fbBox"></div>
       <form class="ans" id="ansForm" autocomplete="off">
-        <input id="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Antwort">
+        <div class="fld" id="fld"><input id="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Antwort"><span class="afl" id="ansFl" aria-hidden="true" hidden></span></div>
         <div class="keys" id="keys"></div>
         <div class="acts" id="acts"></div>
         <div class="hint" id="hint" aria-live="polite"></div>
@@ -569,7 +572,7 @@ VOCAB.then(start,noWords);
 function start(TXT){
 /* The language you already know: German, unless LANG.from says otherwise.
    lead: small words in front that may be left out, typed: only ignored in what you type, each: long answers (deSentence) are measured per meaning, not over the whole list */
-const FROM=Object.assign({name:'Deutsch',adj:'Deutsche',code:'de',lead:['der','die','das','ein','eine'],typed:['einen','zu'],each:false},LANG.from);
+const FROM=Object.assign({name:'Deutsch',adj:'Deutsche',code:'de',lead:['der','die','das','ein','eine'],typed:['einen','zu'],each:false,flag:'<rect width="37" height="28" fill="#111"/><rect y="9.33" width="37" height="18.67" fill="#d00"/><rect y="18.67" width="37" height="9.33" fill="#ffce00"/>'},LANG.from&&{flag:''},LANG.from);
 /* ---------------- data: vocab.txt ---------------- */
 /* „da“ stands for the language being learned, whichever it is (the first app was Danish, and saved progress uses that name), „de“ for the one you already know (FROM, German by default).
    W: [Lernsprache, bekannte Sprache, Lektion, Abschnitt, nur verstehen], sorted by lesson and section; IDS: the number of each word's ID */
@@ -1312,8 +1315,10 @@ function startSession(m){
   showCard();
 }
 function endSession(){$('study').hidden=true;document.body.style.overflow='';render()}
-/* Eingabefeld und Sondertasten (LANG.keys) nur, solange man tippen kann */
-function typing(on){$('ans').hidden=!on;$('keys').hidden=!on||TYPES[cur.t].ans!=='da'}
+/* Eingabefeld und Sondertasten (LANG.keys) nur, solange man tippen kann. Die Flagge im Feld zeigt, in welcher Sprache */
+function typing(on){const da=on&&TYPES[cur.t].ans==='da',f=on?(da?LANG:FROM).flag:'';
+  $('ans').hidden=!on;$('keys').hidden=!da;$('fld').classList.toggle('f',!!f);$('ansFl').hidden=!f;
+  if(f)$('ansFl').innerHTML=`<svg viewBox="0 0 37 28" preserveAspectRatio="xMidYMid slice">${f}</svg>`}
 function setActs(html){const a=$('acts');a.innerHTML=html;a.classList.toggle('four',a.children.length>3)}
 function showCard(){
   if(pos>=Q.length)return finish();
