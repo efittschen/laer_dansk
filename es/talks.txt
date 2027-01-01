@@ -1,0 +1,881 @@
+# Listening tests: one conversation per chapter, together one story. Format: see readTalks() in index.html.
+# Written for this word list: every word is taught in the chapter or before it. The "+" line names the words each conversation needs.
+
+== A1::1._Erste_Wörter | On the plane | A night flight to Ecuador. Nora wants to get to her seat.
+@ Nora=es-EC-AndreaNeural Rosa=es-PE-CamilaNeural
++ es-1004 es-1012 es-1018 es-1022 es-1023 es-1027 es-5676 es-1030 es-1029 es-1035 es-5274 es-6958 es-5133 es-2571 es-2572 es-6521 es-6522 es-2569 es-5131 es-5137 es-6960 es-5138 es-6961 es-6962 es-6963 es-1164
+Nora: Disculpe. Con permiso. | Excuse me. May I get past?
+Rosa: Claro. Buenas noches. | Of course. Good evening.
+Nora: Buenas noches. ¿Habla inglés? | Good evening. Do you speak English?
+Rosa: No, lo siento. ¿Y usted? ¿Habla español? | No, I'm sorry. And you? Do you speak Spanish?
+Nora: Un poco. Estoy aprendiendo español. | A little. I'm learning Spanish.
+Rosa: ¡Está bien! ¿Cómo se llama? | That's fine! What's your name?
+Nora: ¿Cómo? Más despacio, por favor. | Sorry? More slowly, please.
+Rosa: Perdón. ¿El nombre, por favor? | Sorry. Your name, please?
+Nora: Me llamo Nora. ¿Y usted? | My name is Nora. And you?
+Rosa: Me llamo Rosa. Mucho gusto. ¿De dónde es, Nora? | My name is Rosa. Nice to meet you. Where are you from, Nora?
+Nora: Soy de Canadá. Disculpe, Rosa, ¿cómo se dice esto? | I'm from Canada. Excuse me, Rosa, how do you say this?
+Rosa: ¿Esto? Un momento … No sé. | This? One moment … I don't know.
+Nora: Está bien. Hasta mañana, Rosa. | That's fine. See you tomorrow, Rosa.
+Rosa: Hasta mañana, Nora. | See you tomorrow, Nora.
+? What does Nora say about her Spanish? | she speaks a little and is learning | she speaks it very well | she doesn't speak any
+? Where is Nora from? | Canada | Ecuador | England
+? What happens when Nora asks for a word? | Rosa doesn't know it either | Rosa writes it down | Rosa says it in English
+
+== A1::2._Eigene_Sätze_bauen | What are you going to do? | The next morning, still on the plane.
+@ Rosa=es-PE-CamilaNeural Nora=es-EC-AndreaNeural
++ es-1002 es-6956 es-6957 es-1012 es-1022 es-1024 es-2569 es-5131 es-1231 es-6964 es-1105 es-6969 es-6970 es-1122 es-6976 es-1066 es-1068 es-1043 es-1045 es-1046 es-1048 es-1049 es-1050 es-5145 es-6610 es-1057 es-1090 es-1088 es-1091 es-1093 es-1083 es-1085 es-1098 es-1221 es-4885 es-1103 es-1104 es-1110 es-1108 es-1116 es-1109 es-1115
+# new forms: va = you go, he/she goes (ir)
+Rosa: Buenos días, Nora. ¿Cómo está? | Good morning, Nora. How are you?
+Nora: Bien, gracias. ¿Qué es esto? | Fine, thank you. What is this?
+Rosa: No sé qué es. Pero es para nosotras. | I don't know what it is. But it's for us.
+Nora: Ah. Gracias … creo. | Ah. Thank you … I think.
+Rosa: ¿Y qué va a hacer en Ecuador? | And what are you going to do in Ecuador?
+Nora: Quiero ver el país. Y quiero hablar con ustedes, con ellos … ¡en español! | I want to see the country. And I want to talk with you, with them … in Spanish!
+Rosa: ¿Va con él? | Are you going with him?
+Nora: ¿Con él? No, no. Él va con ella. Yo voy … conmigo. | With him? No, no. He is going with her. I'm going … with myself.
+Rosa: ¿Y dónde va a estar? | And where are you going to be?
+Nora: No sé. Eso me gusta. | I don't know. I like that.
+Rosa: Entonces tiene que venir conmigo a Santa Rita. | Then you have to come with me to Santa Rita.
+Nora: ¿Qué hay en Santa Rita? | What is there in Santa Rita?
+Rosa: No hay mucho. Por eso me gusta. | There isn't much. That's why I like it.
+? What does Nora want to do in Ecuador? | see the country and speak Spanish | work with Rosa | look for a man she knows
+? Who is Nora travelling with? | nobody | the man next to her | a friend
+? Why does Rosa like Santa Rita? | because there isn't much there | because it's a big city | because her family is there
+
+== A1::3._Zahlen_und_Geld | Two or twelve? | At a kiosk, during a stopover.
+@ Nora=es-EC-AndreaNeural Vendedor=es-CO-GonzaloNeural
++ es-1002 es-1017 es-1022 es-1024 es-1027 es-1029 es-1035 es-5137 es-6964 es-6970 es-1101 es-1102 es-5145 es-5156 es-1086 es-1083 es-1085 es-1098 es-5608 es-1221 es-1103 es-1106 es-1112 es-1116 es-1248 es-1249 es-1252 es-1253 es-1254 es-1257 es-1259 es-1309 es-1314 es-1077 es-1638 es-2162 es-1671 es-2929 es-2969 es-1679 es-1665 es-4094
+Nora: Buenos días. ¿Cuánto cuesta esto? | Good morning. How much does this cost?
+Vendedor: Doce dólares. | Twelve dollars.
+Nora: ¿Dos dólares? Está bien. Uno, dos … | Two dollars? All right. One, two …
+Vendedor: No, no. Dos no. ¡Doce! Diez y dos. | No, no. Not two. Twelve! Ten and two.
+Nora: Ah, ¡doce! Perdón. ¿Aceptan tarjeta? | Ah, twelve! Sorry. Do you take cards?
+Vendedor: No, lo siento. En efectivo. | No, I'm sorry. Cash.
+Nora: Un momento. Tengo un billete de cien. | One moment. I have a hundred-dollar note.
+Vendedor: ¿De cien? No tengo cambio. ¿Tiene suelto? | A hundred? I have no change. Do you have small change?
+Nora: Tengo cinco, seis, siete … y cincuenta centavos. | I have five, six, seven … and fifty cents.
+Vendedor: Entonces tiene que ver este. Es como ese, pero cuesta siete cincuenta. | Then you have to see this one. It's like that one, but it costs seven fifty.
+Nora: ¡Ese quiero! Siete cincuenta. | That's the one I want! Seven fifty.
+Vendedor: Gracias. ¿Quiere factura? | Thank you. Do you want an invoice?
+Nora: No, gracias. Hasta luego. | No, thank you. Goodbye.
+? What did Nora misunderstand? | twelve as two | seven as six | a hundred as ten
+? Why can't she pay with her note? | the man has no change for a hundred | it's the wrong country's money | it's broken
+? What does she pay in the end? | 7 dollars 50 | 12 dollars | 2 dollars
+
+== A1::4._Zeit | Five o'clock | Waiting for the next flight. Rosa and Nora make a plan.
+@ Rosa=es-PE-CamilaNeural Nora=es-EC-AndreaNeural
++ es-1021 es-1022 es-1035 es-5274 es-6966 es-6972 es-6973 es-6610 es-1057 es-1081 es-1086 es-1088 es-1083 es-1085 es-1103 es-1112 es-1109 es-1125 es-1252 es-1254 es-1259 es-2004 es-6982 es-1329 es-5795 es-1336 es-1411 es-1344 es-1345 es-1346 es-1352 es-1358
+Rosa: Nora, mañana voy a Santa Rita. ¿Quiere venir conmigo? | Nora, tomorrow I'm going to Santa Rita. Do you want to come with me?
+Nora: ¡Sí, claro! ¿A qué hora? | Yes, of course! At what time?
+Rosa: A las cinco. | At five.
+Nora: ¿A las cinco de la tarde? | At five in the afternoon?
+Rosa: No, a las cinco de la mañana. | No, at five in the morning.
+Nora: ¡Pero eso no es la mañana! ¡Eso es la noche! | But that's not the morning! That's the night!
+Rosa: Tengo que llegar antes de las doce. | I have to get there before twelve.
+Nora: ¿Y pasado mañana? | And the day after tomorrow?
+Rosa: Pasado mañana es domingo. El domingo no puedo. | The day after tomorrow is Sunday. I can't on Sunday.
+Nora: ¿Y el lunes? | And Monday?
+Rosa: El lunes, sí. A las siete y media. ¿Está bien? | Monday, yes. At half past seven. Is that all right?
+Nora: Sí. El lunes a las siete y media de la noche. | Yes. On Monday at half past seven in the evening.
+Rosa: ¡No, Nora! ¡De la mañana! Siempre de la mañana. | No, Nora! In the morning! Always in the morning.
+? When does Rosa want to leave first? | at five in the morning | at five in the afternoon | at twelve
+? Why doesn't Sunday work? | Rosa can't | Nora can't | there is no bus
+? When will they go now? | Monday at 7.30 in the morning | Monday at 7.30 in the evening | the day after tomorrow at five
+
+== A1::5._Ankommen | The suitcase | At the border and at the baggage claim in Quito.
+@ Agente=es-PY-MarioNeural Nora=es-EC-AndreaNeural Rosa=es-PE-CamilaNeural
++ es-1003 es-1022 es-1023 es-1027 es-1035 es-2571 es-2569 es-5131 es-5137 es-1105 es-6970 es-1066 es-1068 es-1059 es-1061 es-1063 es-1101 es-5156 es-1090 es-1088 es-1083 es-1098 es-1221 es-1103 es-1104 es-1108 es-1253 es-1254 es-1272 es-1567 es-1284 es-1271 es-1298 es-6984 es-1300 es-6985 es-6986
+Agente: Buenas tardes. El pasaporte, por favor. ¿Motivo del viaje? | Good afternoon. Your passport, please. Reason for your trip?
+Nora: Estoy de vacaciones. | I'm on holiday.
+Agente: ¿Cuánto tiempo se queda? | How long are you staying?
+Nora: Me quedo dos meses. | I'm staying for two months.
+Agente: ¿Y su maleta? | And your suitcase?
+Nora: Mi maleta no está. Perdí mi maleta. | My suitcase isn't here. I lost my suitcase.
+Agente: ¿Y qué hay en la maleta? | And what is in the suitcase?
+Nora: ¿Qué hay? Hay … No sé cómo se dice en español. | What is in it? There is … I don't know how to say it in Spanish.
+Agente: Está bien. Firme aquí, por favor. Tiene que ir a la puerta siete. | All right. Sign here, please. You have to go to door seven.
+Nora: ¿A la puerta seis? | To door six?
+Agente: No. Siete. | No. Seven.
+Rosa: ¡Nora! Un momento. ¿Esta maleta es mía? | Nora! One moment. Is this suitcase mine?
+Nora: No, Rosa. ¡Es mía! | No, Rosa. It's mine!
+Rosa: ¡Perdón! Entonces, ¿dónde está mi maleta? | Sorry! Then where is my suitcase?
+? How long is Nora staying? | two months | two weeks | seven days
+? Where is she told to go? | to door seven | to door six | to the police
+? Who had Nora's suitcase? | Rosa | the officer | nobody, it was lost
+
+== A1::6._Unterwegs | The bus to Santa Rita | Monday morning at the bus station. Nora has overslept, so she has to travel without Rosa.
+@ Nora=es-EC-AndreaNeural Vendedor=es-PY-MarioNeural Chofer=es-CO-GonzaloNeural Pasajero=es-PE-AlexNeural
++ es-1002 es-1003 es-1021 es-1023 es-1027 es-5676 es-5274 es-6958 es-5131 es-1105 es-1073 es-1048 es-1051 es-5156 es-1090 es-1088 es-1096 es-1084 es-1085 es-1103 es-1104 es-1124 es-1249 es-1250 es-1251 es-1255 es-1638 es-1323 es-1328 es-1216 es-1838 es-1843 es-1855 es-6987 es-1856 es-1857 es-1858 es-1951 es-6989 es-1864 es-2272 es-3809 es-1880 es-1881 es-1730 es-1732 es-2002 es-1728
+# new forms: son = they are, it comes to (ser); estamos = we are (estar)
+Nora: Buenos días. Un pasaje a Santa Rita, por favor. | Good morning. A ticket to Santa Rita, please.
+Vendedor: Son ocho dólares. El bus está allá. ¡Sale ya! | That's eight dollars. The bus is over there. It's leaving now!
+Nora: Disculpe, ¿este bus va a Santa Rita? | Excuse me, does this bus go to Santa Rita?
+Chofer: Sí, sí. ¡Suba, suba! | Yes, yes. Get on, get on!
+Nora: ¿Cuánto se demora? | How long does it take?
+Chofer: Tres horas. O cuatro. Hoy hay paro. | Three hours. Or four. There's a strike today.
+Nora: No sé dónde me bajo. ¿Me avisa, por favor? | I don't know where to get off. Can you tell me, please?
+Chofer: Claro, claro. | Of course, of course.
+Nora: Disculpe, ¿Santa Rita está lejos? | Excuse me, is Santa Rita far?
+Pasajero: ¿Santa Rita? Está cerca. Pero está allá. Nosotros ya estamos en San Juan. | Santa Rita? It's near. But it's over there. We're already in San Juan.
+Nora: ¿Cómo? ¡Pare aquí, por favor! ¡Aquí me bajo! | What? Stop here, please! I'm getting off here!
+Chofer: ¡Santa Rita! ¡Perdón! | Santa Rita! Sorry!
+Nora: ¿Se puede ir a pie? | Can you walk there?
+Pasajero: Sí, pero son dos horas. Ahí hay una camioneta. | Yes, but it's two hours. There's a pickup over there.
+Nora: Buenas tardes. ¿Cuánto me cobra hasta Santa Rita? | Good afternoon. How much do you charge to Santa Rita?
+? Why does the trip take longer today? | there is a strike | it's raining | the bus is broken
+? What goes wrong? | the driver forgets to tell her where to get off | she gets on the wrong bus | she loses her ticket
+? How will she get to Santa Rita now? | by pickup | on foot | on the next bus
+
+== A1::7._Unterkunft | No hot water | Late in the evening at a small guesthouse in Santa Rita.
+@ Nora=es-EC-AndreaNeural Carmen=es-CO-SalomeNeural
++ es-1004 es-1021 es-1022 es-1027 es-5676 es-1035 es-5274 es-5138 es-6966 es-1105 es-6969 es-6970 es-1066 es-1081 es-5156 es-1086 es-1088 es-1092 es-1096 es-1083 es-1098 es-1103 es-1104 es-1106 es-1251 es-1253 es-1254 es-1258 es-1262 es-1638 es-1335 es-1034 es-1344 es-1838 es-1730 es-1895 es-1896 es-6529 es-1902 es-1903 es-1938 es-1573 es-1562 es-1913 es-1409 es-1927 es-6999 es-7000
+Nora: Buenas noches. Tengo una reserva. Me llamo Nora. | Good evening. I have a reservation. My name is Nora.
+Carmen: Buenas noches. Nora, Nora … No, no hay reserva. | Good evening. Nora, Nora … No, there is no reservation.
+Nora: ¿Tiene una habitación libre? | Do you have a room available?
+Carmen: Tengo una. Sin baño privado. | I have one. Without a private bathroom.
+Nora: ¿Hay agua caliente? | Is there hot water?
+Carmen: ¡Claro que hay! De seis a siete de la mañana. | Of course there is! From six to seven in the morning.
+Nora: ¿Y cuánto cuesta por noche? | And how much is it per night?
+Carmen: Quince dólares. El desayuno está incluido. | Fifteen dollars. Breakfast is included.
+Nora: Está bien. Me quedo. | All right. I'll stay.
+Carmen: Aquí está la llave. Buenas noches. | Here is the key. Good night.
+Nora: Disculpe … Son las once y no puedo dormir. Hay mucho ruido. | Excuse me … It's eleven and I can't sleep. It's very noisy.
+Carmen: Es el bus de las once. Después no hay ruido. Hasta las cuatro. | That's the eleven o'clock bus. After that it's quiet. Until four.
+Nora: ¿Qué hay a las cuatro? | What is at four?
+Carmen: El otro bus. | The other bus.
+Nora: ¿Me puede dar otra habitación? | Can you give me a different room?
+Carmen: Sí. ¿Tiene la llave? | Yes. Do you have the key?
+Nora: Perdón … Dejé la llave adentro. | Sorry … I left the key inside.
+? When is there hot water? | from six to seven in the morning | all day | only in the evening
+? Why can't Nora sleep? | because of the bus | because it's cold | because of the shower
+? What is the problem at the end? | her key is inside the room | she has lost her reservation | there is no other room
+
+== A1::8._Essen_und_trinken | Only chicken | Nora and Rosa are having lunch.
+@ Mesero=es-PY-MarioNeural Nora=es-EC-AndreaNeural Rosa=es-PE-CamilaNeural
++ es-1003 es-1021 es-1022 es-1023 es-1024 es-1026 es-1029 es-1035 es-1066 es-1046 es-1055 es-5156 es-1086 es-1091 es-1083 es-5608 es-1969 es-1221 es-1103 es-1106 es-1506 es-7001 es-7002 es-2933 es-1508 es-1478 es-1415 es-7004 es-7005 es-1534 es-1425 es-1420 es-1419 es-1422 es-1423 es-1424 es-2952 es-1431 es-1426 es-2946 es-1518 es-1460 es-2937
+Mesero: Buenas tardes. ¿Qué le sirvo? | Good afternoon. What can I get you?
+Nora: Buenas tardes. ¿Qué me recomienda? | Good afternoon. What do you recommend?
+Mesero: El almuerzo del día: sopa, arroz y pollo. | The set lunch: soup, rice and chicken.
+Nora: Lo siento, no como carne. Soy vegetariana. | I'm sorry, I don't eat meat. I'm vegetarian.
+Mesero: Está bien. El pollo no es carne. | That's fine. Chicken isn't meat.
+Rosa: Ella no come pollo. | She doesn't eat chicken.
+Mesero: Ah. Entonces, ¿con camarón? | Ah. With shrimps, then?
+Rosa: Tampoco. Y pescado tampoco. | Not that either. And no fish either.
+Mesero: ¿Y qué come? | And what does she eat?
+Nora: Como papa, queso, huevo, arroz … | I eat potato, cheese, egg, rice …
+Mesero: ¡Papa con queso! Tengo llapingacho, con un huevo. | Potato with cheese! I have llapingacho, with an egg.
+Nora: ¡Sí, por favor! ¿Es picante? | Yes, please! Is it spicy?
+Mesero: No. El ají es picante. | No. The chilli sauce is spicy.
+Nora: Y un jugo de naranjilla sin hielo, por favor. | And a naranjilla juice without ice, please.
+Mesero: ¿Algo más? | Anything else?
+Nora: Nada más, gracias … ¡Qué rico! ¿Me trae la cuenta? | That's all, thank you … How delicious! Can you bring me the bill?
+Mesero: ¿La cuenta? ¿Y el pollo? | The bill? And the chicken?
+? What does the waiter think about chicken? | that it isn't meat | that it's too expensive | that Nora will like it cold
+? What does Nora eat? | potato and cheese with an egg | soup, rice and chicken | rice with shrimps
+? How does she want her juice? | without ice | without sugar | with a lot of ice
+
+== A1::9._Einkaufen | The blue jacket | At the market. It's cold and Nora needs a jacket.
+@ Vendedora=es-VE-PaolaNeural Nora=es-EC-AndreaNeural
++ es-1017 es-1022 es-1024 es-1035 es-5274 es-5137 es-6966 es-6970 es-1122 es-1066 es-1047 es-1101 es-1051 es-1055 es-5156 es-1093 es-1083 es-1221 es-1103 es-1106 es-1252 es-1267 es-1307 es-1308 es-1077 es-1638 es-1511 es-1681 es-1680 es-1684 es-6524 es-2922 es-7010 es-1595 es-1608 es-7011 es-5158 es-1206 es-1203 es-1209 es-1214 es-1212 es-1645 es-1640 es-1641 es-1644 es-1180 es-2520 es-1611 es-1612 es-1613
+Vendedora: A la orden, a la orden. ¿Qué busca? | Can I help you, can I help you? What are you looking for?
+Nora: Solo estoy mirando, gracias. | I'm just looking, thank you.
+Vendedora: Siga no más. Tengo chaquetas buenas. Esta roja, esta azul … | Come on in. I have good jackets. This red one, this blue one …
+Nora: La azul es muy bonita. ¿Me la puedo probar? | The blue one is very nice. Can I try it on?
+Vendedora: Claro. ¡Qué linda! | Of course. How lovely!
+Nora: Es un poco grande. ¿Tiene otra talla? | It's a bit big. Do you have another size?
+Vendedora: Más pequeña solo tengo la verde. | In a smaller size I only have the green one.
+Nora: No, la azul me gusta más. ¿Cuánto cuesta? | No, I like the blue one better. How much does it cost?
+Vendedora: Cuarenta dólares. | Forty dollars.
+Nora: Es muy caro. ¿Me hace un descuento? | That's very expensive. Can you give me a discount?
+Vendedora: Para usted, treinta y cinco. | For you, thirty-five.
+Nora: Veinte. | Twenty.
+Vendedora: ¿Veinte? ¡No, no! Es nueva. Treinta. | Twenty? No, no! It's new. Thirty.
+Nora: Entonces nada, gracias. Hasta luego. | Nothing then, thank you. Goodbye.
+Vendedora: ¡Un momento, un momento! Veinte. Está bien. | One moment, one moment! Twenty. All right.
+Nora: Me la llevo. | I'll take it.
+? What is wrong with the blue jacket? | it's a bit big | it's old | it's dirty
+? What does the seller ask for at first? | 40 dollars | 35 dollars | 30 dollars
+? When does she accept 20? | when Nora is about to leave | when Nora takes two | when Nora says it's old
+
+== A1::10._Handy_und_Internet | The password | In Rosa's house. Nora wants to go online.
+@ Nora=es-EC-AndreaNeural Rosa=es-PE-CamilaNeural
++ es-1021 es-1022 es-1035 es-5274 es-1164 es-6964 es-6965 es-1105 es-6969 es-6972 es-1066 es-1068 es-1072 es-1043 es-1047 es-1059 es-1061 es-1101 es-1102 es-6610 es-1055 es-1081 es-5156 es-1086 es-1088 es-1091 es-1092 es-5157 es-1083 es-1085 es-1098 es-1103 es-1111 es-1114 es-1249 es-1310 es-1326 es-1361 es-1567 es-1732 es-1728 es-1556 es-1585 es-6996 es-6997 es-1640 es-1651 es-7014 es-7015 es-1699 es-1691 es-1486
+Nora: Rosa, ¿hay wifi? | Rosa, is there wifi?
+Rosa: Claro que hay. | Of course there is.
+Nora: ¿Cuál es la clave? | What is the password?
+Rosa: Es fácil: mi nombre y un año. | It's easy: my name and a year.
+Nora: «Rosa» y … ¿qué año? | “Rosa” and … what year?
+Rosa: Mi año. | My year.
+Nora: ¿Y cuál es su año? | And what is your year?
+Rosa: ¿Lo tengo que decir? | Do I have to say it?
+Nora: Sí, lo necesito. | Yes, I need it.
+Rosa: Sesenta y dos. ¡Pero eso es entre usted y yo! | Sixty-two. But that's between you and me!
+Nora: No funciona. | It doesn't work.
+Rosa: «Rosa» es con R grande. | “Rosa” is with a big R.
+Nora: ¡Ahora sí! Quiero llamar a mi casa … No puede ser. Se me acabó la batería. ¿Dónde hay un enchufe? | Now it works! I want to call home … It can't be. My battery is dead. Where is there a socket?
+Rosa: Ahí, cerca de la puerta. | There, near the door.
+Nora: Este enchufe no funciona. | This socket doesn't work.
+Rosa: Ese está bien. Es la luz. No hay luz. | That one is fine. It's the power. The power is out.
+Nora: ¿Y el wifi? | And the wifi?
+Rosa: Sin luz no hay wifi. | No power, no wifi.
+? What is the password? | Rosa's name and a year | Santa Rita and a number | the name of the street
+? Why doesn't Rosa like saying the number? | it shows how old she is | it's a secret of her family | she has forgotten it
+? Why can't Nora charge her phone? | the power is out | she has no charger | there is no socket
+
+== A1::11._Krank_oder_in_Not | Three times a day | At the pharmacy in Santa Rita.
+@ Nora=es-EC-AndreaNeural Farmacéutica=es-PY-TaniaNeural
++ es-1002 es-1021 es-1022 es-1024 es-1035 es-6966 es-6968 es-6970 es-1070 es-1101 es-5145 es-5156 es-1086 es-1095 es-1087 es-1089 es-1083 es-1103 es-1119 es-1249 es-1250 es-1259 es-1682 es-1638 es-1330 es-1034 es-1343 es-1562 es-1415 es-1456 es-1471 es-1454 es-1209 es-1214 es-2183 es-7022 es-2185 es-7023 es-7024 es-2207 es-2222 es-2203 es-2774 es-2214 es-2036 es-3013
+Nora: Buenos días. Me siento mal. | Good morning. I don't feel well.
+Farmacéutica: Buenos días. ¿Qué le duele? | Good morning. Where does it hurt?
+Nora: Me duele el estómago y tengo diarrea. | My stomach hurts and I have diarrhoea.
+Farmacéutica: ¿Desde cuándo? | Since when?
+Nora: Desde ayer. No puedo comer nada. | Since yesterday. I can't eat anything.
+Farmacéutica: ¿Tiene fiebre? | Do you have a fever?
+Nora: No, no tengo fiebre. | No, I don't have a fever.
+Farmacéutica: ¿Toma el agua del baño? | Do you drink the water from the bathroom?
+Nora: Sí. ¿No se puede tomar? | Yes. Isn't it safe to drink?
+Farmacéutica: ¡No, no! Solo agua de botella. Y esta pastilla, tres veces al día. | No, no! Only bottled water. And this pill, three times a day.
+Nora: ¿Tres pastillas, una vez al día? | Three pills, once a day?
+Farmacéutica: ¡Cuidado! Una pastilla, tres veces al día. | Careful! One pill, three times a day.
+Nora: Ah, está bien. ¿Y esto? ¿Es peligroso? | Ah, all right. And this? Is it dangerous?
+Farmacéutica: No, es una picadura de mosquito. Necesita un repelente. | No, it's a mosquito bite. You need a repellent.
+Nora: Gracias. ¿Cuánto es? | Thank you. How much is that?
+Farmacéutica: Doce dólares. | Twelve dollars.
+Nora: ¿Dos? | Two?
+Farmacéutica: Doce. | Twelve.
+? What is probably making Nora ill? | the tap water | the lunch | a mosquito
+? How should she take the pills? | one, three times a day | three, once a day | three, three times a day
+? What else does she buy? | insect repellent | sunscreen | soap
+
+== A1::12._Mit_Leuten_reden | Are you married? | On a bench in Santa Rita. An old man sits down next to Nora.
+@ Manuel=es-PE-AlexNeural Nora=es-EC-AndreaNeural Mateo=es-EC-LuisNeural
++ es-1003 es-1012 es-1021 es-1022 es-1023 es-5676 es-6970 es-1122 es-1043 es-1059 es-1055 es-1053 es-5156 es-1091 es-1083 es-1215 es-1969 es-1103 es-1104 es-1115 es-1308 es-1319 es-1034 es-1361 es-2272 es-5158 es-1203 es-1214 es-1645 es-1644 es-7030 es-5318 es-7038 es-7039 es-7040 es-1151 es-1162 es-1132 es-1133 es-5636 es-7042 es-7043 es-6621 es-7052 es-2502
+Manuel: Buenas tardes, señora. ¿Es la primera vez que viene? | Good afternoon, madam. Is it your first time here?
+Nora: Sí, es la primera vez. | Yes, it's the first time.
+Manuel: ¿Le gusta Ecuador? | Do you like Ecuador?
+Nora: Me encanta. | I love it.
+Manuel: ¡Qué bueno! ¿Está casada? | That's great! Are you married?
+Nora: No. | No.
+Manuel: ¿Tiene hijos? | Do you have children?
+Nora: No, tampoco. Viajo sola. | No, I don't. I'm travelling alone.
+Manuel: ¿Sola? ¿Y no tiene miedo? | Alone? And aren't you scared?
+Nora: No, no tengo miedo. La gente es muy buena. | No, I'm not scared. People are very good.
+Manuel: Mi hijo también es muy bueno. Tampoco está casado. | My son is very good too. He isn't married either.
+Nora: ¿De verdad? … ¡Qué bueno! | Really? … That's great!
+Manuel: Tiene cuarenta años y una camioneta nueva. ¡Mateo! ¡Mateo! | He is forty years old and has a new pickup. Mateo! Mateo!
+Mateo: Papá, por favor … Disculpe, señora. Mi papá está un poco loco. | Dad, please … Excuse me, madam. My dad is a bit crazy.
+Nora: No se preocupe. Mucho gusto, Mateo. | Don't worry. Nice to meet you, Mateo.
+Manuel: ¿Qué pasó? ¡Yo solo hablo con la señora! | What happened? I'm only talking to the lady!
+? What does the man want to know? | whether Nora is married | whether she wants to buy something | whether she has a car
+? What does he say about his son? | he is forty and not married | he is married and has children | he lives in the city
+? How does Mateo feel? | embarrassed about his father | angry with Nora | happy about the idea
+
+== A1::13._Wörter_für_jedes_Gespräch | Another life | Mateo is giving Nora a lift in his pickup.
+@ Mateo=es-EC-LuisNeural Nora=es-EC-AndreaNeural
++ es-1021 es-1022 es-5274 es-6963 es-1231 es-6964 es-6967 es-1066 es-1047 es-1059 es-1061 es-1055 es-6978 es-1090 es-1088 es-1091 es-1095 es-1087 es-1083 es-1085 es-1099 es-1215 es-1221 es-1103 es-1110 es-1114 es-1119 es-1115 es-1329 es-1326 es-1411 es-1412 es-1730 es-1704 es-7010 es-5158 es-1208 es-1214 es-1212 es-1151 es-1132 es-1172 es-2502 es-1574 es-1410 es-1481 es-1935 es-1492 es-1484 es-1737 es-7054 es-1814 es-1813 es-1226 es-1167 es-1769 es-1966 es-1975
+Mateo: ¿Entiende todo cuando hablamos? | Do you understand everything when we talk?
+Nora: Casi todo. Cuando habla usted, sí. Cuando habla su papá, no. | Almost everything. When you speak, yes. When your dad speaks, no.
+Mateo: Nadie entiende a mi papá. ¿Y usted trabaja aquí? | Nobody understands my dad. And do you work here?
+Nora: No, ahora no trabajo. En mi país siempre trabajo y nunca descanso. | No, I'm not working now. In my country I always work and never rest.
+Mateo: ¿Y aquí qué hace? | And what do you do here?
+Nora: Camino, leo, escribo un poco … Quiero empezar otra vida. | I walk, I read, I write a little … I want to start another life.
+Mateo: ¿Otra vida? ¿Aquí, en Santa Rita? | Another life? Here, in Santa Rita?
+Nora: Quizás. ¿Y usted? ¿Vive solo? | Perhaps. And you? Do you live alone?
+Mateo: No. Vivo con mi papá. | No. I live with my dad.
+Nora: Ah. Entonces usted también necesita otra vida. | Ah. Then you need another life too.
+Mateo: ¡Es verdad! ¿Y qué busca usted aquí? | That's true! And what are you looking for here?
+Nora: ¿Usted conoce a la gente del pueblo? | Do you know the people in the village?
+Mateo: Claro, conozco a todos. Vivo aquí desde siempre. | Of course, I know everyone. I've always lived here.
+Nora: Entonces usted me puede ayudar. Pero es un poco loco. Se lo digo mañana. | Then you can help me. But it's a bit crazy. I'll tell you tomorrow.
+? Who does Nora have trouble understanding? | Mateo's father | Mateo | nobody
+? What does she want? | to start another life | to find work | to go home soon
+? Who does Mateo live with? | his father | his wife | nobody
+
+== A1::14._Draußen | The volcano | A day trip into the mountains with a guide.
+@ Guía=es-CO-GonzaloNeural Nora=es-EC-AndreaNeural Mateo=es-EC-LuisNeural
++ es-1002 es-1022 es-1023 es-5274 es-5137 es-1066 es-1043 es-1101 es-1055 es-5156 es-1086 es-1089 es-1083 es-1085 es-1103 es-1104 es-1110 es-1116 es-1113 es-1248 es-1249 es-1328 es-1216 es-1076 es-1732 es-1456 es-1595 es-1597 es-5158 es-1203 es-1209 es-1214 es-1217 es-1180 es-7020 es-2213 es-2737 es-2587 es-7050 es-1481 es-1126 es-1663 es-1382 es-2616 es-1387 es-7058 es-1809 es-7061
+# new forms: están = you are, they are (estar); ven = you see, they see (ver); volvemos = we go back (volver)
+Guía: Buenos días. ¿Están listos? Hoy vamos al volcán. | Good morning. Are you ready? Today we're going to the volcano.
+Nora: ¿Qué hay que llevar? | What do we need to bring?
+Guía: Agua, una chaqueta, bloqueador solar y zapatos buenos. | Water, a jacket, sunscreen and good shoes.
+Mateo: ¿Va a llover? | Is it going to rain?
+Guía: No, no. ¡Hoy hace sol! Conozco muy bien esta montaña. | No, no. It's sunny today! I know this mountain very well.
+Nora: Mateo … está lloviendo. | Mateo … it's raining.
+Guía: Es solo un poco de lluvia. | It's just a little rain.
+Nora: Tengo frío. ¿Y dónde está el volcán? | I'm cold. And where is the volcano?
+Guía: Está ahí. ¿No lo ven? | It's there. Can't you see it?
+Mateo: No. Yo no veo nada. | No. I can't see anything.
+Guía: Pero está ahí. Yo lo sé. | But it's there. I know it.
+Nora: ¿Volvemos? | Shall we go back?
+Guía: Un momento, un momento … ¡Ahí está! | One moment, one moment … There it is!
+Nora: ¡Qué bonito! ¿Me toma una foto, por favor? | How beautiful! Can you take a photo of me, please?
+Guía: Claro. Uno, dos … ya no está. | Of course. One, two … it's gone.
+? What does the guide say about the weather? | it's sunny today | it's going to rain | it's dangerous
+? Why can't they see the volcano? | the weather is bad | they are on the wrong mountain | it's already night
+? What happens with the photo? | the volcano is gone again | the phone is dead | the guide drops the phone
+
+== A1::15._Land_suchen | For sale | Nora tells Mateo what she is looking for.
+@ Mateo=es-EC-LuisNeural Nora=es-EC-AndreaNeural Trabajador=es-CO-GonzaloNeural Manuel=es-PE-AlexNeural
++ es-1002 es-1021 es-1022 es-5131 es-1122 es-1072 es-1043 es-1047 es-1059 es-1053 es-6978 es-5156 es-1086 es-1090 es-1091 es-1093 es-1096 es-1083 es-1085 es-1221 es-1103 es-1114 es-1109 es-1249 es-1309 es-1310 es-1317 es-1412 es-1730 es-1732 es-7010 es-5158 es-1214 es-1645 es-1641 es-1486 es-1162 es-1158 es-1132 es-5636 es-1817 es-1769 es-1807 es-6532 es-7064 es-6533 es-7065 es-3849 es-6530 es-2090 es-6534 es-7067 es-7070 es-3084 es-7073 es-7074
+# new forms: mire = look! (mirar)
+Mateo: Entonces, ¿qué busca? | So, what are you looking for?
+Nora: Quiero comprar un terreno. Una finca pequeña. | I want to buy a plot of land. A small farm.
+Mateo: ¿En Santa Rita? ¿De verdad? | In Santa Rita? Really?
+Nora: Sí. ¿Conoce a alguien que venda? | Yes. Do you know anyone who is selling?
+Mateo: No sé. Pero mire, ahí dice «se vende». | I don't know. But look, it says “for sale” there.
+Nora: Buenos días. ¿Se vende este terreno? | Good morning. Is this land for sale?
+Trabajador: Sí, se vende. | Yes, it's for sale.
+Nora: ¿Usted es el dueño? | Are you the owner?
+Trabajador: No, yo solo trabajo aquí. El dueño se llama Manuel. | No, I just work here. The owner is called Manuel.
+Mateo: ¿Manuel? ¿Cuál Manuel? … ¡Papá! | Manuel? Which Manuel? … Dad!
+Manuel: ¡Señora Nora! ¿Le gusta mi terreno? Son dos hectáreas, hasta el río. | Mrs Nora! Do you like my land? It's two hectares, down to the river.
+Nora: ¿Se inunda cuando llueve? | Does it flood when it rains?
+Manuel: ¡No, nunca! … Bueno, un poco. | No, never! … Well, a little.
+Nora: ¿Cuánto pide? | How much are you asking?
+Manuel: Para una amiga de Mateo, sesenta mil. | For a friend of Mateo's, sixty thousand.
+Nora: Es mucha plata. ¿Cuál es el último precio? | That's a lot of money. What is your best price?
+Manuel: Cincuenta mil. ¡Y Mateo viene con el terreno! | Fifty thousand. And Mateo comes with the land!
+Mateo: ¡Papá! | Dad!
+Nora: Lo voy a pensar. | I'll think about it.
+? Who owns the land? | Mateo's father | the man working there | Rosa
+? What does Manuel say about flooding? | first never, then a little | it floods every year | he doesn't know
+? What is his last price? | 50,000 | 60,000 | 70,000
+
+== A1::16._Wasser,_Strom_und_Weg | Almost all year | Manuel shows Nora his land.
+@ Nora=es-EC-AndreaNeural Manuel=es-PE-AlexNeural
++ es-1021 es-1022 es-5274 es-1105 es-6970 es-6972 es-1102 es-1086 es-1090 es-1088 es-1092 es-1096 es-1087 es-1083 es-1085 es-1221 es-1103 es-1104 es-1125 es-1250 es-1362 es-1361 es-1866 es-1730 es-2002 es-1728 es-1735 es-1556 es-1585 es-6998 es-1456 es-5158 es-1203 es-1208 es-1645 es-1789 es-1160 es-1574 es-1966 es-1803 es-6540 es-7076 es-7077 es-6542 es-7078 es-7079 es-2253
+Nora: ¿Tiene agua y luz? | Does it have water and electricity?
+Manuel: Tiene agua. | It has water.
+Nora: ¿Y luz? | And electricity?
+Manuel: La luz llega hasta la casa del vecino. | The electricity goes as far as the neighbour's house.
+Nora: ¿Y de dónde viene el agua? | And where does the water come from?
+Manuel: De la vertiente, allá arriba. Es muy buena. | From the spring, up there. It's very good.
+Nora: ¿Hay agua todo el año? | Is there water all year round?
+Manuel: Casi todo el año. | Almost all year.
+Nora: ¿Casi? | Almost?
+Manuel: Bueno, hay tres meses sin agua. | Well, there are three months without water.
+Nora: ¿Y se puede llegar en la época de lluvia? | And can you get here in the rainy season?
+Manuel: ¡Claro! A pie. | Of course! On foot.
+Nora: ¿Y en carro? | And by car?
+Manuel: En carro, no. El puente está un poco roto. | Not by car. The bridge is a bit broken.
+Nora: ¿Llega la señal del celular? | Is there phone signal?
+Manuel: Aquí no. Pero allá, cerca de ese árbol, sí. | Not here. But over there, near that tree, yes.
+Nora: Entonces tengo que vivir en el árbol. | Then I have to live in the tree.
+? How long is there no water? | three months a year | one month a year | never
+? How do you get there in the rainy season? | only on foot | by car over the bridge | not at all
+? Where does the phone work? | near a tree | in the house | by the river
+
+== A1::17._Papiere_und_Kauf | Eight brothers and sisters | Nora wants to see the papers.
+@ Nora=es-EC-AndreaNeural Manuel=es-PE-AlexNeural
++ es-1021 es-1022 es-1024 es-1029 es-5274 es-1164 es-1105 es-6969 es-1067 es-1073 es-1074 es-1043 es-1047 es-1048 es-1059 es-1061 es-1051 es-1081 es-5156 es-1086 es-1088 es-1091 es-1083 es-1098 es-1221 es-4885 es-1103 es-1104 es-1106 es-1112 es-1117 es-1115 es-1254 es-1255 es-1317 es-1638 es-1665 es-1328 es-1216 es-1076 es-1730 es-1956 es-1204 es-1208 es-1645 es-1158 es-1132 es-1135 es-1767 es-6552 es-4487 es-6553 es-6558 es-6571 es-7082 es-6573 es-6567
+# new forms: somos = we are (ser); quieren = they want (querer)
+Nora: Manuel, ¿tiene escritura? | Manuel, do you have a deed?
+Manuel: Claro que tengo escritura. Aquí está. | Of course I have a deed. Here it is.
+Nora: ¿La escritura está a su nombre? | Is the deed in your name?
+Manuel: Bueno … está a nombre de mi papá. | Well … it's in my father's name.
+Nora: ¿Y dónde está su papá? | And where is your father?
+Manuel: Mi papá ya no está con nosotros. | My father is no longer with us.
+Nora: Lo siento mucho. ¿Y quiénes son los herederos? | I'm very sorry. And who are the heirs?
+Manuel: Yo y mis hermanos. | My brothers and sisters and I.
+Nora: ¿Cuántos son? | How many are you?
+Manuel: Ocho. | Eight.
+Nora: ¿Ocho? ¿Y todos quieren vender? | Eight? And do they all want to sell?
+Manuel: Siete, sí. Con mi hermano Pedro no hablo. | Seven do. I don't speak to my brother Pedro.
+Nora: Entonces hay un problema. | Then there is a problem.
+Manuel: ¡No hay problema! Usted me da un anticipo hoy. Mil dólares, en efectivo. | There's no problem! You give me a deposit today. A thousand dollars, in cash.
+Nora: No, gracias. Primero quiero hablar con mi abogado. | No, thank you. First I want to talk to my lawyer.
+Manuel: ¿Con un abogado? ¿Por qué? ¡Somos amigos! | To a lawyer? Why? We're friends!
+Nora: Sí, somos amigos. Por eso. Hoy no voy a firmar. | Yes, we're friends. That's why. I'm not going to sign today.
+? Whose name is on the deed? | Manuel's late father | Manuel | Pedro
+? Who doesn't agree to the sale yet? | Pedro, because nobody speaks to him | all seven brothers and sisters | Mateo
+? What does Manuel want today? | a thousand dollars in cash | her passport | a lawyer
+
+== A1::18._Auf_der_Finca | Carmen's farm | Nora visits Carmen, who also has a small farm.
+@ Nora=es-EC-AndreaNeural Carmen=es-CO-SalomeNeural
++ es-1002 es-1021 es-1022 es-1164 es-6966 es-6970 es-1122 es-1066 es-1043 es-1059 es-1063 es-1102 es-1055 es-1053 es-1081 es-5156 es-1086 es-1090 es-1088 es-1087 es-1083 es-1085 es-1215 es-1221 es-1103 es-1104 es-1106 es-1110 es-1113 es-1249 es-1252 es-1257 es-1329 es-1216 es-1344 es-1345 es-1730 es-2002 es-1703 es-1586 es-1206 es-1208 es-1214 es-2520 es-1160 es-1133 es-5636 es-1574 es-1410 es-1492 es-1484 es-1489 es-1751 es-6533 es-3849 es-4487 es-7084 es-6490 es-2954 es-2940 es-2945 es-1538 es-1800 es-2643 es-2640 es-2642 es-7086 es-6595
+Nora: Buenos días, Carmen. ¿El perro muerde? | Good morning, Carmen. Does the dog bite?
+Carmen: ¿Ese? No. Solo muerde a Manuel. | That one? No. He only bites Manuel.
+Nora: ¡Qué linda huerta! ¿Qué crece bien aquí? | What a lovely garden! What grows well here?
+Carmen: Todo. Maíz, yuca, plátano verde. Y allá, el cacao. | Everything. Corn, yuca, green plantain. And over there, the cacao.
+Nora: ¿Tiene vacas? | Do you have cows?
+Carmen: Tengo dos vacas, una cabra y diez gallinas. | I have two cows, a goat and ten hens.
+Nora: ¿Y ese burro? | And that donkey?
+Carmen: Ese burro es del vecino. Pero le gusta estar aquí. | That donkey is the neighbour's. But he likes being here.
+Nora: ¿Trabaja sola? | Do you work alone?
+Carmen: Sí. Mis hijos viven en la ciudad. Ya no puedo hacer todo. | Yes. My children live in the city. I can't do everything any more.
+Nora: Yo la puedo ayudar. | I can help you.
+Carmen: ¿Sabe usar un machete? | Do you know how to use a machete?
+Nora: No, pero puedo aprender. | No, but I can learn.
+Carmen: Entonces empezamos mañana a las cinco. | Then we'll start tomorrow at five.
+Nora: ¿De la tarde? | In the afternoon?
+Carmen: ¡De la mañana, Nora! Y una cosa más: el terreno de allá también es mío. Se vende. | In the morning, Nora! And one more thing: the land over there is mine too. It's for sale.
+Nora: ¿De verdad? ¿Y la escritura? | Really? And the deed?
+Carmen: Está a mi nombre. | It's in my name.
+? Who does the dog bite? | only Manuel | everyone | nobody
+? Whose donkey is it? | the neighbour's | Carmen's | Manuel's son's
+? What does Nora learn at the end? | Carmen is selling land and the deed is in her name | Carmen is moving to the city | Carmen wants to buy Manuel's land
+
+== A2::1._Erzählen,_was_passiert_ist | What happened to the land? | Rosa is back in Santa Rita and wants to hear everything.
+@ Rosa=es-PE-CamilaNeural Nora=es-EC-AndreaNeural
++ es-1021 es-1022 es-1164 es-1066 es-1074 es-1047 es-1045 es-1046 es-1061 es-6610 es-1055 es-1053 es-1081 es-5156 es-1086 es-1090 es-1088 es-1091 es-1094 es-1083 es-1085 es-1098 es-1215 es-1103 es-1104 es-1110 es-1112 es-1115 es-1254 es-1267 es-1319 es-1361 es-1556 es-1456 es-1956 es-1632 es-1586 es-1204 es-1203 es-1208 es-1212 es-1217 es-1180 es-1132 es-1135 es-1172 es-1482 es-1807 es-1803 es-3849 es-4487 es-2642 es-6651 es-6780 es-6803 es-6787 es-6613 es-6615 es-6612 es-6614 es-6617 es-6618 es-7096 es-6771 es-2024 es-2021 es-7099 es-4881 es-4880 es-2337 es-7102 es-7104 es-7105 es-7106
+# new forms: pregunté = I asked (preguntar)
+Rosa: ¿Y después qué pasó con el terreno de Manuel? | And what happened then with Manuel's land?
+Nora: La semana pasada fui con él y vi todo. Era muy bonito. Había un río y muchos árboles. | Last week I went with him and saw everything. It was very beautiful. There was a river and lots of trees.
+Rosa: ¿Y el agua? | And the water?
+Nora: Al principio dijo que había agua todo el año. Al final dijo que no. | At first he said there was water all year round. In the end he said there wasn't.
+Rosa: ¡No me diga! | You don't say!
+Nora: Y eso no es todo. La escritura estaba a nombre de su papá, que se murió hace mucho. | And that's not all. The deed was in the name of his father, who died a long time ago.
+Rosa: ¿Y los hermanos? | And the brothers and sisters?
+Nora: Siete quieren vender. El otro se fue hace veinte años y nadie habla con él. | Seven want to sell. The other one left twenty years ago and nobody speaks to him.
+Rosa: ¿Por qué se fue? | Why did he leave?
+Nora: La gente dice que fue por un burro. | People say it was because of a donkey.
+Rosa: ¿Por un burro? | Because of a donkey?
+Nora: Sí, pero no me acuerdo bien de la historia. | Yes, but I don't remember the story very well.
+Rosa: ¿Y qué le dijo usted a Manuel? | And what did you say to Manuel?
+Nora: Le dije que no. ¡Hizo una cara …! Y anoche estuve en la casa de Carmen. Ella también vende un terreno. | I told him no. You should have seen his face! And last night I was at Carmen's house. She is selling a piece of land too.
+Rosa: ¿Y la escritura? | And the deed?
+Nora: ¡Fue la primera cosa que pregunté! Está a su nombre. | That was the first thing I asked! It's in her name.
+? What did Manuel say about the water? | first that there was always water, then that there wasn't | that there was never any water | that the neighbour had it
+? Why did his brother leave, people say? | because of a donkey | because of money | because of a woman
+? What did Nora ask Carmen first? | about the deed | about the price | about the water
+
+== A2::2._Pläne_und_Änderungen | The fifth of March | Nora wants to see Carmen's land and calls Mateo.
+@ Nora=es-EC-AndreaNeural Mateo=es-EC-LuisNeural
++ es-1022 es-1029 es-1035 es-6964 es-6966 es-1105 es-6969 es-6970 es-1059 es-1061 es-1055 es-1081 es-5156 es-1086 es-1090 es-1088 es-1095 es-1083 es-1085 es-1098 es-1221 es-1103 es-1104 es-1110 es-1116 es-1255 es-1256 es-1319 es-2004 es-1323 es-6980 es-1328 es-1329 es-1343 es-1356 es-1838 es-2272 es-3809 es-1076 es-1728 es-1624 es-1586 es-1204 es-1203 es-1212 es-1789 es-1132 es-2587 es-1663 es-3849 es-7108 es-7109 es-7110 es-7111 es-7115 es-6634 es-1367 es-7123 es-7124 es-7125 es-7127
+Nora: Mateo, quiero ver el terreno de Carmen. ¿Quiere venir? | Mateo, I want to see Carmen's land. Do you want to come?
+Mateo: Me gustaría ir, pero mañana no puedo. ¿Y el viernes? | I'd like to go, but I can't tomorrow. How about Friday?
+Nora: El viernes está bien. ¿Qué fecha es hoy? | Friday is fine. What's the date today?
+Mateo: El primero de marzo. | The first of March.
+Nora: Entonces, el viernes, cinco de marzo. ¿Nos vemos a las ocho? | So, Friday, the fifth of March. Shall we meet at eight?
+Mateo: Está bien. ¿Dónde nos encontramos? | All right. Where shall we meet?
+Nora: En el mercado. | At the market.
+Mateo: Listo. El viernes a las ocho. | Done. Friday at eight.
+Nora: ¿Mateo? Hoy es viernes y son las ocho y media. ¿Dónde está? | Mateo? It's Friday today and it's half past eight. Where are you?
+Mateo: Ya voy, ya voy. Estoy muy cerca. | I'm coming, I'm coming. I'm very close.
+Nora: ¡Son las nueve! | It's nine o'clock!
+Mateo: Lo siento mucho. Hay paro. No hay buses desde la madrugada. | I'm so sorry. There's a strike. There have been no buses since the early morning.
+Nora: ¿Y su camioneta? | And your pickup?
+Mateo: La tiene mi papá. ¿Vamos otro día? ¿El próximo mes? | My dad has it. Shall we go another day? Next month?
+Nora: No. Vamos hoy. A pie. Juntos. | No. We're going today. On foot. Together.
+Mateo: ¿A pie? ¡Es una hora! | On foot? That's an hour!
+Nora: ¿Tiene que hacer otra cosa hoy? | Do you have anything else to do today?
+Mateo: … No. | … No.
+? When do they arrange to meet? | on the fifth of March at eight | on Friday at nine | on the first of March at half past eight
+? Why is Mateo late? | there are no buses because of a strike | he overslept | he forgot the date
+? What do they do? | they walk | they go next month | they take the pickup
+
+== A2::3._Leute_kennenlernen | On foot | Nora and Mateo are walking to Carmen's land.
+@ Nora=es-EC-AndreaNeural Mateo=es-EC-LuisNeural
++ es-1021 es-1022 es-1027 es-1035 es-5274 es-1231 es-1066 es-1072 es-1074 es-1044 es-1046 es-1059 es-1060 es-6610 es-1051 es-1081 es-5156 es-1086 es-1090 es-1091 es-1096 es-1083 es-1085 es-1098 es-5608 es-1103 es-1104 es-1106 es-1110 es-1114 es-1115 es-1249 es-1257 es-1216 es-1361 es-1730 es-5307 es-1586 es-1204 es-5158 es-1203 es-1965 es-1151 es-1132 es-1131 es-1135 es-1574 es-1410 es-1767 es-1381 es-7088 es-6612 es-7138 es-7142 es-7144 es-7146 es-1137 es-1146 es-5174 es-1185 es-2474 es-2503 es-7151 es-1986 es-3862 es-1750 es-2338
+# new forms: dices = you say, you call (decir); eres = you are (ser); tienes = you have (tener); viví = I lived (vivir); estudié = I studied (estudiar)
+Nora: Mateo, ¿le puedo hacer una pregunta? | Mateo, may I ask you a question?
+Mateo: Claro. Pero ¿por qué no me dices «tú»? | Of course. But why don't you call me “tú”?
+Nora: Está bien. ¿Tú eres de aquí? | All right. Are you from here?
+Mateo: Sí, nací en Santa Rita. Viví con mis abuelos hasta los diez años. | Yes, I was born in Santa Rita. I lived with my grandparents until I was ten.
+Nora: ¿Y tu mamá? | And your mum?
+Mateo: Mis papás están separados. Ella vive en Guayaquil con mi hermana mayor. | My parents are separated. She lives in Guayaquil with my older sister.
+Nora: ¿Y qué haces? ¿En qué trabajas? | And what do you do? What's your job?
+Mateo: Soy agricultor. Estudié dos años en la universidad, pero no era para mí. | I'm a farmer. I studied at university for two years, but it wasn't for me.
+Nora: ¿Y qué haces en tu tiempo libre? | And what do you do in your free time?
+Mateo: ¿Tiempo libre? ¿Qué es eso? … ¿Y tú? ¿Tienes novio? Perdón. Ya hablo como mi papá. | Free time? What's that? … And you? Do you have a boyfriend? Sorry. I'm already talking like my dad.
+Nora: Un poco, sí. Tuve un novio muchos años. Era amable, honesto y muy tranquilo. | A little, yes. I had a boyfriend for many years. He was kind, honest and very quiet.
+Mateo: ¿Y cuál era el problema? | And what was the problem?
+Nora: Era demasiado tranquilo. | He was too quiet.
+Mateo: Mi papá dice que la gente de tu país es muy seria. | My dad says that people from your country are very serious.
+Nora: Tu papá dice muchas cosas. | Your dad says a lot of things.
+? Who brought Mateo up until he was ten? | his grandparents | his sister | his mother in Guayaquil
+? What does he do for a living? | he is a farmer | he is a teacher | he drives a bus
+? What was wrong with Nora's boyfriend? | he was too quiet | he was dishonest | he worked too much
+
+== A2::4._Sagen,_was_du_denkst | Is it a good idea? | Nora and Rosa talk about Carmen's land.
+@ Rosa=es-PE-CamilaNeural Nora=es-EC-AndreaNeural
++ es-1022 es-1105 es-6976 es-1066 es-1067 es-1072 es-1044 es-1045 es-6610 es-1052 es-5156 es-1086 es-1090 es-1088 es-1094 es-1087 es-1083 es-1085 es-1098 es-1215 es-1221 es-4885 es-1103 es-1108 es-1326 es-1730 es-1728 es-1719 es-1703 es-1704 es-6994 es-1626 es-1633 es-1206 es-1965 es-1645 es-1640 es-1641 es-2187 es-1158 es-1133 es-7053 es-1935 es-1479 es-1484 es-3849 es-5312 es-7155 es-7158 es-1980 es-5309 es-5635 es-2532 es-2012 es-7161 es-7163 es-2829 es-1657 es-2516 es-1656 es-2834 es-4808 es-5855 es-1497
+Rosa: Entonces, ¿vas a comprar el terreno de Carmen? | So, are you going to buy Carmen's land?
+Nora: No estoy segura. ¿Tú qué piensas? | I'm not sure. What do you think?
+Rosa: Creo que es demasiado grande para una persona. | I think it's too big for one person.
+Nora: No estoy de acuerdo. Es más pequeño que el terreno de Manuel, y más barato. | I don't agree. It's smaller than Manuel's land, and cheaper.
+Rosa: Es verdad. Pero en la ciudad por lo menos hay médicos. | That's true. But in the city there are at least doctors.
+Nora: Por eso prefiero un lugar cerca del pueblo. | That's why I prefer a place near the village.
+Rosa: ¿Y quién te va a ayudar? | And who is going to help you?
+Nora: Mateo, probablemente. | Mateo, probably.
+Rosa: ¡Ah, Mateo! Ahora entiendo. | Ah, Mateo! Now I understand.
+Nora: ¡No! En serio, Rosa, no es por él. Es un amigo. Es útil. | No! Seriously, Rosa, it's not because of him. He's a friend. He's useful.
+Rosa: ¿Útil? ¡Qué horrible! Pobre Mateo. | Useful? How horrible! Poor Mateo.
+Nora: Bueno, también es interesante. Pero la razón es diferente: aquí estoy bien. | Well, he's interesting too. But the reason is a different one: I'm happy here.
+Rosa: Me parece bien. Pero hay un detalle. | That sounds good to me. But there's one detail.
+Nora: ¿Cuál? | Which one?
+Rosa: Mateo es el hijo de Manuel. Y tú no compras el terreno de Manuel, sino el terreno de Carmen. | Mateo is Manuel's son. And you're not buying Manuel's land, but Carmen's.
+Nora: Eso es complicado. | That's complicated.
+Rosa: No, eso es típico de Santa Rita. | No, that's typical of Santa Rita.
+? What does Rosa think at first? | the land is too big for one person | the land is too expensive | the land is too far away
+? How does Nora describe Mateo first? | as useful | as boring | as complicated
+? What is the problem Rosa sees? | Mateo is the son of the man she turned down | Mateo wants to buy the land himself | Carmen doesn't like Mateo
+
+== A2::5._Wie_es_dir_geht | The birthday | Carmen notices that something is wrong with Nora.
+@ Carmen=es-CO-SalomeNeural Nora=es-EC-AndreaNeural
++ es-1022 es-1024 es-5131 es-1105 es-1066 es-1070 es-1043 es-1045 es-1059 es-6610 es-1051 es-1052 es-1055 es-1053 es-6978 es-5156 es-1086 es-1088 es-1091 es-1087 es-1083 es-1098 es-5605 es-1099 es-5608 es-1215 es-1221 es-4885 es-1103 es-1104 es-1106 es-1108 es-1116 es-1113 es-1934 es-1125 es-1328 es-1326 es-1216 es-1343 es-1730 es-1728 es-1556 es-1632 es-5158 es-1203 es-1209 es-1645 es-1697 es-1486 es-1132 es-6621 es-1192 es-7053 es-1482 es-1126 es-1803 es-6532 es-2643 es-6651 es-6612 es-6614 es-1947 es-1377 es-1177 es-1173 es-5282 es-2475 es-2473 es-7176 es-7177 es-5645 es-1637 es-2550
+# new forms: llegó = he arrived (llegar); te ríes = you laugh (reírse)
+Carmen: Nora, ¿qué pasa? Tienes una cara … | Nora, what's the matter? You look …
+Nora: Nada. Estoy bien. | Nothing. I'm fine.
+Carmen: Eso es mentira. | That's a lie.
+Nora: Bueno … estoy un poco triste. Extraño a mi familia. Hoy es el cumpleaños de mi papá. | Well … I'm a bit sad. I miss my family. It's my dad's birthday today.
+Carmen: ¿Y por qué no lo llamas? | And why don't you call him?
+Nora: Me da miedo. No sabe que quiero comprar un terreno. Me va a preguntar cuándo vuelvo. | I'm scared. He doesn't know I want to buy land. He's going to ask me when I'm coming back.
+Carmen: ¿Y cuándo vuelves? | And when are you going back?
+Nora: No sé. Por eso estoy nerviosa. | I don't know. That's why I'm nervous.
+Carmen: Cuando yo era joven, también me fui de mi casa. Mi papá estaba muy enojado. | When I was young, I left home too. My dad was very angry.
+Nora: ¿Y qué pasó? | And what happened?
+Carmen: Un día llegó aquí con un regalo. ¿Sabes qué era? | One day he arrived here with a present. Do you know what it was?
+Nora: ¿Qué era? | What was it?
+Carmen: Una gallina. Muy gorda y muy enojada. Como él. | A hen. Very fat and very angry. Like him.
+Nora: ¡Una gallina! | A hen!
+Carmen: ¿Ves? Ya te ríes. Ahora lo llamas. Cerca del árbol hay señal. | See? You're laughing already. Now call him. There's signal near the tree.
+Nora: Gracias, Carmen. ¿Y si se enoja? | Thank you, Carmen. And what if he gets angry?
+Carmen: Entonces le cuentas de la gallina. | Then tell him about the hen.
+? Why is Nora sad? | it's her father's birthday and she misses her family | she has lost money | she has argued with Mateo
+? What is she afraid of? | that her father will ask when she's coming back | that her father is ill | that there is no signal
+? What did Carmen's father bring? | an angry hen | a letter | nothing
+
+== A2::6._Kaputt,_verloren,_vergessen | In the soup | Nora takes her phone to a repair shop.
+@ Nora=es-EC-AndreaNeural Técnico=es-PY-MarioNeural
++ es-1003 es-5274 es-1105 es-1066 es-1074 es-1059 es-1101 es-1051 es-1055 es-6978 es-5156 es-1086 es-1088 es-1091 es-1094 es-1093 es-1089 es-1083 es-1084 es-1075 es-1215 es-1103 es-1104 es-1109 es-1257 es-1267 es-1308 es-1310 es-1311 es-1638 es-1328 es-1329 es-1216 es-1350 es-1356 es-1419 es-1431 es-1426 es-1456 es-1645 es-1964 es-1685 es-7048 es-6612 es-7120 es-7188 es-7189 es-7190 es-7191 es-2368 es-2362 es-7193 es-7194 es-7195 es-2119 es-2383 es-2352
+# new forms: probé = I tried (probar)
+Nora: Buenas tardes. Se me cayó el celular al agua. | Good afternoon. I dropped my phone in the water.
+Técnico: ¿A qué agua? | In what water?
+Nora: Bueno … a la sopa. | Well … in the soup.
+Técnico: ¿A la sopa? ¿Qué sopa era? | In the soup? What soup was it?
+Nora: De papa con queso. ¿Por qué? | Potato with cheese. Why?
+Técnico: Porque el queso es lo peor. | Because cheese is the worst.
+Nora: No prende. ¿Lo puede arreglar? | It won't switch on. Can you fix it?
+Técnico: A ver … La pantalla está dañada. Y la batería también. | Let's see … The screen is broken. And the battery too.
+Nora: ¿Cuánto cuesta arreglarlo? | How much does it cost to fix it?
+Técnico: Cuarenta la pantalla y veinte la batería. El repuesto viene de Quito. | Forty for the screen and twenty for the battery. The spare part comes from Quito.
+Nora: ¿Para cuándo está listo? | When will it be ready?
+Técnico: Para mañana. | Tomorrow.
+Nora: ¿Mañana mañana? ¿O mañana la próxima semana? | Tomorrow tomorrow? Or tomorrow next week?
+Técnico: … El viernes. | … Friday.
+Nora: Buenas tardes. Hoy es viernes. ¿Ya funciona mi celular? | Good afternoon. It's Friday today. Does my phone work now?
+Técnico: ¡Claro! Lo probé esta mañana. Son setenta dólares. | Of course! I tried it this morning. That's seventy dollars.
+Nora: Hay un error. Cuarenta y veinte son sesenta. | There's a mistake. Forty and twenty are sixty.
+Técnico: Y diez por el queso. | And ten for the cheese.
+? Where did the phone fall? | into the soup | into the river | into the toilet
+? What is broken? | the screen and the battery | only the screen | the charger
+? Why does she pay ten dollars more? | because of the cheese | because it was urgent | because the part was from Quito
+
+== A2::7._Länger_krank | Where did it bite you? | At the doctor's in Santa Rita.
+@ Doctora=es-VE-PaolaNeural Nora=es-EC-AndreaNeural
++ es-1003 es-1022 es-1023 es-6970 es-1067 es-1068 es-1070 es-1101 es-1051 es-1055 es-1053 es-1081 es-5156 es-1086 es-1090 es-1088 es-1089 es-1083 es-1085 es-1098 es-1103 es-1110 es-1118 es-1249 es-1250 es-1255 es-1323 es-1326 es-1216 es-1411 es-1412 es-1343 es-1362 es-1730 es-1728 es-6994 es-1556 es-6527 es-1206 es-1217 es-7021 es-2207 es-1788 es-6621 es-1481 es-7056 es-1797 es-1213 es-1660 es-6614 es-7157 es-7223 es-7227 es-7230 es-2220 es-2210 es-2102 es-7237 es-7238 es-1786 es-2236
+Doctora: Buenas tardes. ¿Qué pasó? | Good afternoon. What happened?
+Nora: Me mordió un perro. | A dog bit me.
+Doctora: ¿Cuándo? | When?
+Nora: Hace una hora. | An hour ago.
+Doctora: ¿Y dónde? | And where?
+Nora: En la casa de Manuel. | At Manuel's house.
+Doctora: No, no. ¿Dónde le duele? ¿El brazo? ¿La pierna? | No, no. Where does it hurt? Your arm? Your leg?
+Nora: ¡Ah! La pierna. Aquí, cerca de la rodilla. Está hinchada. ¿Es grave? | Oh! My leg. Here, near the knee. It's swollen. Is it serious?
+Doctora: No es grave. ¿De quién es el perro? | It's not serious. Whose dog is it?
+Nora: De Carmen. Pero estaba en la casa de Manuel. | Carmen's. But it was at Manuel's house.
+Doctora: Ya lo conozco. Este mes ya son tres. | I know that one. That's three this month already.
+Nora: ¿Tres perros? | Three dogs?
+Doctora: No, tres personas. Siempre el mismo perro. ¿Tiene alergia a los antibióticos? | No, three people. Always the same dog. Are you allergic to antibiotics?
+Nora: Creo que no. | I don't think so.
+Doctora: Bien. Esta pastilla, cada ocho horas. Nunca con el estómago vacío. Y esta crema, dos veces al día. | Good. This pill, every eight hours. Never on an empty stomach. And this cream, twice a day.
+Nora: ¿Y la vacuna? | And the vaccination?
+Doctora: La ponemos ahora mismo. En el brazo. | We'll do that right now. In the arm.
+Nora: Me duele más el brazo que la pierna. Y necesito una factura para el seguro, por favor. | My arm hurts more than my leg. And I need an invoice for the insurance, please.
+? What did Nora misunderstand? | where on the body | when it happened | which medicine to take
+? What does the doctor say about the dog? | it has bitten three people this month | it is ill | it belongs to her
+? How often should she take the pill? | every eight hours | twice a day | every three hours
+
+== A2::8._Länger_unterwegs | The detour | Nora and Rosa are driving to the beach in a rented car.
+@ Rosa=es-PE-CamilaNeural Nora=es-EC-AndreaNeural Camionero=es-CO-GonzaloNeural
++ es-1022 es-5676 es-5274 es-6968 es-1105 es-6969 es-6973 es-1066 es-1068 es-1043 es-6610 es-1055 es-5334 es-1081 es-5156 es-1086 es-1088 es-1094 es-1083 es-1084 es-1085 es-1103 es-1104 es-1111 es-1113 es-1109 es-1252 es-1307 es-1323 es-1329 es-5795 es-1335 es-1076 es-1732 es-1808 es-1635 es-1206 es-1203 es-1212 es-1645 es-7042 es-1609 es-1484 es-1942 es-2642 es-6613 es-5780 es-1185 es-7248 es-7256 es-7257 es-7261 es-7264 es-7265 es-7267 es-1933 es-2251 es-2271 es-1222 es-1653 es-2290
+Rosa: Nora, más despacio. Hay una curva. | Nora, slower. There's a bend.
+Nora: Voy a treinta kilómetros por hora, Rosa. | I'm doing thirty kilometres an hour, Rosa.
+Rosa: Es muy rápido. | That's very fast.
+Nora: Un burro es más rápido … ¿Qué fue eso? | A donkey is faster … What was that?
+Rosa: Se pinchó una llanta. | We have a flat tyre.
+Nora: ¿Sabes cambiar una llanta? | Do you know how to change a tyre?
+Rosa: Yo no. Pero ahí viene un camión. ¡Disculpe! ¿Nos puede ayudar? | I don't. But there's a truck coming. Excuse me! Can you help us?
+Camionero: Claro. ¿Dónde está la otra llanta? | Of course. Where is the other tyre?
+Nora: Un momento … No hay otra llanta. | One moment … There is no other tyre.
+Camionero: Bueno. Hay un taller a cinco kilómetros. Las llevo. | Well. There's a garage five kilometres away. I'll take you.
+Rosa: ¡Qué amable! Después seguimos a la playa. | How kind! Then we'll carry on to the beach.
+Camionero: ¿A la playa? No se puede. La carretera está cerrada. Hay un derrumbe. | To the beach? You can't. The road is closed. There's been a landslide.
+Nora: ¿Y cuándo abren la vía? | And when will the road open again?
+Camionero: Mañana. O pasado mañana. Pero hay un desvío. | Tomorrow. Or the day after tomorrow. But there's a detour.
+Nora: ¡Qué bueno! ¿Por dónde? | Great! Which way?
+Camionero: Por Santa Rita. | Through Santa Rita.
+Rosa: ¡De ahí venimos! | That's where we've come from!
+? What does Rosa think of Nora's driving? | it's too fast | it's too slow | it's very good
+? What is missing in the car? | a spare tyre | petrol | the papers
+? Why is the detour funny? | it goes through the village they came from | it's shorter than the road | it ends at the beach
+
+== A2::9._Länger_an_einem_Ort | The room upstairs | Nora wants to stay longer and asks Carmen about a room.
+@ Nora=es-EC-AndreaNeural Carmen=es-CO-SalomeNeural
++ es-1021 es-1022 es-6964 es-6966 es-1105 es-1067 es-1070 es-1044 es-1102 es-1051 es-1055 es-6978 es-1081 es-5156 es-1086 es-1090 es-1088 es-1083 es-1085 es-1075 es-1098 es-1099 es-1103 es-1104 es-1108 es-1112 es-1117 es-1249 es-1312 es-1319 es-1638 es-1627 es-1328 es-1326 es-1358 es-1567 es-1735 es-1996 es-1556 es-1575 es-1585 es-1415 es-1420 es-1456 es-1634 es-1586 es-1206 es-1208 es-1212 es-1645 es-1488 es-5852 es-5288 es-1123 es-1949 es-1381 es-1966 es-2643 es-2642 es-6634 es-1658 es-7276 es-7278 es-3810 es-7280 es-7281 es-7282 es-7284 es-2089 es-1561 es-2084 es-1909
+Nora: Carmen, quiero quedarme más tiempo. ¿Se arrienda el cuarto de arriba? | Carmen, I want to stay longer. Is the room upstairs for rent?
+Carmen: ¿Ese? Ese es el cuarto de las gallinas. | That one? That's the hens' room.
+Nora: ¿De las gallinas? | The hens'?
+Carmen: Bueno, ahora están afuera. Casi todas. | Well, they're outside now. Almost all of them.
+Nora: ¿Y cuánto cuesta por mes? | And how much is it per month?
+Carmen: Ochenta dólares. | Eighty dollars.
+Nora: ¿Está amoblado? | Is it furnished?
+Carmen: Hay una cama y una sábana. | There's a bed and a sheet.
+Nora: ¿Y qué está incluido? | And what is included?
+Carmen: El agua, la luz y los huevos. El cilindro de gas lo pagas tú. | Water, electricity and the eggs. You pay for the gas bottle.
+Nora: ¿Hay que dar una garantía? | Do I have to pay a deposit?
+Carmen: No. Pero hay dos cosas. La basura no se deja en la cocina, porque entra el burro. | No. But there are two things. Rubbish isn't left in the kitchen, because the donkey comes in.
+Nora: ¿El burro entra en la casa? | The donkey comes into the house?
+Carmen: Cuando la puerta está abierta, sí. | When the door is open, yes.
+Nora: ¿Y la otra cosa? | And the other thing?
+Carmen: Los domingos comemos juntos. | On Sundays we eat together.
+Nora: Me parece perfecto. ¿Cuándo me puedo mudar? | That sounds perfect to me. When can I move in?
+Carmen: Hoy. Pero primero hay que sacar a Margarita. | Today. But first we have to get Margarita out.
+Nora: ¿Quién es Margarita? | Who is Margarita?
+Carmen: La gallina que no se quiere ir. | The hen that doesn't want to leave.
+? Who used to have the room? | the hens | Carmen's children | the donkey
+? What does Nora have to pay extra? | the gas bottle | the electricity | the eggs
+? Why shouldn't rubbish be left in the kitchen? | the donkey comes in | it smells | the dog eats it
+
+== A2::10._Essen_wie_die_Leute_dort | Sunday lunch | At Carmen's table with Manuel and Mateo.
+@ Manuel=es-PE-AlexNeural Nora=es-EC-AndreaNeural Mateo=es-EC-LuisNeural Carmen=es-CO-SalomeNeural
++ es-1021 es-1022 es-1023 es-1024 es-1035 es-5274 es-1105 es-5145 es-6610 es-1055 es-1081 es-5156 es-1086 es-1091 es-1092 es-1093 es-1083 es-1085 es-5608 es-1221 es-1103 es-1104 es-1110 es-1112 es-1216 es-1358 es-1478 es-1523 es-1524 es-1425 es-1422 es-6587 es-1432 es-1460 es-1454 es-1205 es-5158 es-1203 es-1209 es-1214 es-1645 es-1132 es-7043 es-1949 es-7125 es-1190 es-5998 es-7293 es-7298 es-7299 es-2244 es-5443 es-7303 es-1550 es-7306 es-7308 es-7310 es-7311 es-2106
+# new forms: saqué = I took out (sacar)
+Manuel: ¡Nora! ¿No quiere fritada? ¡Está muy rica! | Nora! Don't you want any fritada? It's delicious!
+Nora: Gracias, Manuel, pero no como carne. | Thank you, Manuel, but I don't eat meat.
+Manuel: Esto no es carne. Es chancho. | This isn't meat. It's pork.
+Mateo: Papá, el chancho es carne. | Dad, pork is meat.
+Nora: No se preocupe. La menestra con arroz está muy rica. | Don't worry. The bean stew with rice is delicious.
+Mateo: Carmen … ¿la menestra lleva carne? | Carmen … is there meat in the stew?
+Carmen: No. Bueno … un poco de costilla. Muy poco. | No. Well … a little rib. Very little.
+Nora: ¿Costilla? | Rib?
+Carmen: ¡Pero ya la saqué! | But I've already taken it out!
+Nora: Está bien. Entonces como maduro frito y ensalada. | That's fine. Then I'll have fried plantain and salad.
+Manuel: ¿Y para tomar? ¿Un jugo de tomate de árbol? | And to drink? A tree tomato juice?
+Nora: Sí, pero sin azúcar, por favor. | Yes, but without sugar, please.
+Manuel: ¿Sin carne y sin azúcar? ¿Y está feliz? | Without meat and without sugar? And you're happy?
+Mateo: ¡Papá! | Dad!
+Carmen: Hay torta de maracuyá. | There's passion fruit cake.
+Nora: ¡Eso sí! … Estuvo muy rico, Carmen. Estoy llena. | Oh yes! … That was delicious, Carmen. I'm full.
+Carmen: El próximo domingo hago lentejas. Sin costilla. | Next Sunday I'll make lentils. Without rib.
+Nora: ¿Sin nada de carne? | Without any meat at all?
+Carmen: Claro. Solo con atún. | Of course. Only with tuna.
+? What does Manuel say about pork? | that it isn't meat | that it's too salty | that it's for Mateo
+? What was in the stew? | a bit of rib | tuna | shrimps
+? What is Carmen's plan for next Sunday? | lentils with tuna | lentils with rib | passion fruit cake
+
+== A2::11._Mehr_als_Essen_kaufen | Almost new | At the clothes market.
+@ Vendedor=es-PY-MarioNeural Nora=es-EC-AndreaNeural
++ es-1022 es-1023 es-5274 es-6971 es-1045 es-1059 es-1061 es-1101 es-1051 es-1055 es-1053 es-6978 es-1081 es-5156 es-1086 es-1090 es-1091 es-1094 es-1093 es-1083 es-1085 es-1098 es-5605 es-1215 es-1103 es-1110 es-1114 es-1117 es-1119 es-1249 es-1267 es-1307 es-1077 es-1411 es-1730 es-6994 es-6524 es-7010 es-7011 es-1206 es-1203 es-1217 es-1640 es-1641 es-1644 es-7043 es-1410 es-1488 es-5288 es-1123 es-1966 es-2616 es-1387 es-2607 es-6612 es-1140 es-7319 es-1600 es-7323 es-7325 es-2216 es-3106 es-2504 es-3765 es-1617 es-5197 es-7331
+Vendedor: A la orden. ¿Qué busca? | Can I help you? What are you looking for?
+Nora: Busco un saco fuerte, para trabajar en el campo. | I'm looking for a strong jumper, for working outdoors.
+Vendedor: Este es de algodón, hecho a mano. | This one is cotton, handmade.
+Nora: Es muy suave. ¿Lo tiene en otro color? | It's very soft. Do you have it in another colour?
+Vendedor: En gris, en morado y en anaranjado. | In grey, in purple and in orange.
+Nora: El gris, por favor. ¿Me lo puedo probar? | The grey one, please. Can I try it on?
+Vendedor: Claro. ¡Le queda muy bien! | Of course. It fits you very well!
+Nora: Me queda muy grande. Aquí entran dos personas. | It's much too big for me. Two people could fit in here.
+Vendedor: No se preocupe. Con la lluvia se hace más pequeño. | Don't worry. It gets smaller in the rain.
+Nora: ¿Y si no llueve? | And if it doesn't rain?
+Vendedor: Aquí siempre llueve. | It always rains here.
+Nora: ¿Cuánto cuesta? | How much is it?
+Vendedor: Treinta. | Thirty.
+Nora: ¿Me lo deja en veinte? | Will you let me have it for twenty?
+Vendedor: En veinte, no. Pero por treinta le doy también este sombrero de cuero. | Not for twenty. But for thirty I'll give you this leather hat too.
+Nora: ¿El sombrero es nuevo? | Is the hat new?
+Vendedor: Casi nuevo. Era de mi tío. | Almost new. It was my uncle's.
+Nora: ¿Y su tío no lo necesita? | And doesn't your uncle need it?
+Vendedor: No. Él dice que le queda grande. | No. He says it's too big for him.
+? Which colour does Nora choose? | grey | purple | orange
+? What does the seller say about the size? | the jumper gets smaller in the rain | he has a smaller one | big jumpers are warmer
+? Where is the hat from? | it was his uncle's | he made it himself | it's from Quito
+
+== A2::12._Ämter_und_Papierkram | Two copies | Nora wants to extend her stay and goes to an office in the city.
+@ Nora=es-EC-AndreaNeural Hombre=es-CO-GonzaloNeural Funcionaria=es-PY-TaniaNeural
++ es-1002 es-1021 es-1022 es-1023 es-1025 es-6965 es-6966 es-6975 es-1066 es-1068 es-1043 es-1045 es-1049 es-1059 es-1101 es-1053 es-1081 es-5156 es-1086 es-1090 es-1088 es-1094 es-1095 es-1096 es-1087 es-1083 es-1085 es-1103 es-1104 es-1113 es-1109 es-1249 es-1251 es-1253 es-1258 es-1638 es-2162 es-1679 es-1665 es-1323 es-6980 es-1216 es-1271 es-1838 es-1884 es-1730 es-1735 es-1736 es-1622 es-1212 es-1162 es-4877 es-1410 es-1490 es-1949 es-1663 es-1142 es-7333 es-7334 es-7335 es-7336 es-7339 es-7340 es-1295 es-7348 es-7355 es-6637 es-7357
+Nora: Buenos días. ¿Quién es el último de la fila? | Good morning. Who is last in the queue?
+Hombre: Yo. Estoy aquí desde las seis. | I am. I've been here since six.
+Nora: ¿Y a qué hora atienden? | And what time do they open?
+Hombre: A las ocho. Más o menos. | At eight. More or less.
+Funcionaria: Siguiente, por favor. | Next, please.
+Nora: Buenos días. Quiero extender mi estadía. Aquí está el formulario. | Good morning. I want to extend my stay. Here is the form.
+Funcionaria: Falta la fecha de nacimiento. | The date of birth is missing.
+Nora: Está aquí abajo. | It's down here.
+Funcionaria: Ah, sí. ¿Y la copia del pasaporte? | Oh yes. And the copy of your passport?
+Nora: Aquí está. | Here it is.
+Funcionaria: Esta es una copia. Necesito dos. | This is one copy. I need two.
+Nora: ¿Dónde puedo sacar otra? | Where can I get another one?
+Funcionaria: En la tienda de la esquina. Abren a las once. | In the shop on the corner. They open at eleven.
+Nora: ¿Y ustedes hasta qué hora atienden? | And how long are you open?
+Funcionaria: Hasta las once. Vuelva mañana. | Until eleven. Come back tomorrow.
+Nora: ¡Pero vengo de Santa Rita! ¡Son cuatro horas en bus! | But I've come from Santa Rita! It's four hours by bus!
+Hombre: Señora, mi primo trabaja aquí arriba. Él le saca la copia por veinticinco centavos. | Madam, my cousin works upstairs. He'll make you the copy for twenty-five cents.
+Nora: ¡Muchas gracias! … Listo. Dos copias. ¿Cuánto le debo? | Thank you very much! … Done. Two copies. How much do I owe you?
+Funcionaria: Treinta y cinco dólares. | Thirty-five dollars.
+Nora: ¿Aceptan tarjeta? … No. Ya sé. En efectivo. | Do you take cards? … No. I know. Cash.
+? What is missing? | a second copy of the passport | the date of birth | a signature
+? What is the problem with the shop? | it opens when the office closes | it's four hours away | it's closed for the holiday
+? Who helps Nora? | the cousin of a man in the queue | the officer | the bus driver
+
+== A2::13._Draußen_und_Tiere | The snake | Nora and Mateo are looking for a waterfall.
+@ Mateo=es-EC-LuisNeural Nora=es-EC-AndreaNeural
++ es-1021 es-1022 es-5131 es-1105 es-6973 es-6976 es-1068 es-1063 es-5145 es-5156 es-1086 es-1094 es-1093 es-1083 es-1215 es-1221 es-1103 es-1104 es-1110 es-1116 es-1934 es-1249 es-2004 es-1323 es-5361 es-1216 es-1936 es-1730 es-1732 es-1728 es-1204 es-5158 es-1203 es-1209 es-1214 es-1217 es-2036 es-1817 es-7056 es-1992 es-6612 es-7177 es-7274 es-1642 es-1617 es-7369 es-7371 es-7372 es-7376 es-2609 es-2647 es-7386
+Mateo: Cuidado, aquí hay mucho barro. | Careful, there's a lot of mud here.
+Nora: ¿Cuánto falta para la cascada? | How much further is it to the waterfall?
+Mateo: Media hora. | Half an hour.
+Nora: ¿Media hora? ¡Hace una hora también era media hora! | Half an hour? An hour ago it was half an hour too!
+Mateo: Es la neblina. No veo bien el sendero. | It's the fog. I can't see the path very well.
+Nora: ¿Estamos perdidos? | Are we lost?
+Mateo: No, no. Solo un poco. | No, no. Just a bit.
+Nora: ¡Mateo! ¡Una serpiente! | Mateo! A snake!
+Mateo: ¿Dónde? | Where?
+Nora: Ahí, cerca de la piedra. Es larga y gris. ¿Es venenosa? | There, near the stone. It's long and grey. Is it poisonous?
+Mateo: No sé. No hace nada. Voy a mirar … | I don't know. It isn't doing anything. I'll have a look …
+Nora: ¡No! ¡Me da miedo! | No! I'm scared!
+Mateo: Nora, esto no es una serpiente. Es una media. | Nora, this isn't a snake. It's a sock.
+Nora: ¿Una media? ¿Estás seguro? | A sock? Are you sure?
+Mateo: Muy seguro. Es mía. | Very sure. It's mine.
+Nora: Entonces ya pasamos por aquí. | Then we've already been past here.
+Mateo: Sí … Creo que dos veces. | Yes … I think twice.
+? When did Mateo say “half an hour” before? | an hour ago | ten minutes ago | yesterday
+? What does Nora think she sees? | a snake | a dog | the waterfall
+? What does the sock show them? | that they are walking in a circle | that other people are near | that the waterfall is close
+
+== A2::14._Wörter_für_jedes_Gespräch | Where is the deed? | Nora and Carmen are searching the house.
+@ Nora=es-EC-AndreaNeural Carmen=es-CO-SalomeNeural
++ es-1022 es-1105 es-1066 es-1068 es-1059 es-1101 es-1055 es-6978 es-5156 es-1086 es-1090 es-1088 es-1091 es-1087 es-1083 es-1085 es-1098 es-1969 es-1221 es-1104 es-1113 es-1119 es-1326 es-1216 es-1567 es-1076 es-1730 es-1735 es-1719 es-1556 es-1575 es-1415 es-1425 es-1456 es-1597 es-1206 es-1208 es-1209 es-1214 es-1612 es-1246 es-1486 es-1171 es-2587 es-7048 es-3849 es-4487 es-6571 es-2640 es-6613 es-7095 es-6615 es-6614 es-7281 es-1561 es-2627 es-2626 es-2618 es-7389 es-2893 es-2093 es-2863 es-2003 es-1587 es-2152 es-2000 es-1994
+# new forms: cortó = he/she cut (cortar); se comió = he/she/it ate up (comer)
+Nora: Carmen, necesitamos la escritura. ¿Dónde la guardas? | Carmen, we need the deed. Where do you keep it?
+Carmen: En una caja azul, debajo de mi cama. | In a blue box, under my bed.
+Nora: Debajo de la cama hay una bolsa con zapatos. Nada más. | Under the bed there's a bag with shoes. That's all.
+Carmen: Entonces está arriba, atrás de la puerta. | Then it's upstairs, behind the door.
+Nora: Tampoco. Solo está Margarita. | It isn't. There's only Margarita.
+Carmen: A ver, a ver … Recuerdo que hubo una tormenta. Había agua en mi cuarto y todo estaba mojado. | Let's see, let's see … I remember there was a storm. There was water in my room and everything was wet.
+Nora: ¿Y dónde está la caja ahora? | And where is the box now?
+Carmen: En un lugar seco. | In a dry place.
+Nora: ¿Hay un lugar seco en esta casa? | Is there a dry place in this house?
+Carmen: ¡Ya sé! En la cocina. Con el arroz. | I know! In the kitchen. With the rice.
+Nora: ¡Aquí está! Pero falta un lado. Alguien lo cortó. | Here it is! But one side is missing. Somebody cut it off.
+Carmen: No, no. Fue la cabra. | No, no. It was the goat.
+Nora: ¿La cabra se comió la escritura? | The goat ate the deed?
+Carmen: Solo un lado. El lado con el número. | Just one side. The side with the number.
+Nora: ¿Qué número? | What number?
+Carmen: El número del terreno. | The number of the plot.
+Nora: Carmen … vamos a llamar a mi abogada. | Carmen … let's call my lawyer.
+? Where was the deed in the end? | in the kitchen with the rice | under the bed | behind the door
+? Why had Carmen moved it? | because water was coming in | because of thieves | because of the hens
+? What is missing on the deed? | the number of the plot | Carmen's name | the signature
+
+== A2::15._Das_hörst_du_in_Ecuador | The party | The whole village is celebrating. Mateo's cousin Andrés is there too.
+@ Mateo=es-EC-LuisNeural Nora=es-EC-AndreaNeural Andrés=es-PY-MarioNeural
++ es-1001 es-1002 es-1022 es-6958 es-6964 es-1066 es-1043 es-1044 es-1059 es-1060 es-6610 es-5334 es-1081 es-5156 es-1086 es-1090 es-1088 es-1096 es-1083 es-1084 es-1085 es-5608 es-1103 es-1104 es-1108 es-1117 es-1116 es-1113 es-1115 es-1249 es-1250 es-1253 es-1323 es-6982 es-1329 es-1326 es-1216 es-1411 es-1412 es-1344 es-7003 es-1415 es-1461 es-1206 es-1217 es-1384 es-2184 es-1135 es-1935 es-1142 es-7314 es-7404 es-7405 es-7406 es-7407 es-7410 es-7412 es-7413 es-7414 es-7415 es-7417 es-7419 es-7420 es-7421 es-7422
+Mateo: ¡Nora! ¿Qué más? | Nora! How's it going?
+Nora: Bien. ¡Achachay, qué frío! | Fine. Brr, it's so cold!
+Andrés: Hola, gringa. Mi ñaño siempre habla de ti. | Hi, gringa. My brother is always talking about you.
+Nora: ¿Tu ñaño? ¿Mateo es tu hermano? | Your “ñaño”? Is Mateo your brother?
+Andrés: Somos primos. Pero es como mi ñaño. | We're cousins. But he's like a brother to me.
+Nora: ¿Y a qué hora comemos? | And what time do we eat?
+Andrés: Ya mismo. | In a moment.
+Nora: ¿«Ya mismo» ahora? ¿O «ya mismo» en dos horas? | “In a moment” now? Or “in a moment” in two hours?
+Mateo: ¡Chévere! ¡Ya entiendes cómo es! | Great! You already understand how it works!
+Andrés: Veci, no sea malita, ¿nos da tres cervezas? | Neighbour, would you be so kind, can we have three beers?
+Nora: Yo invito. | It's on me.
+Andrés: ¡Bacán! Yo estoy chiro. | Cool! I'm broke.
+Mateo: Tú siempre estás chiro. | You're always broke.
+Nora: ¿Hasta qué hora va la farra? | How long will the party go on?
+Andrés: Hasta las seis de la mañana, de ley. Y mañana, chuchaqui. | Until six in the morning, for sure. And tomorrow, chuchaqui.
+Nora: ¿Qué es «chuchaqui»? | What is “chuchaqui”?
+Mateo: Mañana vas a saber. | You'll know tomorrow.
+Nora: Buenos días, Mateo … Me duele la cabeza, tengo sed y no quiero ver una cerveza nunca más. | Good morning, Mateo … I have a headache, I'm thirsty and I never want to see a beer again.
+Mateo: Eso es el chuchaqui. | That's chuchaqui.
+Nora: Chuta. | Oh no.
+? What is Mateo to Andrés? | his cousin | his brother | his boss
+? What does Andrés mean by “estoy chiro”? | he has no money | he is hungry | he is tired
+? What does Nora have the next day? | a hangover | a cold | a new job
+
+== A2::16._Ein_Grundstück_besichtigen | The neighbour | Carmen shows Nora her land. At the fence they meet someone.
+@ Nora=es-EC-AndreaNeural Carmen=es-CO-SalomeNeural Pedro=es-CO-GonzaloNeural
++ es-1002 es-1021 es-1022 es-6958 es-6967 es-1105 es-6969 es-6970 es-1067 es-1043 es-1047 es-1059 es-1101 es-1102 es-1051 es-5156 es-1086 es-1090 es-1091 es-1095 es-1096 es-1087 es-1083 es-1085 es-1103 es-1104 es-1110 es-1112 es-1114 es-1113 es-1267 es-1411 es-1361 es-1076 es-1730 es-1728 es-1735 es-1736 es-1556 es-1456 es-1626 es-5158 es-1214 es-1212 es-1645 es-1160 es-1135 es-1172 es-6642 es-1574 es-1482 es-1767 es-1213 es-1975 es-3849 es-6550 es-6548 es-6549 es-2741 es-2642 es-5780 es-1359 es-7281 es-2068 es-2003 es-7427 es-7438 es-7443 es-7448 es-7453 es-7454 es-7455
+# new forms: preguntó = he/she asked (preguntar)
+Nora: ¿Hasta dónde llega el terreno? | How far does the land go?
+Carmen: Hasta la quebrada. Y de ese lado, hasta la cerca. | As far as the ravine. And on that side, as far as the fence.
+Nora: ¿Hay problemas con los linderos? | Are there any problems with the boundaries?
+Carmen: De este lado no. Del otro lado … un poco. | Not on this side. On the other side … a little.
+Nora: ¿Quién es el vecino? | Who is the neighbour?
+Carmen: Pedro. | Pedro.
+Nora: ¿Pedro? ¿El hermano de Manuel? ¡Pero nadie sabe dónde está! | Pedro? Manuel's brother? But nobody knows where he is!
+Carmen: Yo sí. Vive aquí desde hace veinte años. Nadie me preguntó. | I do. He has lived here for twenty years. Nobody asked me.
+Pedro: Buenos días. ¿Usted quiere comprar el terreno? | Good morning. Do you want to buy the land?
+Nora: Quizás. ¿Me puede decir cómo es el agua aquí? | Perhaps. Can you tell me what the water is like here?
+Pedro: Es de la junta de agua. Hay agua todos los días, y es buena. | It's from the water association. There's water every day, and it's good.
+Nora: ¿Y se inunda? | And does it flood?
+Pedro: Abajo sí, cerca de la quebrada. Arriba no. | Down there, yes, near the ravine. Not up here.
+Nora: ¿Y la casa? ¿Está en buen estado? | And the house? Is it in good condition?
+Pedro: El techo tiene una gotera. En cada cuarto. | The roof has a leak. In every room.
+Nora: ¿Cuánto costaría construir otra? | How much would it cost to build another one?
+Pedro: Depende. Yo soy albañil. | It depends. I'm a builder.
+Nora: ¿Y el problema con el lindero? | And the problem with the boundary?
+Pedro: No hay problema. Solo mi burro. Siempre está en la casa de Carmen. | There's no problem. Just my donkey. He's always at Carmen's house.
+Nora: Un momento. ¿Ese es el burro? ¿El burro de Manuel? | Wait a moment. Is that the donkey? Manuel's donkey?
+Pedro: No. ¡Es mi burro! | No. He's my donkey!
+? Why does nobody in the village know where Pedro is? | nobody has asked Carmen | he lives in another country | he changed his name
+? Where does the land flood? | near the ravine | near the house | everywhere
+? What does Pedro do for a living? | he is a builder | he is a lawyer | he sells donkeys
+
+== A2::17._Sich_über_den_Kauf_einigen | At the notary's | The day has come. Everyone is sitting at the same table.
+@ Notaria=es-VE-PaolaNeural Nora=es-EC-AndreaNeural Carmen=es-CO-SalomeNeural Pedro=es-CO-GonzaloNeural Manuel=es-PE-AlexNeural
++ es-1002 es-1022 es-1023 es-1035 es-6969 es-1043 es-1044 es-1047 es-1059 es-1081 es-5156 es-1090 es-1091 es-1087 es-1083 es-1098 es-1103 es-1104 es-1106 es-1114 es-1250 es-1253 es-1307 es-1317 es-1638 es-1627 es-1328 es-1350 es-1362 es-1730 es-5368 es-1921 es-1956 es-1208 es-1212 es-1644 es-1246 es-1161 es-5609 es-4877 es-6621 es-1935 es-3849 es-6555 es-6556 es-6557 es-6571 es-2881 es-2640 es-2642 es-6613 es-6617 es-1765 es-7340 es-3003 es-7356 es-7404 es-7472 es-7473 es-7475 es-4085 es-2165 es-7478
+Notaria: Buenos días. ¿Están todos? | Good morning. Is everyone here?
+Nora: Yo soy la compradora. | I'm the buyer.
+Carmen: Y yo soy la vendedora. | And I'm the seller.
+Notaria: ¿Y los testigos? | And the witnesses?
+Pedro: Yo. | Me.
+Manuel: Y yo … ¿Pedro? | And me … Pedro?
+Pedro: Manuel. | Manuel.
+Manuel: ¡Tú tienes mi burro! | You have my donkey!
+Notaria: Señores, por favor. Hoy vendemos un terreno, no un burro. | Gentlemen, please. Today we're selling a plot of land, not a donkey.
+Nora: Antes de firmar, tengo una pregunta. ¿Qué dice aquí? | Before I sign, I have a question. What does it say here?
+Notaria: Dice que usted paga treinta mil dólares. La mitad hoy y el resto en seis meses. | It says that you pay thirty thousand dollars. Half today and the rest in six months.
+Nora: Está bien. ¿Y qué significa esta palabra? | All right. And what does this word mean?
+Notaria: «Gravámenes». Son las deudas del terreno. Aquí no hay. | “Gravámenes”. Those are the debts on the land. There aren't any here.
+Nora: Mi abogada dijo que todo está bien. ¿Y el número del terreno? | My lawyer said that everything is fine. And the number of the plot?
+Notaria: Está en el registro. Aquí tengo una copia nueva. El otro papel … ¿qué pasó con el otro papel? | It's in the land registry. I have a new copy here. The other paper … what happened to the other paper?
+Carmen: Fue la cabra. | It was the goat.
+Notaria: … Entiendo. Firmen aquí, por favor. | … I see. Sign here, please.
+Nora: ¿Y cuándo queda a mi nombre? | And when will it be in my name?
+Notaria: En tres semanas, más o menos. | In three weeks, more or less.
+Nora: O sea … ya mismo. | In other words … “ya mismo”.
+? What does Nora pay today? | half of thirty thousand | all thirty thousand | nothing yet
+? Why do Manuel and Pedro argue? | about the donkey | about the land | about their father
+? What happened to the old deed? | the goat ate part of it | the notary lost it | it got wet
+
+== A2::18._Auf_der_Finca_arbeiten | The minga | Nora's first morning on her own land.
+@ Carmen=es-CO-SalomeNeural Nora=es-EC-AndreaNeural Pedro=es-CO-GonzaloNeural Manuel=es-PE-AlexNeural Mateo=es-EC-LuisNeural Rosa=es-PE-CamilaNeural
++ es-1002 es-1022 es-5274 es-6958 es-5131 es-1231 es-1105 es-1066 es-1067 es-1043 es-1049 es-1063 es-1102 es-1051 es-1052 es-6978 es-1081 es-5156 es-1086 es-1088 es-1087 es-1083 es-1098 es-5605 es-1103 es-1104 es-1110 es-1117 es-1116 es-1109 es-1125 es-1249 es-1252 es-1319 es-1332 es-1326 es-1344 es-1345 es-1352 es-1354 es-1356 es-1358 es-1269 es-1996 es-5982 es-1203 es-1208 es-1214 es-1217 es-1151 es-2587 es-1484 es-7054 es-1387 es-1803 es-7080 es-6575 es-6505 es-1538 es-2640 es-2642 es-6803 es-6787 es-7102 es-7115 es-6634 es-1359 es-1637 es-2854 es-7206 es-2068 es-2863 es-2345 es-1064 es-1971 es-3239 es-7485 es-6585 es-3684 es-7509 es-7510
+Carmen: Nora, son las cinco. | Nora, it's five o'clock.
+Nora: ¿De la tarde? | In the afternoon?
+Carmen: ¡De la mañana! | In the morning!
+Nora: Ya voy … ¿Quién está afuera? ¡Hay un montón de gente! | I'm coming … Who's outside? There are loads of people!
+Carmen: Es una minga. Todos vienen a ayudar. | It's a minga. They're all coming to help.
+Pedro: Yo arreglo el techo. | I'll repair the roof.
+Manuel: Y yo te doy los clavos. | And I'll hand you the nails.
+Nora: ¿Ustedes dos? ¿Juntos? ¿Y el burro? | You two? Together? And the donkey?
+Manuel: Ahora es de los dos. Lunes, miércoles y viernes es mío. | He belongs to both of us now. On Mondays, Wednesdays and Fridays he's mine.
+Pedro: Y el domingo descansa. | And on Sundays he rests.
+Mateo: ¿Qué vamos a sembrar, Nora? | What are we going to plant, Nora?
+Nora: Maíz, fréjol y árboles frutales. ¿Me enseñas cómo se hace? | Corn, beans and fruit trees. Will you show me how it's done?
+Mateo: Claro. Primero hay que cavar un hueco. | Of course. First you have to dig a hole.
+Nora: ¿Y cada cuánto hay que regar? | And how often do you have to water?
+Mateo: Todos los días, si no llueve. | Every day, if it doesn't rain.
+Nora: Carmen, ¿y esa cabra? | Carmen, what about that goat?
+Carmen: Es un regalo. Ahora es tuya. Guarda bien los papeles. | She's a present. She's yours now. Keep your papers somewhere safe.
+Rosa: ¡Buenos días! ¿Llego tarde? | Good morning! Am I late?
+Nora: ¡Rosa! No, llegas muy bien. ¿Te acuerdas del avión? Te dije que quería ver el país. | Rosa! No, you're right on time. Do you remember the plane? I told you that I wanted to see the country.
+Rosa: ¿Y cómo es? | And what is it like?
+Nora: No sé. Solo vi Santa Rita. | I don't know. I've only seen Santa Rita.
+Rosa: Es suficiente. | That's enough.
+? What is a minga? | neighbours working together for free | a birthday party | a kind of goat
+? How do the brothers solve the donkey problem? | they share him | they sell him | they give him to Nora
+? What present does Nora get? | the goat that ate the deed | fruit trees | a hat

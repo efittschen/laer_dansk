@@ -1,0 +1,1843 @@
+#separator:tab
+#html:false
+#guid column:1
+#tags column:4
+# Word list of the app Aprende Español: Spanish for travelling in Ecuador, A1 and A2. It can also be imported into Anki (File > Import).
+# One word per line with four columns separated by tabs, in this order - ID, Spanish, English, tags.
+# Nouns stand with their article, adjectives as "alto, -a", verbs with an irregular yo-form as "tener, tengo".
+# The tags are Book::Lesson::Section, plus nur_verstehen for words you only need to understand. Every lesson name may exist only once.
+# Leave the lesson tag out for a word that belongs to no lesson.
+# New word: add a line anywhere and give it the next free ID. Never change or reuse an ID, learning progress is tied to it.
+# Missing IDs belonged to older lists and stay unused. The next free ID is always the highest one plus 1.
+#
+# Own selection: A1 = needed almost every day on a trip, A2 = needed often. The last chapters of each book are about buying land and about the farm.
+# For the level of the common words, counts over these lists and textbooks helped: iRead4Skills (CC BY 4.0, doi 10.5281/zenodo.10889986), Spanish Forge, LingvoBerry,
+# ELELex, LanGeek, AQA, Edexcel, Cambridge IGCSE, NCEA, NCELP, Aula internacional, Plan Curricular del Instituto Cervantes, Langenscheidt;
+# and word counts of real conversations in the Corpus Ameresco (Marta Albelda Marco and Maria Estellés Arguedas, https://corpusameresco.org).
+#
+# Names of chapters and sections in the English app:
+# en: 1. Erste Wörter = 1. First words
+# en: Hallo und Tschüss = Hello and goodbye
+# en: Höflich sein = Polite words
+# en: Wenn du etwas nicht verstehst = When you don't understand
+# en: Wer du bist = Who you are
+# en: 2. Eigene Sätze bauen = 2. Make your own sentences
+# en: Satzanfänge = Ways to start a sentence
+# en: Fragewörter = Question words
+# en: Ich, du, dieser = I, you, this
+# en: Mich, dich, es = Me, you, it
+# en: Kleine Wörter = Small words
+# en: Sätze verbinden = Joining words
+# en: Die wichtigsten Verben = The most important verbs
+# en: 3. Zahlen und Geld = 3. Numbers and money
+# en: Zahlen bis 20 = Numbers to 20
+# en: Größere Zahlen = Bigger numbers
+# en: Bezahlen = Paying
+# en: 4. Zeit = 4. Time
+# en: Uhrzeit = The clock
+# en: Gestern, heute, morgen = Yesterday, today, tomorrow
+# en: Tage und Wochen = Days and weeks
+# en: 5. Ankommen = 5. Arriving
+# en: Am Flughafen = At the airport
+# en: An der Grenze = At the border
+# en: 6. Unterwegs = 6. Getting around
+# en: Mit dem Bus = By bus
+# en: Mit Taxi und Auto = By taxi and car
+# en: Nach dem Weg fragen = Asking the way
+# en: Wo etwas ist = Where things are
+# en: 7. Unterkunft = 7. A place to stay
+# en: Einchecken = Checking in
+# en: Im Zimmer = In the room
+# en: Etwas stimmt nicht = Something is wrong
+# en: 8. Essen und trinken = 8. Eating and drinking
+# en: Im Restaurant = In the restaurant
+# en: Was ich nicht essen kann = What I can't eat
+# en: Essen = Food
+# en: Obst = Fruit
+# en: Getränke = Drinks
+# en: Typisch in Ecuador = Typical in Ecuador
+# en: 9. Einkaufen = 9. Shopping
+# en: Auf dem Markt = At the market
+# en: Was du brauchst = Things you need
+# en: Wie viel = How much
+# en: Wie etwas ist = What something is like
+# en: Farben = Colours
+# en: 10. Handy und Internet = 10. Phone and internet
+# en: Ins Netz kommen = Getting connected
+# en: In Kontakt bleiben = Staying in touch
+# en: 11. Krank oder in Not = 11. Ill or in trouble
+# en: In der Apotheke und beim Arzt = At the pharmacy and the doctor's
+# en: Körper = The body
+# en: Hilfe = Help
+# en: Erdbeben und Vulkane = Earthquakes and volcanoes
+# en: 12. Mit Leuten reden = 12. Talking with people
+# en: Plaudern = Small talk
+# en: Leute = People
+# en: Sagt man ständig = Said all the time
+# en: Wie es dir geht = How you feel
+# en: 13. Wörter für jedes Gespräch = 13. Words for every conversation
+# en: Verben I = Verbs I
+# en: Verben II = Verbs II
+# en: Nützliche Wörter = Useful words
+# en: Noch mehr kleine Wörter = More small words
+# en: 14. Draußen = 14. Outdoors
+# en: Wetter = Weather
+# en: Natur und Ausflüge = Nature and trips
+# en: 15. Land suchen = 15. Looking for land
+# en: Sagen, was du willst = Saying what you want
+# en: Es ansehen = Looking at it
+# en: Über den Preis reden = Talking about the price
+# en: 16. Wasser, Strom und Weg = 16. Water, power and road
+# en: Wasser und Strom = Water and power
+# en: Hinkommen und bauen = Getting there and building
+# en: 17. Papiere und Kauf = 17. Papers and buying
+# en: Die Papiere = The papers
+# en: Bevor du unterschreibst = Before you sign
+# en: 18. Auf der Finca = 18. On the farm
+# en: Boden und Ernte = Soil and harvest
+# en: Was hier wächst = What grows here
+# en: Tiere = Animals
+# en: Werkzeug und Hilfe = Tools and help
+# en: 1. Erzählen, was passiert ist = 1. Telling what happened
+# en: Ich habe, ich war = I did, I was
+# en: Er, sie, es = He, she, it
+# en: Wann es war = When it was
+# en: Eine Geschichte erzählen = Telling a story
+# en: 2. Pläne und Änderungen = 2. Plans and changes
+# en: Sich verabreden = Arranging to meet
+# en: Etwas ändern = Changing something
+# en: Monate = Months
+# en: Datum und Zeiten = Dates and times
+# en: 3. Leute kennenlernen = 3. Getting to know people
+# en: Über dich = About yourself
+# en: Andere fragen = Asking others
+# en: Familie und Freunde = Family and friends
+# en: Wie jemand ist = What people are like
+# en: Arbeit = Work
+# en: 4. Sagen, was du denkst = 4. Saying what you think
+# en: Ja, nein, vielleicht = Yes, no, maybe
+# en: Warum und wie = Why and how
+# en: Gut und schlecht = Good and bad
+# en: Vergleichen und auswählen = Comparing and choosing
+# en: 5. Wie es dir geht = 5. How you feel
+# en: Gute und schlechte Tage = Good and bad days
+# en: Miteinander = With each other
+# en: 6. Kaputt, verloren, vergessen = 6. Broken, lost, forgotten
+# en: Etwas geht nicht = Something doesn't work
+# en: Verloren und gestohlen = Lost and stolen
+# en: Sich höflich beschweren = Complaining politely
+# en: 7. Länger krank = 7. Ill for longer
+# en: Beim Arzt = At the doctor's
+# en: Medikamente = Medicine
+# en: Körperpflege = Hygiene
+# en: 8. Länger unterwegs = 8. On the road for longer
+# en: Auto oder Motorrad mieten = Renting a car or motorbike
+# en: Etwas geht schief = Something goes wrong
+# en: Fahren und den Weg finden = Driving and finding the way
+# en: Lange Fahrten = Long journeys
+# en: 9. Länger an einem Ort = 9. Staying longer in one place
+# en: Monatsweise mieten = Renting by the month
+# en: Kleine Dinge im Alltag = Small daily things
+# en: 10. Essen wie die Leute dort = 10. Eating like people there
+# en: Genauer bestellen = Ordering with more detail
+# en: Fleisch, Fisch und mehr = Meat, fish and more
+# en: Obst, Gemüse, Süßes = Fruit, vegetables, sweets
+# en: Ausgehen = Going out
+# en: 11. Mehr als Essen kaufen = 11. Buying more than food
+# en: Kleidung = Clothes
+# en: Geschenke und Handwerk = Presents and crafts
+# en: Formen, Größen, Farben = Shapes, sizes, colours
+# en: 12. Ämter und Papierkram = 12. Offices and paperwork
+# en: In der Schlange = In the queue
+# en: Formulare und Papiere = Forms and papers
+# en: Bank und Geld = Bank and money
+# en: 13. Draußen und Tiere = 13. Outdoors and animals
+# en: Wandern und Ausflüge = Walking and trips
+# en: Orte und Sehenswertes = Towns and sights
+# en: 14. Wörter für jedes Gespräch = 14. Words for every conversation
+# en: Dinge und Ideen = Things and ideas
+# en: 15. Das hörst du in Ecuador = 15. You'll hear this in Ecuador
+# en: Alltagssprüche = Everyday sayings
+# en: Slang zum Verstehen = Slang to understand
+# en: 16. Ein Grundstück besichtigen = 16. Visiting a piece of land
+# en: Fragen vor Ort = Questions on the spot
+# en: Wasser = Water
+# en: Land und Boden = Land and ground
+# en: Das Haus darauf = The house on it
+# en: 17. Sich über den Kauf einigen = 17. Agreeing on the purchase
+# en: Ein Angebot machen = Making an offer
+# en: Beim Anwalt und beim Notar = At the lawyer's and the notary's
+# en: 18. Auf der Finca arbeiten = 18. Working on the farm
+# en: Pflanzen und ernten = Planting and harvesting
+# en: Helfer anstellen = Hiring help
+# en: Werkzeug und Reparaturen = Tools and repairs
+
+es-1001	hola	hello, hi	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1002	buenos días	good morning	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1003	buenas tardes	good afternoon	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1004	buenas noches	good evening, good night	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-6956	¿Cómo está?	How are you? (formal)	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1005	¿Qué tal?	How are you?, How's it going?	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-6957	Bien, gracias.	Fine, thank you.	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1012	mucho gusto	nice to meet you	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1016	chao	bye	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1015	adiós	goodbye	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1017	hasta luego	see you later	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-1018	hasta mañana	see you tomorrow	A1::1._Erste_Wörter::Hallo_und_Tschüss
+es-6671	Que le vaya bien.	All the best., Take care. (when you part)	A1::1._Erste_Wörter::Hallo_und_Tschüss nur_verstehen
+es-1021	sí	yes	A1::1._Erste_Wörter::Höflich_sein
+es-1022	no	no, not	A1::1._Erste_Wörter::Höflich_sein
+es-1023	por favor	please	A1::1._Erste_Wörter::Höflich_sein
+es-1024	gracias	thank you, thanks	A1::1._Erste_Wörter::Höflich_sein
+es-1025	muchas gracias	thank you very much	A1::1._Erste_Wörter::Höflich_sein
+es-2589	No, gracias.	No, thank you.	A1::1._Erste_Wörter::Höflich_sein
+es-1026	de nada	you're welcome	A1::1._Erste_Wörter::Höflich_sein
+es-1027	perdón	sorry, excuse me	A1::1._Erste_Wörter::Höflich_sein
+es-5676	disculpe	excuse me, sorry (formal)	A1::1._Erste_Wörter::Höflich_sein
+es-1030	con permiso	excuse me (to get past)	A1::1._Erste_Wörter::Höflich_sein
+es-1029	lo siento	I'm sorry	A1::1._Erste_Wörter::Höflich_sein
+es-1035	está bien	it's fine, all right	A1::1._Erste_Wörter::Höflich_sein
+es-5274	claro	of course, sure	A1::1._Erste_Wörter::Höflich_sein
+es-5130	No entiendo.	I don't understand.	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-6958	¿Cómo?	Sorry?, What was that?	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-2920	¿Mande?	Pardon?, Sorry? (Ecuador)	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst nur_verstehen
+es-5133	Más despacio, por favor.	More slowly, please.	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-6959	¿Puede repetir, por favor?	Can you repeat that, please?	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-6523	¿Lo puede escribir?	Can you write it down?	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-2571	¿Cómo se dice …?	How do you say …?	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-2572	¿Qué significa esto?	What does this mean?	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-6521	¿Habla inglés?	Do you speak English? (formal)	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-6522	Hablo un poco de español.	I speak a little Spanish.	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-2569	Estoy aprendiendo español.	I'm learning Spanish.	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-5131	No sé.	I don't know.	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-5137	Un momento, por favor.	One moment, please.	A1::1._Erste_Wörter::Wenn_du_etwas_nicht_verstehst
+es-6960	¿Cómo se llama?	What is your name? (formal)	A1::1._Erste_Wörter::Wer_du_bist
+es-1009	¿Cómo te llamas?	What is your name? (informal)	A1::1._Erste_Wörter::Wer_du_bist
+es-5138	Me llamo …	My name is …	A1::1._Erste_Wörter::Wer_du_bist
+es-6961	¿De dónde es?	Where are you from? (formal)	A1::1._Erste_Wörter::Wer_du_bist nur_verstehen
+es-6962	Soy de …	I'm from …	A1::1._Erste_Wörter::Wer_du_bist
+es-6963	¿Y usted?	And you? (formal)	A1::1._Erste_Wörter::Wer_du_bist
+es-1164	el nombre	name, first name	A1::1._Erste_Wörter::Wer_du_bist
+es-1165	el apellido	surname, last name	A1::1._Erste_Wörter::Wer_du_bist
+es-1231	el país	country	A1::1._Erste_Wörter::Wer_du_bist
+es-6964	Quiero …	I want …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-1507	Quisiera …	I would like …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6965	Necesito …	I need …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6966	¿Puedo …?	Can I …?	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6967	¿Me puede …?	Can you … (for me)?	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6968	¿Se puede …?	Is it possible to …?, Is … allowed?	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-1105	¿Hay …?	Is there …?, Are there …?	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6969	No hay.	There isn't any., There aren't any.	A1::2._Eigene_Sätze_bauen::Satzanfänge nur_verstehen
+es-6970	¿Tiene …?	Do you have …? (formal)	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6971	Busco …	I'm looking for …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6972	Tengo que …	I have to …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6973	Voy a …	I'm going to …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-1122	Me gusta …	I like …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6974	No me gusta …	I don't like …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6975	Me falta …	I'm missing …, I still need …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-6976	Creo que …	I think that …	A1::2._Eigene_Sätze_bauen::Satzanfänge
+es-1066	qué	what	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1067	quién	who	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1071	cómo	how	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1068	dónde	where	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1070	cuándo	when	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1073	cuánto, -a	how much, how many	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1072	cuál	which, which one	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1074	por qué	why	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-6977	a dónde	where to	A1::2._Eigene_Sätze_bauen::Fragewörter
+es-1043	yo	I	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1044	tú	you (informal)	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1047	usted	you (formal)	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1045	él	he	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1046	ella	she	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1048	nosotros / nosotras	we	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1049	ustedes	you (plural)	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1050	ellos / ellas	they	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1059	mi	my	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1060	tu	your (informal)	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1061	su	his, her, your, their	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1062	nuestro, -a	our	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1063	mío, -a	mine	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1101	este, esta	this, this one	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1102	ese, esa	that, that one	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-5145	esto	this (thing)	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-6610	eso	that (thing)	A1::2._Eigene_Sätze_bauen::Ich,_du,_dieser
+es-1051	me	me, myself	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-1052	te	you, yourself (informal)	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-1055	lo / la	him, her, it	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-1053	le	to him, to her, to you	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-5334	nos	us, ourselves	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-6978	se	himself, herself, themselves, one	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-1057	conmigo	with me	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-1058	contigo	with you (informal)	A1::2._Eigene_Sätze_bauen::Mich,_dich,_es
+es-1081	el / la	the	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-5156	un, una	a, an	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1086	de	of, from	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1090	en	in, on, at	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1088	a	to, at	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1091	con	with	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1092	sin	without	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1094	por	for, by, because of	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1093	para	for, in order to	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1095	desde	from, since	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1096	hasta	until, up to	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-5157	entre	between, among	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1087	del	of the, from the	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1089	al	to the, at the	A1::2._Eigene_Sätze_bauen::Kleine_Wörter
+es-1083	y	and	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1084	o	or	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1085	pero	but	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1075	porque	because	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1098	que	that, which, who	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-5605	si	if	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1099	cuando	when	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-5608	como	as, like	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1215	también	also, too	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1969	tampoco	neither, not either	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1221	entonces	then, so	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-4885	por eso	that's why	A1::2._Eigene_Sätze_bauen::Sätze_verbinden
+es-1103	ser, soy	to be (who, what, from where)	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1104	estar, estoy	to be (where, how)	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1106	tener, tengo	to have	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1930	haber, he	to have (helping verb)	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1110	hacer, hago	to do, to make	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1108	ir, voy	to go	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1111	poder, puedo	to be able to, can	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1112	querer, quiero	to want, to love	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1114	decir, digo	to say, to tell	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1117	dar, doy	to give	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1116	ver, veo	to see	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1113	saber, sé	to know (a fact, how to)	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1109	venir, vengo	to come	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1118	poner, pongo	to put	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1120	deber	must, should, to owe	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1119	necesitar	to need	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1115	hablar	to speak, to talk	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1934	pasar	to happen, to pass	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1125	llegar	to arrive	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1124	salir, salgo	to leave, to go out	A1::2._Eigene_Sätze_bauen::Die_wichtigsten_Verben
+es-1247	cero	zero	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1248	uno, una	one	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1249	dos	two	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1250	tres	three	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1251	cuatro	four	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1252	cinco	five	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1253	seis	six	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1254	siete	seven	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1255	ocho	eight	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1256	nueve	nine	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1257	diez	ten	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1258	once	eleven	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1259	doce	twelve	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1260	trece	thirteen	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1261	catorce	fourteen	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1262	quince	fifteen	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1263	dieciséis	sixteen	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1264	diecisiete	seventeen	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1265	dieciocho	eighteen	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1266	diecinueve	nineteen	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1267	veinte	twenty	A1::3._Zahlen_und_Geld::Zahlen_bis_20
+es-1306	veintiuno	twenty-one	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1307	treinta	thirty	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1308	cuarenta	forty	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1309	cincuenta	fifty	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1310	sesenta	sixty	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1311	setenta	seventy	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1312	ochenta	eighty	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1313	noventa	ninety	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1314	cien	hundred, one hundred	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-5147	doscientos, -as	two hundred	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-5149	quinientos, -as	five hundred	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1317	mil	thousand, one thousand	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1319	primero, -a	first	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1320	segundo, -a	second	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-2004	medio, -a	half	A1::3._Zahlen_und_Geld::Größere_Zahlen
+es-1077	¿Cuánto cuesta?	How much does it cost?	A1::3._Zahlen_und_Geld::Bezahlen
+es-1682	¿Cuánto es?	How much is it all together?	A1::3._Zahlen_und_Geld::Bezahlen
+es-1670	la plata	money (everyday word)	A1::3._Zahlen_und_Geld::Bezahlen
+es-1638	el dólar	dollar	A1::3._Zahlen_und_Geld::Bezahlen
+es-2162	el centavo	cent	A1::3._Zahlen_und_Geld::Bezahlen
+es-1671	el billete	banknote, bill	A1::3._Zahlen_und_Geld::Bezahlen
+es-1672	la moneda	coin	A1::3._Zahlen_und_Geld::Bezahlen
+es-2929	¿Tiene suelto?	Do you have small change? (Ecuador)	A1::3._Zahlen_und_Geld::Bezahlen nur_verstehen
+es-6979	No tengo suelto.	I don't have small change. (Ecuador)	A1::3._Zahlen_und_Geld::Bezahlen
+es-2969	el cambio	change	A1::3._Zahlen_und_Geld::Bezahlen
+es-1679	¿Aceptan tarjeta?	Do you take cards?	A1::3._Zahlen_und_Geld::Bezahlen
+es-1665	en efectivo	in cash	A1::3._Zahlen_und_Geld::Bezahlen
+es-1666	el cajero automático	cash machine, ATM	A1::3._Zahlen_und_Geld::Bezahlen
+es-1627	pagar	to pay	A1::3._Zahlen_und_Geld::Bezahlen
+es-1629	el precio	price	A1::3._Zahlen_und_Geld::Bezahlen
+es-4094	la factura	invoice, bill (with your details)	A1::3._Zahlen_und_Geld::Bezahlen
+es-1065	¿Qué hora es?	What time is it?	A1::4._Zeit::Uhrzeit
+es-1323	la hora	hour, time	A1::4._Zeit::Uhrzeit
+es-5361	media hora	half an hour	A1::4._Zeit::Uhrzeit
+es-6980	a las ocho	at eight o'clock	A1::4._Zeit::Uhrzeit
+es-6981	a las dos y media	at half past two	A1::4._Zeit::Uhrzeit
+es-6982	¿A qué hora?	At what time?	A1::4._Zeit::Uhrzeit
+es-1331	temprano	early	A1::4._Zeit::Uhrzeit
+es-1332	tarde	late	A1::4._Zeit::Uhrzeit
+es-1328	hoy	today	A1::4._Zeit::Gestern,_heute,_morgen
+es-1329	mañana	tomorrow	A1::4._Zeit::Gestern,_heute,_morgen
+es-1330	ayer	yesterday	A1::4._Zeit::Gestern,_heute,_morgen
+es-5795	pasado mañana	the day after tomorrow	A1::4._Zeit::Gestern,_heute,_morgen
+es-1326	ahora	now	A1::4._Zeit::Gestern,_heute,_morgen
+es-6983	un rato	a while	A1::4._Zeit::Gestern,_heute,_morgen
+es-1334	luego	later, then	A1::4._Zeit::Gestern,_heute,_morgen
+es-1336	antes	before	A1::4._Zeit::Gestern,_heute,_morgen
+es-1335	después	after, later	A1::4._Zeit::Gestern,_heute,_morgen
+es-1216	ya	already, now	A1::4._Zeit::Gestern,_heute,_morgen
+es-1967	todavía	still, yet	A1::4._Zeit::Gestern,_heute,_morgen
+es-1411	siempre	always	A1::4._Zeit::Gestern,_heute,_morgen
+es-1412	nunca	never	A1::4._Zeit::Gestern,_heute,_morgen
+es-1034	otra vez	again	A1::4._Zeit::Gestern,_heute,_morgen
+es-1344	la mañana	morning	A1::4._Zeit::Gestern,_heute,_morgen
+es-1345	la tarde	afternoon, evening	A1::4._Zeit::Gestern,_heute,_morgen
+es-1346	la noche	night, evening	A1::4._Zeit::Gestern,_heute,_morgen
+es-1343	el día	day	A1::4._Zeit::Tage_und_Wochen
+es-1350	la semana	week	A1::4._Zeit::Tage_und_Wochen
+es-1351	el fin de semana	weekend	A1::4._Zeit::Tage_und_Wochen
+es-1362	el mes	month	A1::4._Zeit::Tage_und_Wochen
+es-1361	el año	year	A1::4._Zeit::Tage_und_Wochen
+es-1352	el lunes	Monday	A1::4._Zeit::Tage_und_Wochen
+es-1353	el martes	Tuesday	A1::4._Zeit::Tage_und_Wochen
+es-1354	el miércoles	Wednesday	A1::4._Zeit::Tage_und_Wochen
+es-1355	el jueves	Thursday	A1::4._Zeit::Tage_und_Wochen
+es-1356	el viernes	Friday	A1::4._Zeit::Tage_und_Wochen
+es-1357	el sábado	Saturday	A1::4._Zeit::Tage_und_Wochen
+es-1358	el domingo	Sunday	A1::4._Zeit::Tage_und_Wochen
+es-1268	el aeropuerto	airport	A1::5._Ankommen::Am_Flughafen
+es-1269	el avión	plane	A1::5._Ankommen::Am_Flughafen
+es-1270	el vuelo	flight	A1::5._Ankommen::Am_Flughafen
+es-1272	la maleta	suitcase	A1::5._Ankommen::Am_Flughafen
+es-1273	la mochila	backpack	A1::5._Ankommen::Am_Flughafen
+es-1275	el equipaje de mano	hand luggage	A1::5._Ankommen::Am_Flughafen
+es-1276	la tarjeta de embarque	boarding pass	A1::5._Ankommen::Am_Flughafen
+es-1567	la puerta	door, gate	A1::5._Ankommen::Am_Flughafen
+es-1283	la salida	exit, departure	A1::5._Ankommen::Am_Flughafen
+es-1512	la entrada	entrance, admission ticket	A1::5._Ankommen::Am_Flughafen
+es-6520	¿Dónde está el baño?	Where is the toilet?	A1::5._Ankommen::Am_Flughafen
+es-1284	Perdí mi maleta.	I lost my suitcase.	A1::5._Ankommen::Am_Flughafen
+es-1271	el pasaporte	passport	A1::5._Ankommen::An_der_Grenze
+es-1287	la frontera	border	A1::5._Ankommen::An_der_Grenze
+es-1288	la aduana	customs	A1::5._Ankommen::An_der_Grenze
+es-1298	¿Cuánto tiempo se queda?	How long are you staying?	A1::5._Ankommen::An_der_Grenze nur_verstehen
+es-6984	Me quedo dos meses.	I'm staying for two months.	A1::5._Ankommen::An_der_Grenze
+es-1300	Estoy de vacaciones.	I'm on holiday.	A1::5._Ankommen::An_der_Grenze
+es-1301	nada que declarar	nothing to declare	A1::5._Ankommen::An_der_Grenze
+es-6985	¿Motivo del viaje?	Reason for your trip?	A1::5._Ankommen::An_der_Grenze nur_verstehen
+es-1305	el viaje	trip, journey	A1::5._Ankommen::An_der_Grenze
+es-6986	Firme aquí, por favor.	Sign here, please.	A1::5._Ankommen::An_der_Grenze nur_verstehen
+es-1838	el bus	bus	A1::6._Unterwegs::Mit_dem_Bus
+es-6525	el terminal terrestre	bus station (Ecuador)	A1::6._Unterwegs::Mit_dem_Bus
+es-1848	la parada	stop (bus)	A1::6._Unterwegs::Mit_dem_Bus
+es-1843	el pasaje	ticket, fare	A1::6._Unterwegs::Mit_dem_Bus
+es-1844	un pasaje a Quito	a ticket to Quito	A1::6._Unterwegs::Mit_dem_Bus
+es-1854	¿A qué hora sale?	What time does it leave?	A1::6._Unterwegs::Mit_dem_Bus
+es-1855	¿Cuánto se demora?	How long does it take?	A1::6._Unterwegs::Mit_dem_Bus
+es-6987	¿Este bus va a …?	Does this bus go to …?	A1::6._Unterwegs::Mit_dem_Bus
+es-1856	¿Dónde me bajo?	Where do I get off?	A1::6._Unterwegs::Mit_dem_Bus
+es-1857	¿Me avisa, por favor?	Can you tell me when we get there, please?	A1::6._Unterwegs::Mit_dem_Bus
+es-1858	Aquí me bajo.	I'm getting off here.	A1::6._Unterwegs::Mit_dem_Bus
+es-1859	¿Está ocupado?	Is this seat taken?	A1::6._Unterwegs::Mit_dem_Bus
+es-6988	¡Suba, suba!	Get on, get on!	A1::6._Unterwegs::Mit_dem_Bus nur_verstehen
+es-1951	subir	to go up, to get on	A1::6._Unterwegs::Mit_dem_Bus
+es-1952	bajar	to go down, to get off	A1::6._Unterwegs::Mit_dem_Bus
+es-1932	esperar	to wait, to hope	A1::6._Unterwegs::Mit_dem_Bus
+es-1936	perder, pierdo	to lose, to miss (a bus)	A1::6._Unterwegs::Mit_dem_Bus
+es-1861	el taxi	taxi	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-6989	¿Cuánto me cobra hasta el centro?	How much do you charge to the centre?	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-6990	Ponga el taxímetro, por favor.	Turn on the meter, please.	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-1864	Pare aquí, por favor.	Stop here, please.	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-6991	¿Me espera, por favor?	Can you wait for me, please?	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-1866	el carro	car	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-2272	la camioneta	pickup truck, pickup taxi (Ecuador)	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-2283	manejar	to drive	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-2087	alquilar	to rent	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-1869	la gasolina	petrol, gas	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-1705	la calle	street	A1::6._Unterwegs::Mit_Taxi_und_Auto
+es-6526	La vía está cerrada.	The road is closed.	A1::6._Unterwegs::Mit_Taxi_und_Auto nur_verstehen
+es-3809	el paro	general strike, road blockade	A1::6._Unterwegs::Mit_Taxi_und_Auto nur_verstehen
+es-1076	¿Dónde está …?	Where is …?	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1879	¿Cómo llego al centro?	How do I get to the centre?	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-6992	Estoy perdido. / Estoy perdida.	I'm lost.	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1880	¿Está lejos?	Is it far?	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1881	¿Se puede ir a pie?	Can you walk there?	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1886	¿Me lo muestra en el mapa?	Can you show me on the map?	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-6993	Siga recto.	Go straight on.	A1::6._Unterwegs::Nach_dem_Weg_fragen nur_verstehen
+es-1723	a la derecha	to the right	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1724	a la izquierda	to the left	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1884	la esquina	corner	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1882	a dos cuadras	two blocks away	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-2007	la dirección	address, direction	A1::6._Unterwegs::Nach_dem_Weg_fragen
+es-1730	aquí	here	A1::6._Unterwegs::Wo_etwas_ist
+es-1731	acá	here, over here	A1::6._Unterwegs::Wo_etwas_ist
+es-1732	ahí	there	A1::6._Unterwegs::Wo_etwas_ist
+es-2002	allá	over there	A1::6._Unterwegs::Wo_etwas_ist
+es-1728	cerca	near, close	A1::6._Unterwegs::Wo_etwas_ist
+es-1729	lejos	far	A1::6._Unterwegs::Wo_etwas_ist
+es-1735	arriba	up, upstairs	A1::6._Unterwegs::Wo_etwas_ist
+es-1736	abajo	down, downstairs	A1::6._Unterwegs::Wo_etwas_ist
+es-1995	adentro	inside	A1::6._Unterwegs::Wo_etwas_ist
+es-1996	afuera	outside	A1::6._Unterwegs::Wo_etwas_ist
+es-5368	antes de	before	A1::6._Unterwegs::Wo_etwas_ist
+es-5369	después de	after	A1::6._Unterwegs::Wo_etwas_ist
+es-1719	el lugar	place	A1::6._Unterwegs::Wo_etwas_ist
+es-1708	el centro	centre	A1::6._Unterwegs::Wo_etwas_ist
+es-1703	la ciudad	city, town	A1::6._Unterwegs::Wo_etwas_ist
+es-1704	el pueblo	village, small town	A1::6._Unterwegs::Wo_etwas_ist
+es-1624	el mercado	market	A1::6._Unterwegs::Wo_etwas_ist
+es-1808	la playa	beach	A1::6._Unterwegs::Wo_etwas_ist
+es-1710	el banco	bank, bench	A1::6._Unterwegs::Wo_etwas_ist
+es-1889	el hostal	hostel, guesthouse	A1::7._Unterkunft::Einchecken
+es-1558	la habitación	room	A1::7._Unterkunft::Einchecken
+es-1895	Tengo una reserva.	I have a reservation.	A1::7._Unterkunft::Einchecken
+es-1896	¿Tiene una habitación libre?	Do you have a room available?	A1::7._Unterkunft::Einchecken
+es-6529	¿Cuánto cuesta por noche?	How much is it per night?	A1::7._Unterkunft::Einchecken
+es-6994	para una persona	for one person	A1::7._Unterkunft::Einchecken
+es-1902	con baño privado	with a private bathroom	A1::7._Unterkunft::Einchecken
+es-1903	¿Está incluido el desayuno?	Is breakfast included?	A1::7._Unterkunft::Einchecken
+es-6995	¿Puedo ver la habitación?	Can I see the room?	A1::7._Unterkunft::Einchecken
+es-1906	¿A qué hora es la salida?	What time is check-out?	A1::7._Unterkunft::Einchecken
+es-1907	¿Puedo dejar mi mochila aquí?	Can I leave my backpack here?	A1::7._Unterkunft::Einchecken
+es-1938	quedarse, me quedo	to stay	A1::7._Unterkunft::Einchecken
+es-1556	la casa	house, home	A1::7._Unterkunft::Einchecken
+es-1573	la llave	key, tap	A1::7._Unterkunft::Im_Zimmer
+es-1575	la cama	bed	A1::7._Unterkunft::Im_Zimmer
+es-1562	el baño	bathroom, toilet	A1::7._Unterkunft::Im_Zimmer
+es-1581	la ducha	shower	A1::7._Unterkunft::Im_Zimmer
+es-1908	la toalla	towel	A1::7._Unterkunft::Im_Zimmer
+es-1922	el jabón	soap	A1::7._Unterkunft::Im_Zimmer
+es-1921	el papel higiénico	toilet paper	A1::7._Unterkunft::Im_Zimmer
+es-1913	el agua caliente (fem.)	hot water	A1::7._Unterkunft::Im_Zimmer
+es-1911	la cobija	blanket (Ecuador)	A1::7._Unterkunft::Im_Zimmer
+es-1585	la luz	light, electricity	A1::7._Unterkunft::Im_Zimmer
+es-1917	el ventilador	fan (for air)	A1::7._Unterkunft::Im_Zimmer
+es-1924	la lavandería	laundry (place)	A1::7._Unterkunft::Im_Zimmer
+es-1588	la ropa	clothes	A1::7._Unterkunft::Im_Zimmer
+es-1409	dormir, duermo	to sleep	A1::7._Unterkunft::Im_Zimmer
+es-1495	lavar	to wash	A1::7._Unterkunft::Im_Zimmer
+es-6996	No funciona.	It doesn't work.	A1::7._Unterkunft::Etwas_stimmt_nicht
+es-1914	No hay agua caliente.	There is no hot water.	A1::7._Unterkunft::Etwas_stimmt_nicht
+es-6997	No hay luz.	The power is out.	A1::7._Unterkunft::Etwas_stimmt_nicht
+es-6998	Está roto. / Está rota.	It's broken.	A1::7._Unterkunft::Etwas_stimmt_nicht
+es-1927	Hay mucho ruido.	It's very noisy.	A1::7._Unterkunft::Etwas_stimmt_nicht
+es-6999	¿Me puede dar otra habitación?	Can you give me a different room?	A1::7._Unterkunft::Etwas_stimmt_nicht
+es-7000	Dejé la llave adentro.	I left the key inside.	A1::7._Unterkunft::Etwas_stimmt_nicht
+es-1505	¿Me trae la carta?	Can you bring me the menu?	A1::8._Essen_und_trinken::Im_Restaurant
+es-1506	¿Qué me recomienda?	What do you recommend?	A1::8._Essen_und_trinken::Im_Restaurant
+es-7001	¿Qué le sirvo?	What can I get you?	A1::8._Essen_und_trinken::Im_Restaurant nur_verstehen
+es-7002	¿Algo más?	Anything else?	A1::8._Essen_und_trinken::Im_Restaurant nur_verstehen
+es-5853	Nada más, gracias.	That's all, thank you.	A1::8._Essen_und_trinken::Im_Restaurant
+es-2933	el almuerzo del día	set lunch, lunch of the day	A1::8._Essen_und_trinken::Im_Restaurant
+es-5307	para mí	for me	A1::8._Essen_und_trinken::Im_Restaurant
+es-1508	¿Me trae la cuenta?	Can you bring me the bill?	A1::8._Essen_und_trinken::Im_Restaurant
+es-1510	la propina	tip (money)	A1::8._Essen_und_trinken::Im_Restaurant
+es-1519	¿Está incluido el servicio?	Is service included?	A1::8._Essen_und_trinken::Im_Restaurant
+es-1511	para llevar	to take away, to go	A1::8._Essen_und_trinken::Im_Restaurant
+es-1477	Tengo hambre.	I'm hungry.	A1::8._Essen_und_trinken::Im_Restaurant
+es-7003	Tengo sed.	I'm thirsty.	A1::8._Essen_und_trinken::Im_Restaurant
+es-1478	¡Qué rico!	How delicious!	A1::8._Essen_und_trinken::Im_Restaurant
+es-1039	buen provecho	enjoy your meal	A1::8._Essen_und_trinken::Im_Restaurant
+es-1464	el desayuno	breakfast	A1::8._Essen_und_trinken::Im_Restaurant
+es-1465	el almuerzo	lunch	A1::8._Essen_und_trinken::Im_Restaurant
+es-2120	la merienda	evening meal (Ecuador), afternoon snack	A1::8._Essen_und_trinken::Im_Restaurant
+es-1416	la comida	food, meal	A1::8._Essen_und_trinken::Im_Restaurant
+es-1415	comer	to eat	A1::8._Essen_und_trinken::Im_Restaurant
+es-1483	pedir, pido	to order, to ask for	A1::8._Essen_und_trinken::Im_Restaurant
+es-1474	la cuchara	spoon	A1::8._Essen_und_trinken::Im_Restaurant
+es-1523	¿Lleva carne?	Does it contain meat?	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-1524	sin carne	without meat	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-7004	Soy vegetariano. / Soy vegetariana.	I'm vegetarian.	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-6527	Tengo alergia a …	I'm allergic to …	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-7005	¿Es picante?	Is it spicy?	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-7006	No muy picante, por favor.	Not too spicy, please.	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-1529	el maní	peanut	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-1534	el ají	chilli, hot sauce	A1::8._Essen_und_trinken::Was_ich_nicht_essen_kann
+es-1417	el pan	bread	A1::8._Essen_und_trinken::Essen
+es-1425	el arroz	rice	A1::8._Essen_und_trinken::Essen
+es-1420	el huevo	egg	A1::8._Essen_und_trinken::Essen
+es-1419	el queso	cheese	A1::8._Essen_und_trinken::Essen
+es-1422	la carne	meat	A1::8._Essen_und_trinken::Essen
+es-1423	el pollo	chicken	A1::8._Essen_und_trinken::Essen
+es-1424	el pescado	fish (to eat)	A1::8._Essen_und_trinken::Essen
+es-6587	el chancho	pig, pork	A1::8._Essen_und_trinken::Essen
+es-2952	el camarón	shrimp, prawn	A1::8._Essen_und_trinken::Essen
+es-1431	la sopa	soup	A1::8._Essen_und_trinken::Essen
+es-1432	la ensalada	salad	A1::8._Essen_und_trinken::Essen
+es-1426	la papa	potato	A1::8._Essen_und_trinken::Essen
+es-5982	el fréjol	bean (Ecuador)	A1::8._Essen_und_trinken::Essen
+es-1537	el choclo	corn on the cob, sweetcorn	A1::8._Essen_und_trinken::Essen
+es-1443	el plátano	plantain, banana	A1::8._Essen_und_trinken::Essen
+es-1433	la sal	salt	A1::8._Essen_und_trinken::Essen
+es-1434	el azúcar	sugar	A1::8._Essen_und_trinken::Essen
+es-1440	la fruta	fruit	A1::8._Essen_und_trinken::Obst
+es-2941	el guineo	banana (Ecuador)	A1::8._Essen_und_trinken::Obst
+es-1442	la naranja	orange (fruit)	A1::8._Essen_und_trinken::Obst
+es-1444	el limón	lemon, lime	A1::8._Essen_und_trinken::Obst
+es-1543	la piña	pineapple	A1::8._Essen_und_trinken::Obst
+es-7007	la papaya	papaya	A1::8._Essen_und_trinken::Obst
+es-1536	el aguacate	avocado	A1::8._Essen_und_trinken::Obst
+es-2946	la naranjilla	naranjilla (sour orange fruit)	A1::8._Essen_und_trinken::Obst
+es-1456	el agua (fem.)	water	A1::8._Essen_und_trinken::Getränke
+es-7008	el agua sin gas (fem.)	still water	A1::8._Essen_und_trinken::Getränke
+es-1929	¿Se puede tomar el agua?	Is the water safe to drink?	A1::8._Essen_und_trinken::Getränke
+es-1518	sin hielo	without ice	A1::8._Essen_und_trinken::Getränke
+es-1457	el café	coffee, café	A1::8._Essen_und_trinken::Getränke
+es-1458	el té	tea	A1::8._Essen_und_trinken::Getränke
+es-6528	el agua aromática (fem.)	herbal tea (Ecuador)	A1::8._Essen_und_trinken::Getränke
+es-1459	la leche	milk	A1::8._Essen_und_trinken::Getränke
+es-1460	el jugo	juice	A1::8._Essen_und_trinken::Getränke
+es-1461	la cerveza	beer	A1::8._Essen_und_trinken::Getränke
+es-1462	el vino	wine	A1::8._Essen_und_trinken::Getränke
+es-1471	la botella	bottle	A1::8._Essen_und_trinken::Getränke
+es-1454	tomar	to drink, to take	A1::8._Essen_und_trinken::Getränke
+es-5127	¡Salud!	Cheers!, Bless you!	A1::8._Essen_und_trinken::Getränke
+es-1552	la empanada	filled pastry, empanada	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-1553	el ceviche	ceviche (seafood in lime juice)	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-2934	el encebollado	fish soup with onions	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-2942	el locro de papa	potato soup with cheese	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-2937	el llapingacho	potato and cheese patty	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-2939	el patacón	fried green plantain slice	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-2938	el bolón de verde	green plantain dumpling	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-2936	el cuy	guinea pig	A1::8._Essen_und_trinken::Typisch_in_Ecuador nur_verstehen
+es-7009	¿A cómo está?	How much is it? (market prices)	A1::9._Einkaufen::Auf_dem_Markt
+es-1681	Es muy caro.	It's very expensive.	A1::9._Einkaufen::Auf_dem_Markt
+es-1680	¿Me hace un descuento?	Can you give me a discount?	A1::9._Einkaufen::Auf_dem_Markt
+es-1684	Solo estoy mirando.	I'm just looking.	A1::9._Einkaufen::Auf_dem_Markt
+es-3087	Me lo llevo.	I'll take it.	A1::9._Einkaufen::Auf_dem_Markt
+es-6524	a la orden	at your service, can I help you?	A1::9._Einkaufen::Auf_dem_Markt nur_verstehen
+es-2922	Siga no más.	Go ahead., Come on in. (Ecuador)	A1::9._Einkaufen::Auf_dem_Markt nur_verstehen
+es-7010	¿Qué busca?	What are you looking for?	A1::9._Einkaufen::Auf_dem_Markt nur_verstehen
+es-1622	la tienda	shop, store	A1::9._Einkaufen::Auf_dem_Markt
+es-1626	comprar	to buy	A1::9._Einkaufen::Auf_dem_Markt
+es-1956	vender	to sell	A1::9._Einkaufen::Auf_dem_Markt
+es-1634	abierto, -a	open	A1::9._Einkaufen::Auf_dem_Markt
+es-1635	cerrado, -a	closed	A1::9._Einkaufen::Auf_dem_Markt
+es-1633	barato, -a	cheap	A1::9._Einkaufen::Auf_dem_Markt
+es-1632	caro, -a	expensive	A1::9._Einkaufen::Auf_dem_Markt
+es-2927	la funda	plastic bag (Ecuador)	A1::9._Einkaufen::Auf_dem_Markt
+es-1595	la chaqueta	jacket	A1::9._Einkaufen::Was_du_brauchst
+es-1597	el zapato	shoe	A1::9._Einkaufen::Was_du_brauchst
+es-1608	la talla	size (of clothes)	A1::9._Einkaufen::Was_du_brauchst
+es-7011	¿Me lo puedo probar?	Can I try it on?	A1::9._Einkaufen::Was_du_brauchst
+es-7012	las gafas de sol	sunglasses	A1::9._Einkaufen::Was_du_brauchst
+es-2369	la pila	battery (small)	A1::9._Einkaufen::Was_du_brauchst
+es-7013	la linterna	torch, flashlight	A1::9._Einkaufen::Was_du_brauchst
+es-1586	la cosa	thing	A1::9._Einkaufen::Was_du_brauchst
+es-1204	mucho, -a	much, a lot of, many	A1::9._Einkaufen::Wie_viel
+es-1205	poco, -a	little, few	A1::9._Einkaufen::Wie_viel
+es-5158	un poco	a little	A1::9._Einkaufen::Wie_viel
+es-1206	más	more	A1::9._Einkaufen::Wie_viel
+es-1207	menos	less, fewer	A1::9._Einkaufen::Wie_viel
+es-1203	muy	very	A1::9._Einkaufen::Wie_viel
+es-1965	demasiado	too, too much	A1::9._Einkaufen::Wie_viel
+es-1970	bastante	quite, enough	A1::9._Einkaufen::Wie_viel
+es-1208	todo, -a	all, everything	A1::9._Einkaufen::Wie_viel
+es-1209	nada	nothing	A1::9._Einkaufen::Wie_viel
+es-1210	algo	something	A1::9._Einkaufen::Wie_viel
+es-1214	solo	only, just	A1::9._Einkaufen::Wie_viel
+es-1212	otro, -a	other, another	A1::9._Einkaufen::Wie_viel
+es-5396	la libra	pound (weight, about half a kilo)	A1::9._Einkaufen::Wie_viel
+es-1636	el kilo	kilo	A1::9._Einkaufen::Wie_viel
+es-1645	bueno, -a	good	A1::9._Einkaufen::Wie_etwas_ist
+es-1646	malo, -a	bad	A1::9._Einkaufen::Wie_etwas_ist
+es-1217	bien	well, fine	A1::9._Einkaufen::Wie_etwas_ist
+es-1218	mal	badly, not well	A1::9._Einkaufen::Wie_etwas_ist
+es-1963	mejor	better, best	A1::9._Einkaufen::Wie_etwas_ist
+es-1964	peor	worse, worst	A1::9._Einkaufen::Wie_etwas_ist
+es-1640	grande	big, large	A1::9._Einkaufen::Wie_etwas_ist
+es-1641	pequeño, -a	small, little	A1::9._Einkaufen::Wie_etwas_ist
+es-1644	nuevo, -a	new	A1::9._Einkaufen::Wie_etwas_ist
+es-1174	viejo, -a	old	A1::9._Einkaufen::Wie_etwas_ist
+es-1180	bonito, -a	pretty, nice	A1::9._Einkaufen::Wie_etwas_ist
+es-2520	lindo, -a	lovely, nice	A1::9._Einkaufen::Wie_etwas_ist
+es-1651	fácil	easy	A1::9._Einkaufen::Wie_etwas_ist
+es-1652	difícil	difficult, hard	A1::9._Einkaufen::Wie_etwas_ist
+es-1385	caliente	hot (to the touch)	A1::9._Einkaufen::Wie_etwas_ist
+es-1384	frío, -a	cold	A1::9._Einkaufen::Wie_etwas_ist
+es-1647	limpio, -a	clean	A1::9._Einkaufen::Wie_etwas_ist
+es-1648	sucio, -a	dirty	A1::9._Einkaufen::Wie_etwas_ist
+es-1649	lleno, -a	full	A1::9._Einkaufen::Wie_etwas_ist
+es-1990	igual	the same, equal	A1::9._Einkaufen::Wie_etwas_ist
+es-1610	el color	colour	A1::9._Einkaufen::Farben
+es-1616	blanco, -a	white	A1::9._Einkaufen::Farben
+es-1615	negro, -a	black	A1::9._Einkaufen::Farben
+es-1611	rojo, -a	red	A1::9._Einkaufen::Farben
+es-1612	azul	blue	A1::9._Einkaufen::Farben
+es-1613	verde	green	A1::9._Einkaufen::Farben
+es-1614	amarillo, -a	yellow	A1::9._Einkaufen::Farben
+es-1685	el celular	mobile phone, cell phone	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-1693	el chip	SIM card	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-1694	la recarga	top-up (phone credit)	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-1695	los datos móviles	mobile data	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-7014	¿Hay wifi?	Is there wifi?	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-7015	¿Cuál es la clave?	What is the password?	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-1697	No tengo señal.	I have no signal.	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-1699	Se me acabó la batería.	My battery is dead.	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-1690	el cargador	charger	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-1691	el enchufe	socket, plug	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-7016	¿Puedo cargar mi celular aquí?	Can I charge my phone here?	A1::10._Handy_und_Internet::Ins_Netz_kommen
+es-7017	¿Me da su número?	Can you give me your number? (formal)	A1::10._Handy_und_Internet::In_Kontakt_bleiben
+es-1246	el número	number	A1::10._Handy_und_Internet::In_Kontakt_bleiben
+es-1486	llamar	to call	A1::10._Handy_und_Internet::In_Kontakt_bleiben
+es-7018	Le escribo por WhatsApp.	I'll write to you on WhatsApp.	A1::10._Handy_und_Internet::In_Kontakt_bleiben
+es-2357	el mensaje	message	A1::10._Handy_und_Internet::In_Kontakt_bleiben
+es-7019	¿Puedo tomar una foto?	Can I take a photo?	A1::10._Handy_und_Internet::In_Kontakt_bleiben
+es-7020	¿Me toma una foto?	Can you take a photo of me?	A1::10._Handy_und_Internet::In_Kontakt_bleiben
+es-1625	la farmacia	pharmacy, chemist's	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2186	¿Dónde hay una farmacia?	Where is there a pharmacy?	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2183	Me siento mal.	I don't feel well.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2187	Necesito un médico.	I need a doctor.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-7021	Me duele aquí.	It hurts here.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-7022	¿Qué le duele?	Where does it hurt?	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt nur_verstehen
+es-2184	Me duele la cabeza.	I have a headache.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2185	Me duele el estómago.	My stomach hurts.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-7023	Tengo fiebre.	I have a fever.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-7024	Tengo diarrea.	I have diarrhoea.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2197	vomitar	to vomit, to throw up	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2201	el mal de altura	altitude sickness	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-7025	Estoy embarazada.	I'm pregnant.	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-6317	el seguro médico	health insurance	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2207	la pastilla	pill, tablet	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2222	tres veces al día	three times a day	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt nur_verstehen
+es-2203	la picadura	insect bite, sting	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2774	el mosquito	mosquito	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2214	el repelente	insect repellent	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-2213	el bloqueador solar	sunscreen	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-7026	enfermo, -a	ill, sick	A1::11._Krank_oder_in_Not::In_der_Apotheke_und_beim_Arzt
+es-1778	la cabeza	head	A1::11._Krank_oder_in_Not::Körper
+es-1780	el ojo	eye	A1::11._Krank_oder_in_Not::Körper
+es-1783	el diente	tooth	A1::11._Krank_oder_in_Not::Körper
+es-1790	la espalda	back (body)	A1::11._Krank_oder_in_Not::Körper
+es-1787	la mano	hand	A1::11._Krank_oder_in_Not::Körper
+es-1788	la pierna	leg	A1::11._Krank_oder_in_Not::Körper
+es-1789	el pie	foot	A1::11._Krank_oder_in_Not::Körper
+es-1791	el estómago	stomach	A1::11._Krank_oder_in_Not::Körper
+es-2034	¡Ayuda!	Help!	A1::11._Krank_oder_in_Not::Hilfe
+es-2035	¡Auxilio!	Help! (in danger)	A1::11._Krank_oder_in_Not::Hilfe
+es-2038	Necesito ayuda.	I need help.	A1::11._Krank_oder_in_Not::Hilfe
+es-2039	Es una emergencia.	It's an emergency.	A1::11._Krank_oder_in_Not::Hilfe
+es-2037	Llame a la policía.	Call the police.	A1::11._Krank_oder_in_Not::Hilfe
+es-7027	Me robaron.	I've been robbed.	A1::11._Krank_oder_in_Not::Hilfe
+es-2040	Me robaron el celular.	My phone was stolen.	A1::11._Krank_oder_in_Not::Hilfe
+es-2042	Perdí mi pasaporte.	I lost my passport.	A1::11._Krank_oder_in_Not::Hilfe
+es-7028	la policía	police	A1::11._Krank_oder_in_Not::Hilfe
+es-4166	la embajada	embassy	A1::11._Krank_oder_in_Not::Hilfe
+es-2048	la denuncia	police report, complaint	A1::11._Krank_oder_in_Not::Hilfe
+es-2047	Tuve un accidente.	I had an accident.	A1::11._Krank_oder_in_Not::Hilfe
+es-2045	¿Es seguro este barrio?	Is this neighbourhood safe?	A1::11._Krank_oder_in_Not::Hilfe
+es-7029	¡Déjeme en paz!	Leave me alone!	A1::11._Krank_oder_in_Not::Hilfe
+es-2036	¡Cuidado!	Careful!, Watch out!	A1::11._Krank_oder_in_Not::Hilfe
+es-3013	peligroso, -a	dangerous	A1::11._Krank_oder_in_Not::Hilfe nur_verstehen
+es-2055	el temblor	tremor, small earthquake	A1::11._Krank_oder_in_Not::Erdbeben_und_Vulkane nur_verstehen
+es-2056	el terremoto	earthquake	A1::11._Krank_oder_in_Not::Erdbeben_und_Vulkane nur_verstehen
+es-2737	el volcán	volcano	A1::11._Krank_oder_in_Not::Erdbeben_und_Vulkane
+es-3880	la ceniza	ash	A1::11._Krank_oder_in_Not::Erdbeben_und_Vulkane nur_verstehen
+es-2062	la salida de emergencia	emergency exit	A1::11._Krank_oder_in_Not::Erdbeben_und_Vulkane nur_verstehen
+es-7030	¿Es la primera vez que viene?	Is it your first time here?	A1::12._Mit_Leuten_reden::Plaudern nur_verstehen
+es-7031	¿Le gusta Ecuador?	Do you like Ecuador?	A1::12._Mit_Leuten_reden::Plaudern nur_verstehen
+es-5318	Me encanta.	I love it.	A1::12._Mit_Leuten_reden::Plaudern
+es-7032	¿De qué parte es?	Which part are you from?	A1::12._Mit_Leuten_reden::Plaudern
+es-7033	¿Dónde vive?	Where do you live? (formal)	A1::12._Mit_Leuten_reden::Plaudern
+es-7034	Vivo en …	I live in …	A1::12._Mit_Leuten_reden::Plaudern
+es-7035	¿Cuántos años tiene?	How old are you? (formal)	A1::12._Mit_Leuten_reden::Plaudern
+es-7036	Tengo … años.	I'm … years old.	A1::12._Mit_Leuten_reden::Plaudern
+es-7037	¿A qué se dedica?	What do you do for a living? (formal)	A1::12._Mit_Leuten_reden::Plaudern
+es-7038	Viajo sola. / Viajo solo.	I'm travelling alone.	A1::12._Mit_Leuten_reden::Plaudern
+es-7039	¿Está casado? / ¿Está casada?	Are you married?	A1::12._Mit_Leuten_reden::Plaudern nur_verstehen
+es-7040	¿Tiene hijos?	Do you have children?	A1::12._Mit_Leuten_reden::Plaudern nur_verstehen
+es-1151	la gente	people	A1::12._Mit_Leuten_reden::Leute
+es-1152	el hombre	man	A1::12._Mit_Leuten_reden::Leute
+es-1153	la mujer	woman, wife	A1::12._Mit_Leuten_reden::Leute
+es-1154	el niño, la niña	child	A1::12._Mit_Leuten_reden::Leute
+es-1161	el señor	Mr, gentleman, sir	A1::12._Mit_Leuten_reden::Leute
+es-1162	la señora	Mrs, lady, madam	A1::12._Mit_Leuten_reden::Leute
+es-1158	el amigo, la amiga	friend	A1::12._Mit_Leuten_reden::Leute
+es-1160	el vecino, la vecina	neighbour	A1::12._Mit_Leuten_reden::Leute
+es-1127	la familia	family	A1::12._Mit_Leuten_reden::Leute
+es-1132	el papá	dad	A1::12._Mit_Leuten_reden::Leute
+es-1131	la mamá	mum, mom	A1::12._Mit_Leuten_reden::Leute
+es-1135	el hermano, la hermana	brother, sister	A1::12._Mit_Leuten_reden::Leute
+es-1133	el hijo, la hija	son, daughter	A1::12._Mit_Leuten_reden::Leute
+es-7041	el esposo, la esposa	husband, wife	A1::12._Mit_Leuten_reden::Leute
+es-1171	alguien	somebody	A1::12._Mit_Leuten_reden::Leute
+es-1172	nadie	nobody	A1::12._Mit_Leuten_reden::Leute
+es-5636	¿De verdad?	Really?	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-2914	¡Qué chévere!	How cool!	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7042	¡Qué bueno!	That's great!	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-5629	¡Qué pena!	What a pity!, Sorry!	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7043	No se preocupe.	Don't worry. (formal)	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-5663	No importa.	It doesn't matter.	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7044	Tiene razón.	You're right. (formal)	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-6642	Depende.	It depends.	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-1038	por supuesto	of course	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7045	dale	okay, go ahead	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-2587	vamos	let's go	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7046	ya está	that's done, that's it	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-2013	pues	well	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7047	nomás	just, only	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-5609	o sea	I mean, in other words	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-4877	más o menos	more or less, so-so	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-1036	de acuerdo	agreed, okay	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-3152	por ejemplo	for example	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-3081	súper	really, great	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-5266	oye	hey, listen (informal)	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-6621	¿Qué pasó?	What happened?	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7048	a ver	let's see	A1::12._Mit_Leuten_reden::Sagt_man_ständig
+es-7049	cansado, -a	tired	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-1191	contento, -a	happy, pleased	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-1192	triste	sad	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-7050	Tengo frío.	I'm cold.	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-7051	Tengo calor.	I'm hot.	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-7052	Tengo miedo.	I'm scared.	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-7053	Estoy bien.	I'm fine.	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-2502	loco, -a	crazy	A1::12._Mit_Leuten_reden::Wie_es_dir_geht
+es-1574	vivir	to live	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1410	trabajar	to work	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1481	conocer, conozco	to know (a person, a place)	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1935	entender, entiendo	to understand	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1480	creer	to believe, to think	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1479	pensar, pienso	to think	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1482	preguntar	to ask (a question)	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1815	escuchar	to listen	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1817	mirar	to look at, to watch	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1722	buscar	to look for	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1931	encontrar, encuentro	to find	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1609	llevar	to take, to carry, to wear	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1488	dejar	to leave (behind), to let	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1126	volver, vuelvo	to return, to come back	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1492	empezar, empiezo	to begin, to start	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1493	terminar	to finish, to end	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1121	gustar	to like, to please	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-5852	parecer, parezco	to seem, to look	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-5288	quedar	to be left, to be (located)	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-2495	sentir, siento	to feel, to be sorry	A1::13._Wörter_für_jedes_Gespräch::Verben_I
+es-1123	entrar	to enter, to go in	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1490	abrir	to open	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1491	cerrar, cierro	to close	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1484	ayudar	to help	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1489	usar	to use	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1942	cambiar	to change, to exchange	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1737	caminar	to walk	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1955	andar	to walk, to go around	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-7054	descansar	to rest	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1814	escribir	to write	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1813	leer	to read	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1751	aprender	to learn	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-2875	mandar	to send	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-3166	echar	to pour, to throw in	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1949	sacar	to take out, to get out	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-7055	botar	to throw away	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-4714	prender	to switch on, to light	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-2371	apagar	to switch off	A1::13._Wörter_für_jedes_Gespräch::Verben_II
+es-1226	la verdad	truth	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-1167	la vida	life	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-1767	el problema	problem	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-1769	el trabajo	work, job	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-1381	el tiempo	time, weather	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-7056	la vez	time, occasion	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-1224	la parte	part	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-2778	el tipo	type, kind, guy	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-1797	el perro	dog	A1::13._Wörter_für_jedes_Gespräch::Nützliche_Wörter
+es-1219	así	like this, like that	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1220	tan	so	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1973	tanto, -a	so much, so many	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1966	casi	almost	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1213	cada	each, every	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1660	mismo, -a	same	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1211	alguno, -a	some, any	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1972	ninguno, -a	none, not any	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1975	quizás	perhaps, maybe	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1982	además	besides	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-2011	aunque	although	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-2010	mientras	while	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-6606	donde	where (not in a question)	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1100	ni	neither, nor	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1992	seguro, -a	sure, safe	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1663	listo, -a	ready	A1::13._Wörter_für_jedes_Gespräch::Noch_mehr_kleine_Wörter
+es-1389	Hace calor.	It's hot.	A1::14._Draußen::Wetter
+es-1390	Hace frío.	It's cold.	A1::14._Draußen::Wetter
+es-1382	el sol	sun	A1::14._Draußen::Wetter
+es-2616	la lluvia	rain	A1::14._Draußen::Wetter
+es-1387	llover, llueve	to rain	A1::14._Draußen::Wetter
+es-7057	el viento	wind	A1::14._Draußen::Wetter
+es-7058	¿Va a llover?	Is it going to rain?	A1::14._Draußen::Wetter
+es-1806	el mar	sea	A1::14._Draußen::Natur_und_Ausflüge
+es-1809	la montaña	mountain	A1::14._Draußen::Natur_und_Ausflüge
+es-1807	el río	river	A1::14._Draußen::Natur_und_Ausflüge
+es-2600	el bosque	forest, wood	A1::14._Draußen::Natur_und_Ausflüge
+es-2740	la selva	rainforest, jungle	A1::14._Draußen::Natur_und_Ausflüge
+es-1742	el camino	way, path	A1::14._Draußen::Natur_und_Ausflüge
+es-1803	el árbol	tree	A1::14._Draußen::Natur_und_Ausflüge
+es-7059	el guía, la guía	guide (person)	A1::14._Draußen::Natur_und_Ausflüge
+es-7060	¿Cuánto cuesta el tour?	How much is the tour?	A1::14._Draußen::Natur_und_Ausflüge
+es-7061	¿Qué hay que llevar?	What do I need to bring?	A1::14._Draußen::Natur_und_Ausflüge
+es-7062	¿A qué hora cierran?	What time do you close?	A1::14._Draußen::Natur_und_Ausflüge
+es-6532	Quiero comprar un terreno.	I want to buy a plot of land.	A1::15._Land_suchen::Sagen,_was_du_willst
+es-7063	Busco una finca pequeña.	I'm looking for a small farm.	A1::15._Land_suchen::Sagen,_was_du_willst
+es-7064	¿Se vende este terreno?	Is this land for sale?	A1::15._Land_suchen::Sagen,_was_du_willst
+es-6533	se vende	for sale	A1::15._Land_suchen::Sagen,_was_du_willst
+es-7065	¿Conoce a alguien que venda?	Do you know anyone who is selling?	A1::15._Land_suchen::Sagen,_was_du_willst
+es-3849	el terreno	plot of land	A1::15._Land_suchen::Sagen,_was_du_willst
+es-6530	la finca	farm, country property	A1::15._Land_suchen::Sagen,_was_du_willst
+es-5030	el lote	plot, lot	A1::15._Land_suchen::Sagen,_was_du_willst
+es-6531	la hacienda	large farm, estate	A1::15._Land_suchen::Sagen,_was_du_willst
+es-2607	el campo	countryside, field	A1::15._Land_suchen::Sagen,_was_du_willst
+es-2090	el dueño, la dueña	owner	A1::15._Land_suchen::Sagen,_was_du_willst
+es-6536	¿Quién es el dueño?	Who is the owner?	A1::15._Land_suchen::Sagen,_was_du_willst
+es-6537	el corredor de bienes raíces	estate agent, realtor	A1::15._Land_suchen::Sagen,_was_du_willst
+es-6538	¿Podemos ver el terreno?	Can we see the land?	A1::15._Land_suchen::Es_ansehen
+es-6535	¿Cuánto mide?	How big is it?	A1::15._Land_suchen::Es_ansehen
+es-6534	la hectárea	hectare	A1::15._Land_suchen::Es_ansehen
+es-1883	la cuadra	block (street), land measure (Ecuador, about 0.7 hectares)	A1::15._Land_suchen::Es_ansehen
+es-5392	el metro cuadrado	square metre	A1::15._Land_suchen::Es_ansehen
+es-6550	¿Hasta dónde llega el terreno?	How far does the land go?	A1::15._Land_suchen::Es_ansehen
+es-6548	el lindero	boundary (of a property)	A1::15._Land_suchen::Es_ansehen
+es-6549	la cerca	fence	A1::15._Land_suchen::Es_ansehen
+es-5822	plano, -a	flat (level)	A1::15._Land_suchen::Es_ansehen
+es-6547	la pendiente	slope	A1::15._Land_suchen::Es_ansehen
+es-2741	la quebrada	ravine, gorge	A1::15._Land_suchen::Es_ansehen
+es-6699	el cerro	hill	A1::15._Land_suchen::Es_ansehen
+es-7066	¿Cómo son los vecinos?	What are the neighbours like?	A1::15._Land_suchen::Es_ansehen
+es-7067	¿Se inunda cuando llueve?	Does it flood when it rains?	A1::15._Land_suchen::Es_ansehen
+es-7068	¿Hay derrumbes por aquí?	Are there landslides around here?	A1::15._Land_suchen::Es_ansehen
+es-7069	¿Por qué vende?	Why are you selling?	A1::15._Land_suchen::Es_ansehen
+es-7070	¿Cuánto pide?	How much are you asking?	A1::15._Land_suchen::Über_den_Preis_reden
+es-7071	¿Cuánto pide por hectárea?	How much are you asking per hectare?	A1::15._Land_suchen::Über_den_Preis_reden
+es-3084	¿Cuál es el último precio?	What is your best price?	A1::15._Land_suchen::Über_den_Preis_reden
+es-7072	¿Es negociable?	Is it negotiable?	A1::15._Land_suchen::Über_den_Preis_reden
+es-5317	Me interesa.	I'm interested.	A1::15._Land_suchen::Über_den_Preis_reden
+es-7073	Lo voy a pensar.	I'll think about it.	A1::15._Land_suchen::Über_den_Preis_reden
+es-7074	Es mucha plata.	That's a lot of money.	A1::15._Land_suchen::Über_den_Preis_reden
+es-7075	¿Puedo volver mañana?	Can I come back tomorrow?	A1::15._Land_suchen::Über_den_Preis_reden
+es-6540	¿Tiene agua y luz?	Does it have water and electricity?	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-7076	¿De dónde viene el agua?	Where does the water come from?	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-7077	¿Hay agua todo el año?	Is there water all year round?	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-2735	el agua potable (fem.)	drinking water	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-6541	el agua de riego (fem.)	irrigation water	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-3854	el pozo	well (for water)	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-6542	la vertiente	spring (of water) (Ecuador)	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-6543	el pozo séptico	septic tank	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-7078	¿Llega la señal del celular?	Is there phone signal?	A1::16._Wasser,_Strom_und_Weg::Wasser_und_Strom
+es-7079	¿Se puede llegar en la época de lluvia?	Can you get there in the rainy season?	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-6544	el camino de acceso	access road	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-6545	la vía asfaltada	paved road	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-6546	el camino lastrado	gravel road (Ecuador)	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-1877	el camino de tierra	dirt road	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-2253	el puente	bridge	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-3181	construir, construyo	to build	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-6551	¿Se puede construir aquí?	Can you build here?	A1::16._Wasser,_Strom_und_Weg::Hinkommen_und_bauen
+es-6552	¿Tiene escritura?	Does it have a deed?	A1::17._Papiere_und_Kauf::Die_Papiere
+es-7080	¿Puedo ver los papeles?	Can I see the papers?	A1::17._Papiere_und_Kauf::Die_Papiere
+es-4487	la escritura	deed (of a property)	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6553	¿La escritura está a su nombre?	Is the deed in your name?	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6555	el Registro de la Propiedad	land registry	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6556	el certificado de gravámenes	certificate of encumbrances, lien certificate	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6557	¿Hay deudas?	Are there any debts?	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6229	la hipoteca	mortgage	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6558	el heredero, la heredera	heir	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6559	los derechos y acciones	share in a jointly owned property (Ecuador)	A1::17._Papiere_und_Kauf::Die_Papiere nur_verstehen
+es-6560	el municipio	town hall, municipality	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6561	el uso de suelo	land use, zoning	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6562	el permiso de construcción	building permit	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6563	el topógrafo, la topógrafa	surveyor	A1::17._Papiere_und_Kauf::Die_Papiere
+es-6571	Necesito un abogado.	I need a lawyer.	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-7081	Necesito un traductor.	I need a translator.	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-7082	Primero quiero hablar con mi abogado.	First I want to talk to my lawyer.	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6564	la notaría	notary's office	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-4010	el contrato	contract	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6566	la promesa de compraventa	preliminary purchase agreement	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6572	Quiero leer el contrato primero.	I want to read the contract first.	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6573	Hoy no voy a firmar.	I'm not going to sign today.	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-2998	la firma	signature	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-2881	firmar	to sign	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6567	el anticipo	deposit, down payment	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-4095	la transferencia	bank transfer	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6568	al contado	in one payment (not in instalments)	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6569	a plazos	in instalments	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-6570	el impuesto predial	property tax	A1::17._Papiere_und_Kauf::Bevor_du_unterschreibst
+es-2608	la tierra	earth, soil, land	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-7083	¿Qué se puede sembrar aquí?	What can you grow here?	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-7084	¿Qué crece bien aquí?	What grows well here?	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6575	sembrar, siembro	to sow, to plant	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-3869	la semilla	seed	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-3865	la cosecha	harvest	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6581	cosechar	to harvest	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-5832	regar, riego	to water (plants)	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6578	el abono	fertilizer, manure	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6579	la maleza	weeds	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-3951	la plaga	pest, plague	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6574	fértil	fertile	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6582	la época seca	dry season	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6583	la época de lluvia	rainy season	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-3919	la sequía	drought	A1::18._Auf_der_Finca::Boden_und_Ernte
+es-6505	el árbol frutal	fruit tree	A1::18._Auf_der_Finca::Was_hier_wächst
+es-6490	la huerta	vegetable garden, orchard	A1::18._Auf_der_Finca::Was_hier_wächst
+es-2954	el cacao	cocoa, cacao	A1::18._Auf_der_Finca::Was_hier_wächst
+es-2940	el plátano verde	green plantain	A1::18._Auf_der_Finca::Was_hier_wächst
+es-2945	la yuca	cassava, yuca	A1::18._Auf_der_Finca::Was_hier_wächst
+es-1538	el maíz	corn, maize	A1::18._Auf_der_Finca::Was_hier_wächst
+es-6594	la caña de azúcar	sugar cane	A1::18._Auf_der_Finca::Was_hier_wächst
+es-1800	la vaca	cow	A1::18._Auf_der_Finca::Tiere
+es-1799	el caballo	horse	A1::18._Auf_der_Finca::Tiere
+es-2643	la gallina	hen	A1::18._Auf_der_Finca::Tiere
+es-6501	el gallo	rooster	A1::18._Auf_der_Finca::Tiere
+es-6588	el borrego	sheep (Ecuador)	A1::18._Auf_der_Finca::Tiere
+es-2640	la cabra	goat	A1::18._Auf_der_Finca::Tiere
+es-2642	el burro	donkey	A1::18._Auf_der_Finca::Tiere
+es-6586	el ganado	cattle, livestock	A1::18._Auf_der_Finca::Tiere
+es-6589	el potrero	pasture, paddock	A1::18._Auf_der_Finca::Tiere
+es-6590	el corral	pen (for animals), farmyard	A1::18._Auf_der_Finca::Tiere
+es-7085	la culebra	snake	A1::18._Auf_der_Finca::Tiere
+es-7086	¿El perro muerde?	Does the dog bite?	A1::18._Auf_der_Finca::Tiere
+es-3682	la herramienta	tool	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-3717	la pala	shovel, spade	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6595	el machete	machete	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6596	el azadón	hoe	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6599	el alambre de púas	barbed wire	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6600	la manguera	hose	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6601	la bomba de agua	water pump	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6602	el tanque de agua	water tank	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6604	las botas de caucho	rubber boots (Ecuador)	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-5056	la bodega	storeroom, shed	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-2295	el trabajador, la trabajadora	worker	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-7087	¿Cuánto cobra por día?	How much do you charge per day?	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6584	el jornal	day's wage	A1::18._Auf_der_Finca::Werkzeug_und_Hilfe
+es-6651	fui	I went, I was	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-6780	estuve	I was (somewhere, for a while)	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-7088	tuve	I had, I got	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-7089	hice	I did, I made	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-6803	dije	I said	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-6787	vi	I saw	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-7090	pude	I managed to, I could	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-7091	quise	I wanted to, I tried to	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-6680	compré	I bought	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-7092	llegué	I arrived	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-6855	me quedé	I stayed	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-7093	perdí	I lost, I missed (a bus)	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-7094	me olvidé	I forgot	A2::1._Erzählen,_was_passiert_ist::Ich_habe,_ich_war
+es-6613	fue	was, went	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-7095	hubo	there was, there were	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-6615	había	there was, there were (description, in the past)	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-6612	era	was, used to be	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-6614	estaba	was (where, how)	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-6617	dijo	he said, she said	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-6618	hizo	he did, she did	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-7096	se fue	he left, she left	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-6771	se murió	he died, she died	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-7097	me dijeron que …	I was told that …	A2::1._Erzählen,_was_passiert_ist::Er,_sie,_es
+es-2024	anoche	last night	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-2021	la semana pasada	last week	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-2023	el año pasado	last year	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-7098	hace dos días	two days ago	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-7099	hace mucho	a long time ago	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-7100	la primera vez	the first time	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-7101	la última vez	the last time	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-4881	al principio	at the beginning	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-4880	al final	in the end	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-3155	de repente	suddenly	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-6733	mientras tanto	meanwhile	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-5780	en ese momento	at that moment	A2::1._Erzählen,_was_passiert_ist::Wann_es_war
+es-2337	la historia	story, history	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-1947	contar, cuento	to tell, to count	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-7102	acordarse, me acuerdo	to remember	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-1941	olvidar	to forget	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-2857	acabar	to finish, to end	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-7103	acabo de llegar	I've just arrived	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-1779	la cara	face	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-7104	la gente dice que …	people say that …	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-7105	¿Y después qué pasó?	And what happened then?	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-7106	¡No me diga!	You don't say! (formal)	A2::1._Erzählen,_was_passiert_ist::Eine_Geschichte_erzählen
+es-7107	¿Qué va a hacer mañana?	What are you doing tomorrow? (formal)	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7108	¿Nos vemos a las ocho?	Shall we meet at eight?	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7109	¿Dónde nos encontramos?	Where shall we meet?	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7110	¿Quiere venir?	Do you want to come? (formal)	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7111	Me gustaría ir.	I'd like to go.	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7112	No puedo, lo siento.	I can't, sorry.	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7113	Tal vez otro día.	Maybe another day.	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7114	Voy a llegar tarde.	I'm going to be late.	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7115	Ya voy.	I'm coming., I'm on my way.	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7116	Te espero aquí.	I'll wait for you here. (informal)	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-2538	invitar	to invite	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-6892	acompañar	to go with, to keep company	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-6634	juntos, -as	together	A2::2._Pläne_und_Änderungen::Sich_verabreden
+es-7117	cambiar la reserva	to change the booking	A2::2._Pläne_und_Änderungen::Etwas_ändern
+es-2880	cancelar	to cancel	A2::2._Pläne_und_Änderungen::Etwas_ändern
+es-7118	Se canceló el vuelo.	The flight was cancelled.	A2::2._Pläne_und_Änderungen::Etwas_ändern nur_verstehen
+es-7119	Hay un retraso.	There is a delay.	A2::2._Pläne_und_Änderungen::Etwas_ändern nur_verstehen
+es-7120	¿Cuándo sale el próximo?	When does the next one leave?	A2::2._Pläne_und_Änderungen::Etwas_ändern
+es-7121	¿Me devuelven el dinero?	Will I get my money back?	A2::2._Pläne_und_Änderungen::Etwas_ändern
+es-2862	devolver, devuelvo	to give back, to return (something)	A2::2._Pläne_und_Änderungen::Etwas_ändern
+es-7122	quedarse un día más	to stay one more day	A2::2._Pläne_und_Änderungen::Etwas_ändern
+es-1365	enero	January	A2::2._Pläne_und_Änderungen::Monate
+es-1366	febrero	February	A2::2._Pläne_und_Änderungen::Monate
+es-1367	marzo	March	A2::2._Pläne_und_Änderungen::Monate
+es-1368	abril	April	A2::2._Pläne_und_Änderungen::Monate
+es-1369	mayo	May	A2::2._Pläne_und_Änderungen::Monate
+es-1370	junio	June	A2::2._Pläne_und_Änderungen::Monate
+es-1371	julio	July	A2::2._Pläne_und_Änderungen::Monate
+es-1372	agosto	August	A2::2._Pläne_und_Änderungen::Monate
+es-1373	septiembre	September	A2::2._Pläne_und_Änderungen::Monate
+es-1374	octubre	October	A2::2._Pläne_und_Änderungen::Monate
+es-1375	noviembre	November	A2::2._Pläne_und_Änderungen::Monate
+es-1376	diciembre	December	A2::2._Pläne_und_Änderungen::Monate
+es-1363	la fecha	date	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7123	¿Qué fecha es hoy?	What's the date today?	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7124	el cinco de marzo	the fifth of March	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7125	el próximo mes	next month	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7126	el feriado	public holiday	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-1333	pronto	soon	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7127	la madrugada	early morning, small hours	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-1337	el mediodía	noon	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7128	la medianoche	midnight	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-1413	a veces	sometimes	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7129	casi nunca	hardly ever	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-1359	todos los días	every day	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7130	cada dos horas	every two hours	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-2009	durante	during, for	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-2032	tardar	to take (time), to be late	A2::2._Pläne_und_Änderungen::Datum_und_Zeiten
+es-7131	Estoy viajando por Ecuador.	I'm travelling around Ecuador.	A2::3._Leute_kennenlernen::Über_dich
+es-7132	Es mi primera vez aquí.	It's my first time here.	A2::3._Leute_kennenlernen::Über_dich
+es-7133	Llegué hace una semana.	I arrived a week ago.	A2::3._Leute_kennenlernen::Über_dich
+es-7134	Me voy en abril.	I'm leaving in April.	A2::3._Leute_kennenlernen::Über_dich
+es-7135	Me gustaría vivir aquí.	I'd like to live here.	A2::3._Leute_kennenlernen::Über_dich
+es-7136	Trabajo en una oficina.	I work in an office.	A2::3._Leute_kennenlernen::Über_dich
+es-1234	alemán, alemana	German	A2::3._Leute_kennenlernen::Über_dich
+es-7137	extranjero, -a	foreign, foreigner	A2::3._Leute_kennenlernen::Über_dich
+es-1232	el idioma	language	A2::3._Leute_kennenlernen::Über_dich
+es-1166	la edad	age	A2::3._Leute_kennenlernen::Über_dich
+es-1377	el cumpleaños	birthday	A2::3._Leute_kennenlernen::Über_dich
+es-2457	nacer, nazco	to be born	A2::3._Leute_kennenlernen::Über_dich
+es-3180	crecer, crezco	to grow, to grow up	A2::3._Leute_kennenlernen::Über_dich
+es-7138	Nací en …	I was born in …	A2::3._Leute_kennenlernen::Über_dich
+es-7139	¿Usted es de aquí?	Are you from here? (formal)	A2::3._Leute_kennenlernen::Andere_fragen
+es-7140	¿Hace cuánto vive aquí?	How long have you lived here? (formal)	A2::3._Leute_kennenlernen::Andere_fragen
+es-7141	¿Cómo es la vida aquí?	What is life like here?	A2::3._Leute_kennenlernen::Andere_fragen
+es-7142	¿Qué hace en su tiempo libre?	What do you do in your free time? (formal)	A2::3._Leute_kennenlernen::Andere_fragen
+es-7143	¿Tiene hermanos?	Do you have brothers or sisters? (formal)	A2::3._Leute_kennenlernen::Andere_fragen
+es-7144	¿Le puedo hacer una pregunta?	May I ask you a question? (formal)	A2::3._Leute_kennenlernen::Andere_fragen
+es-7145	¿Qué lugar me recomienda?	Which place do you recommend?	A2::3._Leute_kennenlernen::Andere_fragen
+es-1765	la pregunta	question	A2::3._Leute_kennenlernen::Andere_fragen
+es-1766	la respuesta	answer	A2::3._Leute_kennenlernen::Andere_fragen
+es-2360	responder	to answer, to reply	A2::3._Leute_kennenlernen::Andere_fragen
+es-1129	el padre	father	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1128	la madre	mother	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-7146	los papás	parents, mum and dad	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1137	el abuelo, la abuela	grandfather, grandmother	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1140	el tío, la tía	uncle, aunt	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1142	el primo, la prima	cousin	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1143	el marido	husband	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1146	el novio, la novia	boyfriend, girlfriend	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-2441	la pareja	couple, partner	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1148	el bebé	baby	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1156	el chico, la chica	boy, girl, young person	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-7147	el muchacho, la muchacha	boy, girl	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-2978	el grupo	group	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-2443	casarse, me caso	to get married	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-5174	separado, -a	separated	A2::3._Leute_kennenlernen::Familie_und_Freunde
+es-1184	simpático, -a	nice, friendly	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-1185	amable	kind, friendly	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-2474	tranquilo, -a	calm, quiet	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-2503	serio, -a	serious	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-7148	gracioso, -a	funny	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-7149	divertido, -a	fun, funny	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-7150	tonto, -a	silly, stupid	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-7151	honesto, -a	honest	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-7152	confiable	reliable	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-1175	alto, -a	tall, high	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-1176	bajo, -a	short (not tall), low	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-1177	gordo, -a	fat	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-7153	flaco, -a	skinny	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-1173	joven	young	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-1986	mayor	older, elderly	A2::3._Leute_kennenlernen::Wie_jemand_ist
+es-7154	¿En qué trabaja?	What work do you do? (formal)	A2::3._Leute_kennenlernen::Arbeit
+es-2292	el jefe, la jefa	boss	A2::3._Leute_kennenlernen::Arbeit
+es-1159	el compañero, la compañera	colleague, classmate, companion	A2::3._Leute_kennenlernen::Arbeit
+es-2320	el negocio	business	A2::3._Leute_kennenlernen::Arbeit
+es-1747	el profesor, la profesora	teacher	A2::3._Leute_kennenlernen::Arbeit
+es-3862	el agricultor, la agricultora	farmer	A2::3._Leute_kennenlernen::Arbeit
+es-1944	ganar	to earn, to win	A2::3._Leute_kennenlernen::Arbeit
+es-1750	estudiar	to study, to learn	A2::3._Leute_kennenlernen::Arbeit
+es-2338	la universidad	university	A2::3._Leute_kennenlernen::Arbeit
+es-2161	el sueldo	salary, pay	A2::3._Leute_kennenlernen::Arbeit
+es-5311	Estoy de acuerdo.	I agree.	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-5312	No estoy de acuerdo.	I don't agree.	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-7155	Me parece bien.	That sounds good to me.	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-7156	Creo que sí.	I think so.	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-7157	Creo que no.	I don't think so.	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-7158	No estoy seguro. / No estoy segura.	I'm not sure.	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-5315	Puede ser.	Maybe., Could be.	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-1223	tal vez	maybe, perhaps	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-1981	seguramente	probably, surely	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-1980	probablemente	probably	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-3024	ojalá	hopefully, I wish	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-7159	exacto	exactly	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-5309	es verdad	it's true	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-6630	obvio	obviously, of course	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-5635	en serio	seriously	A2::4._Sagen,_was_du_denkst::Ja,_nein,_vielleicht
+es-5282	por qué no	why not	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-2532	la razón	reason	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-7160	la culpa	fault, guilt	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-4886	así que	so, therefore	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-3150	sin embargo	however	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-2012	sino	but rather, but	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-3119	según	according to	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-3126	incluso	even	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-7161	por lo menos	at least	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-2971	la diferencia	difference	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-2781	la manera	way, manner	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-7162	en todo caso	in any case	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-7163	el detalle	detail	A2::4._Sagen,_was_du_denkst::Warum_und_wie
+es-7164	genial	great, brilliant	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-2822	increíble	incredible, unbelievable	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-1658	perfecto, -a	perfect	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-2829	horrible	horrible, awful	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-2818	raro, -a	strange, rare	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-1657	diferente	different	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-2516	pobre	poor	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-1656	interesante	interesting	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-1188	aburrido, -a	boring, bored	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-7165	cómodo, -a	comfortable	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-2834	útil	useful	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-2835	necesario, -a	necessary	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-2838	imposible	impossible	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-4808	típico, -a	typical	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-5855	complicado, -a	complicated	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-7166	el mejor, la mejor	the best (one)	A2::4._Sagen,_was_du_denkst::Gut_und_schlecht
+es-7167	más barato que …	cheaper than …	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-7168	tan grande como …	as big as …	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-1497	preferir, prefiero	to prefer	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-7169	Prefiero este.	I prefer this one.	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-2859	elegir, elijo	to choose	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-1988	único, -a	unique, only	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-7170	cualquiera	any, anyone	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-7171	ninguno de los dos	neither of the two	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-7172	depende de …	it depends on …	A2::4._Sagen,_was_du_denkst::Vergleichen_und_auswählen
+es-1190	feliz	happy	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-2471	preocupado, -a	worried	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-2475	enojado, -a	angry	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-2473	nervioso, -a	nervous	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-2476	asustado, -a	scared, frightened	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7173	solo, -a	alone	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7174	Tengo sueño.	I'm sleepy.	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7175	Tengo prisa.	I'm in a hurry.	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7176	Extraño a mi familia.	I miss my family.	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7177	Me da miedo.	It scares me.	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7178	Me da pena.	I feel sorry., I'm embarrassed. (Ecuador)	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-6941	No tengo ganas.	I don't feel like it.	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-2489	llorar	to cry	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-5645	reírse, me río	to laugh	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7179	tener cuidado	to be careful	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-1200	el miedo	fear	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-1227	la suerte	luck	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7180	¡Buena suerte!	Good luck!	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7181	¡Qué susto!	What a fright!	A2::5._Wie_es_dir_geht::Gute_und_schlechte_Tage
+es-7182	Me cae bien.	I like him., I like her.	A2::5._Wie_es_dir_geht::Miteinander
+es-7183	confiar, confío	to trust	A2::5._Wie_es_dir_geht::Miteinander
+es-2872	ofrecer, ofrezco	to offer	A2::5._Wie_es_dir_geht::Miteinander
+es-2870	prestar	to lend	A2::5._Wie_es_dir_geht::Miteinander
+es-2907	regalar	to give (as a present)	A2::5._Wie_es_dir_geht::Miteinander
+es-1637	el regalo	present, gift	A2::5._Wie_es_dir_geht::Miteinander
+es-7184	compartir	to share	A2::5._Wie_es_dir_geht::Miteinander
+es-2542	presentar	to introduce (people), to present	A2::5._Wie_es_dir_geht::Miteinander
+es-7185	Le presento a …	This is …, Let me introduce … (formal)	A2::5._Wie_es_dir_geht::Miteinander
+es-2497	molestar	to bother, to annoy	A2::5._Wie_es_dir_geht::Miteinander
+es-7186	¿Le molesta si …?	Do you mind if …? (formal)	A2::5._Wie_es_dir_geht::Miteinander
+es-6936	mentir, miento	to lie (not tell the truth)	A2::5._Wie_es_dir_geht::Miteinander
+es-2550	la mentira	lie	A2::5._Wie_es_dir_geht::Miteinander
+es-3167	prometer	to promise	A2::5._Wie_es_dir_geht::Miteinander
+es-2858	cuidar	to look after, to take care of	A2::5._Wie_es_dir_geht::Miteinander
+es-7187	Se dañó.	It broke. (Ecuador)	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7188	dañado, -a	broken, damaged	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7189	¿Lo puede arreglar?	Can you fix it?	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-2854	arreglar	to repair, to fix	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7190	¿Cuánto cuesta arreglarlo?	How much does it cost to fix it?	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7191	¿Para cuándo está listo?	When will it be ready?	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7192	el técnico, la técnica	technician, repair person	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-2368	la batería	battery	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-2362	la pantalla	screen	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7193	Se me cayó al agua.	I dropped it in the water.	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7194	No prende.	It won't switch on.	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-2867	romper	to break	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7195	el repuesto	spare part	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7196	la pieza	piece, part	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-2119	probar, pruebo	to try, to taste	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-2383	funcionar	to work (function)	A2::6._Kaputt,_verloren,_vergessen::Etwas_geht_nicht
+es-7197	¿Ha visto mi mochila?	Have you seen my backpack? (formal)	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-7198	Dejé mi bolso en el bus.	I left my bag on the bus.	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-7199	¿Hay objetos perdidos?	Is there a lost property office?	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-3035	robar	to steal, to rob	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-4354	el ladrón, la ladrona	thief	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-1606	el bolso	bag, handbag	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-5225	la billetera	wallet	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-7200	bloquear la tarjeta	to block the card	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-7201	recuperar	to get back, to recover	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-7202	¿Dónde pongo la denuncia?	Where do I report it to the police?	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-7203	¿Me da una copia?	Can you give me a copy?	A2::6._Kaputt,_verloren,_vergessen::Verloren_und_gestohlen
+es-7204	Hay un error en la cuenta.	There is a mistake in the bill.	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7205	Yo no pedí esto.	I didn't order this.	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7206	Esto no es lo que quería.	This is not what I wanted.	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7207	¿Puedo hablar con el encargado?	Can I speak to the person in charge?	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7208	¿Me lo puede cambiar?	Can you exchange it for me?	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7209	Quiero devolver esto.	I want to return this.	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-2352	el error	mistake, error	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7210	el reclamo	complaint	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7211	No es justo.	It's not fair.	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7212	¿Cómo lo solucionamos?	How do we sort this out?	A2::6._Kaputt,_verloren,_vergessen::Sich_höflich_beschweren
+es-7213	¿Desde cuándo?	Since when?	A2::7._Länger_krank::Beim_Arzt nur_verstehen
+es-7214	Desde ayer.	Since yesterday.	A2::7._Länger_krank::Beim_Arzt
+es-7215	Me siento mejor.	I feel better.	A2::7._Länger_krank::Beim_Arzt
+es-7216	Me siento peor.	I feel worse.	A2::7._Länger_krank::Beim_Arzt
+es-7217	Estoy mareado. / Estoy mareada.	I feel dizzy., I feel sick.	A2::7._Länger_krank::Beim_Arzt
+es-7218	Estoy resfriado. / Estoy resfriada.	I have a cold.	A2::7._Länger_krank::Beim_Arzt
+es-7219	Tengo tos.	I have a cough.	A2::7._Länger_krank::Beim_Arzt
+es-7220	Me duele la garganta.	I have a sore throat.	A2::7._Länger_krank::Beim_Arzt
+es-7221	Me duele al respirar.	It hurts when I breathe.	A2::7._Länger_krank::Beim_Arzt
+es-7222	Me picó algo.	Something bit me., Something stung me.	A2::7._Länger_krank::Beim_Arzt
+es-7223	Me mordió un perro.	A dog bit me.	A2::7._Länger_krank::Beim_Arzt
+es-7224	Me corté.	I cut myself.	A2::7._Länger_krank::Beim_Arzt
+es-7225	Me caí.	I fell.	A2::7._Länger_krank::Beim_Arzt
+es-7226	Me torcí el tobillo.	I twisted my ankle.	A2::7._Länger_krank::Beim_Arzt
+es-7227	Está hinchado. / Está hinchada.	It's swollen.	A2::7._Länger_krank::Beim_Arzt
+es-7228	Respire hondo.	Take a deep breath.	A2::7._Länger_krank::Beim_Arzt nur_verstehen
+es-7229	Tengo que tomar esto todos los días.	I have to take this every day.	A2::7._Länger_krank::Beim_Arzt
+es-7230	¿Es grave?	Is it serious?	A2::7._Länger_krank::Beim_Arzt
+es-1793	el dolor	pain, ache	A2::7._Länger_krank::Beim_Arzt
+es-2247	la enfermedad	illness, disease	A2::7._Länger_krank::Beim_Arzt
+es-1771	el doctor, la doctora	doctor	A2::7._Länger_krank::Beim_Arzt
+es-2225	la clínica	clinic, private hospital	A2::7._Länger_krank::Beim_Arzt
+es-2465	la cita	appointment, date	A2::7._Länger_krank::Beim_Arzt
+es-7231	¿Tiene una cita?	Do you have an appointment?	A2::7._Länger_krank::Beim_Arzt nur_verstehen
+es-2240	la sangre	blood	A2::7._Länger_krank::Beim_Arzt
+es-7232	el examen de sangre	blood test	A2::7._Länger_krank::Beim_Arzt
+es-2220	la vacuna	vaccine, vaccination	A2::7._Länger_krank::Beim_Arzt
+es-2096	la receta	prescription, recipe	A2::7._Länger_krank::Medikamente
+es-2210	el antibiótico	antibiotic	A2::7._Länger_krank::Medikamente
+es-7233	el jarabe	cough syrup	A2::7._Länger_krank::Medikamente
+es-2102	la crema	cream	A2::7._Länger_krank::Medikamente
+es-2215	la curita	plaster, band-aid	A2::7._Länger_krank::Medikamente
+es-7234	la venda	bandage	A2::7._Länger_krank::Medikamente
+es-7235	el suero oral	rehydration drink (for diarrhoea)	A2::7._Länger_krank::Medikamente
+es-7236	¿Cada cuántas horas?	Every how many hours?	A2::7._Länger_krank::Medikamente
+es-7237	con el estómago vacío	on an empty stomach	A2::7._Länger_krank::Medikamente
+es-3839	el seguro	insurance	A2::7._Länger_krank::Medikamente
+es-7238	Necesito una factura para el seguro.	I need an invoice for the insurance.	A2::7._Länger_krank::Medikamente
+es-7239	la boca	mouth	A2::7._Länger_krank::Körper
+es-1781	la nariz	nose	A2::7._Länger_krank::Körper
+es-7240	la oreja	ear (outer)	A2::7._Länger_krank::Körper
+es-2242	el oído	ear, hearing	A2::7._Länger_krank::Körper
+es-2231	la garganta	throat	A2::7._Länger_krank::Körper
+es-2230	el cuello	neck	A2::7._Länger_krank::Körper
+es-2233	el pecho	chest, breast	A2::7._Länger_krank::Körper
+es-1786	el brazo	arm	A2::7._Länger_krank::Körper
+es-2234	el dedo	finger, toe	A2::7._Länger_krank::Körper
+es-2236	la rodilla	knee	A2::7._Länger_krank::Körper
+es-1792	el corazón	heart	A2::7._Länger_krank::Körper
+es-1785	el pelo	hair	A2::7._Länger_krank::Körper
+es-2239	la piel	skin, leather	A2::7._Länger_krank::Körper
+es-2238	el hueso	bone	A2::7._Länger_krank::Körper
+es-2249	respirar	to breathe	A2::7._Länger_krank::Körper
+es-5400	el cepillo de dientes	toothbrush	A2::7._Länger_krank::Körperpflege
+es-5401	la pasta de dientes	toothpaste	A2::7._Länger_krank::Körperpflege
+es-1923	el champú	shampoo	A2::7._Länger_krank::Körperpflege
+es-7241	la toalla sanitaria	sanitary pad	A2::7._Länger_krank::Körperpflege
+es-7242	el tampón	tampon	A2::7._Länger_krank::Körperpflege
+es-7243	el condón	condom	A2::7._Länger_krank::Körperpflege
+es-1400	bañarse, me baño	to have a shower, to have a bath	A2::7._Länger_krank::Körperpflege
+es-6333	cortarse el pelo	to get a haircut	A2::7._Länger_krank::Körperpflege
+es-7244	Quiero alquilar un carro.	I want to rent a car.	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7245	¿Cuánto cuesta por día?	How much is it per day?	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7246	¿El seguro está incluido?	Is the insurance included?	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-1868	la licencia de conducir	driving licence	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-2273	la moto	motorbike	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-1835	la bicicleta	bicycle	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7247	el freno	brake	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7248	la llanta	tyre	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7249	las luces	lights	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7250	el tanque lleno	full tank	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7251	Lleno, por favor.	Fill it up, please.	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7252	el parqueadero	car park (Ecuador)	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7253	¿Se puede parquear aquí?	Can you park here?	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7254	el peaje	toll	A2::8._Länger_unterwegs::Auto_oder_Motorrad_mieten
+es-7255	Se dañó el carro.	The car broke down.	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7256	Se pinchó una llanta.	I have a flat tyre.	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-3820	el mecánico, la mecánica	mechanic	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7257	el taller	workshop, garage	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7258	empujar	to push	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7259	¿Me puede llevar?	Can you give me a lift?	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7260	Necesito una grúa.	I need a tow truck.	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7261	el derrumbe	landslide	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7262	Sus papeles, por favor.	Your papers, please.	A2::8._Länger_unterwegs::Etwas_geht_schief nur_verstehen
+es-7263	la multa	fine	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7264	el desvío	detour, diversion	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-7265	¿Cuándo abren la vía?	When will the road open again?	A2::8._Länger_unterwegs::Etwas_geht_schief
+es-1885	el semáforo	traffic light	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-7266	el cruce	crossing, junction	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-7267	la curva	curve, bend	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-7268	doblar	to turn, to fold	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1888	Doble a la izquierda.	Turn left.	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden nur_verstehen
+es-1933	seguir, sigo	to follow, to continue	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-2286	cruzar	to cross	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-7269	regresar	to return, to go back	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1959	parar	to stop	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-2251	la carretera	road, highway	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-2271	el camión	truck, lorry	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-2269	el tráfico	traffic	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1222	despacio	slowly	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1653	rápido, -a	fast, quick	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-2290	el kilómetro	kilometre	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1738	el norte	north	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1739	el sur	south	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1740	el este	east	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1741	el oeste	west	A2::8._Länger_unterwegs::Fahren_und_den_Weg_finden
+es-1872	el barco	boat, ship	A2::8._Länger_unterwegs::Lange_Fahrten
+es-1874	la lancha	motorboat	A2::8._Länger_unterwegs::Lange_Fahrten
+es-2262	el puerto	port, harbour	A2::8._Länger_unterwegs::Lange_Fahrten
+es-7270	el chaleco salvavidas	life jacket	A2::8._Länger_unterwegs::Lange_Fahrten
+es-1847	el asiento	seat	A2::8._Länger_unterwegs::Lange_Fahrten
+es-1568	la ventana	window	A2::8._Länger_unterwegs::Lange_Fahrten
+es-7271	directo, -a	direct	A2::8._Länger_unterwegs::Lange_Fahrten
+es-7272	¿Hay que cambiar de bus?	Do you have to change buses?	A2::8._Länger_unterwegs::Lange_Fahrten
+es-7273	¿Paramos para comer?	Do we stop to eat?	A2::8._Länger_unterwegs::Lange_Fahrten
+es-7274	¿Cuánto falta?	How much longer?	A2::8._Länger_unterwegs::Lange_Fahrten
+es-7275	Me mareo en el bus.	I get sick on the bus.	A2::8._Länger_unterwegs::Lange_Fahrten
+es-1282	la llegada	arrival	A2::8._Länger_unterwegs::Lange_Fahrten
+es-1850	el horario	timetable, opening hours	A2::8._Länger_unterwegs::Lange_Fahrten
+es-1304	viajar	to travel	A2::8._Länger_unterwegs::Lange_Fahrten
+es-6652	recoger, recojo	to pick up, to collect	A2::8._Länger_unterwegs::Lange_Fahrten
+es-7276	¿Cuánto cuesta por mes?	How much is it per month?	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7277	el arriendo	rent (Ecuador)	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7278	se arrienda	to let, for rent	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7279	arrendar, arriendo	to rent	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-3810	la garantía	deposit, guarantee	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7280	¿Qué está incluido?	What is included?	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-2066	el departamento	flat, apartment, department	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7281	el cuarto	room, quarter	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7282	amoblado, -a	furnished	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7283	los servicios básicos	utilities (water, electricity)	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7284	el cilindro de gas	gas bottle	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7285	el dueño de casa	landlord	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-2089	mudarse, me mudo	to move house	A2::9._Länger_an_einem_Ort::Monatsweise_mieten
+es-7286	¿Dónde puedo lavar ropa?	Where can I wash clothes?	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-1561	la cocina	kitchen, cooker, cooking	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-1472	el cuchillo	knife	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-1473	el tenedor	fork	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-1469	el vaso	glass (to drink from)	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-2084	la basura	rubbish, garbage	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-7287	¿Dónde boto la basura?	Where do I put the rubbish?	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-1909	la sábana	sheet (bed)	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-2068	el techo	roof, ceiling	A2::9._Länger_an_einem_Ort::Kleine_Dinge_im_Alltag
+es-7288	¿Qué lleva este plato?	What is in this dish?	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7289	¿Viene con arroz?	Does it come with rice?	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7290	bien cocido, -a	well done, well cooked	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7291	asado, -a	grilled, roasted	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-5998	frito, -a	fried	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-5997	a la plancha	grilled (on a hot plate)	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7292	sin sal	without salt	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7293	sin azúcar	without sugar	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7294	un poco más de …	a little more …	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7295	Está frío. / Está fría.	It's cold.	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7296	Está salado. / Está salada.	It's salty.	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-2113	dulce	sweet	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-2114	salado, -a	salty, savoury	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7297	fresco, -a	fresh, cool	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7298	Estuvo muy rico.	It was delicious.	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7299	Estoy lleno. / Estoy llena.	I'm full.	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7300	¿Nos puede cobrar?	Can we pay, please?	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-7301	¿Pagan juntos o separado?	Are you paying together or separately?	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen nur_verstehen
+es-1466	la cena	dinner, supper	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-1405	desayunar	to have breakfast	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-1406	almorzar, almuerzo	to have lunch	A2::10._Essen_wie_die_Leute_dort::Genauer_bestellen
+es-5439	la carne de res	beef	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-2244	la costilla	rib	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-5443	el atún	tuna	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-7302	los mariscos	seafood, shellfish	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-7303	la menestra	bean or lentil stew (Ecuador)	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-1550	la lenteja	lentil	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-7304	el seco de pollo	chicken stew (Ecuador)	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-7305	el hornado	roast pork (Ecuador)	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-7306	la fritada	fried pork (Ecuador)	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-7307	el caldo	broth, clear soup	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-2097	la salsa	sauce	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-1435	el aceite	oil	A2::10._Essen_wie_die_Leute_dort::Fleisch,_Fisch_und_mehr
+es-1448	la verdura	vegetables	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-1449	el tomate	tomato	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-1450	la cebolla	onion	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-3612	el ajo	garlic	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-1451	la zanahoria	carrot	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-7308	el maduro	ripe plantain	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-2419	la frutilla	strawberry	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-7309	la sandía	watermelon	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-7310	el maracuyá	passion fruit	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-7311	el tomate de árbol	tree tomato (fruit for juice)	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-1514	el postre	dessert	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-1439	el helado	ice cream	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-2106	la torta	cake	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-1455	la bebida	drink	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-2659	la cola	soft drink (Ecuador), queue	A2::10._Essen_wie_die_Leute_dort::Obst,_Gemüse,_Süßes
+es-7312	¿Qué va a tomar?	What would you like to drink?	A2::10._Essen_wie_die_Leute_dort::Ausgehen nur_verstehen
+es-7313	una más	one more	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-7314	Yo invito.	It's on me.	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-7315	¿Bailamos?	Shall we dance?	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-1834	la fiesta	party, public holiday	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-1819	bailar	to dance	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-1826	la canción	song	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-7316	borracho, -a	drunk	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-2704	fumar	to smoke	A2::10._Essen_wie_die_Leute_dort::Ausgehen
+es-7317	la ropa usada	second-hand clothes	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-1589	la camisa	shirt	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-7318	la camiseta	T-shirt	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-1591	el pantalón	trousers, pants	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-1593	el vestido	dress	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-7319	el saco	jumper, sweater (Ecuador)	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-1600	el sombrero	hat	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-7320	el poncho de agua	rain poncho	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-5476	las medias	socks, tights	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-7321	Me queda bien.	It fits me.	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-3090	Me queda grande.	It's too big for me.	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-7322	¿Tiene una talla más grande?	Do you have a bigger size?	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-7323	¿Lo tiene en otro color?	Do you have it in another colour?	A2::11._Mehr_als_Essen_kaufen::Kleidung
+es-7324	la artesanía	handicrafts	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-7325	hecho a mano	handmade	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-7326	la hamaca	hammock	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-2216	el algodón	cotton	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-3106	el cuero	leather	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-2612	la madera	wood	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-2796	el oro	gold	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-7327	¿De qué está hecho?	What is it made of?	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-7328	¿Me lo puede envolver?	Can you wrap it for me?	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-7329	¿Me lo deja en diez?	Will you let me have it for ten?	A2::11._Mehr_als_Essen_kaufen::Geschenke_und_Handwerk
+es-1642	largo, -a	long	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-1643	corto, -a	short (not long)	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-5391	ancho, -a	wide, broad	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-2806	pesado, -a	heavy, annoying (person)	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-2504	fuerte	strong	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-2805	duro, -a	hard, tough	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-3765	suave	soft, gentle, mild	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-2627	seco, -a	dry	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-2626	mojado, -a	wet	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-1650	vacío, -a	empty	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-2628	oscuro, -a	dark	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-1621	claro, -a	light (colour), clear	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-1617	gris	grey	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-7330	color café	brown	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-5197	anaranjado, -a	orange (colour)	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-7331	morado, -a	purple	A2::11._Mehr_als_Essen_kaufen::Formen,_Größen,_Farben
+es-7332	el turno	turn, number (in a queue)	A2::12._Ämter_und_Papierkram::In_der_Schlange
+es-7333	¿Quién es el último de la fila?	Who is last in the queue?	A2::12._Ämter_und_Papierkram::In_der_Schlange
+es-7334	Siguiente, por favor.	Next, please.	A2::12._Ämter_und_Papierkram::In_der_Schlange nur_verstehen
+es-6387	la ventanilla	counter, window (office)	A2::12._Ämter_und_Papierkram::In_der_Schlange
+es-7335	Vuelva mañana.	Come back tomorrow.	A2::12._Ämter_und_Papierkram::In_der_Schlange nur_verstehen
+es-7336	¿A qué hora atienden?	What are your opening hours?	A2::12._Ämter_und_Papierkram::In_der_Schlange
+es-7337	Está cerrado por feriado.	It's closed for the holiday.	A2::12._Ämter_und_Papierkram::In_der_Schlange nur_verstehen
+es-7338	el trámite	official procedure, paperwork	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7339	el formulario	form	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-2868	llenar	to fill, to fill in	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7340	la copia	copy	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7341	la cédula	ID card (Ecuador)	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-1295	la fecha de nacimiento	date of birth	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-5173	el estado civil	marital status	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere nur_verstehen
+es-7342	¿Qué documentos necesito?	Which documents do I need?	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7343	¿Qué falta?	What is missing?	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7344	¿Cuánto tiempo demora el trámite?	How long does the procedure take?	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7345	¿Me lo puede explicar otra vez?	Can you explain it to me again?	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7346	¿Dónde tengo que firmar?	Where do I have to sign?	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7347	el permiso	permission, permit	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-1291	la visa	visa	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7348	Quiero extender mi estadía.	I want to extend my stay.	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7349	la estadía	stay	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7350	el sello	stamp (rubber), seal	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-3188	entregar	to hand over, to deliver	A2::12._Ämter_und_Papierkram::Formulare_und_Papiere
+es-7351	Mi tarjeta no funciona.	My card doesn't work.	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-7352	El cajero se tragó mi tarjeta.	The cash machine swallowed my card.	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-6289	abrir una cuenta	to open an account	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-1509	la cuenta	bill, account	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-1946	recibir	to receive, to get	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-7353	la comisión	fee, commission	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-2158	gastar	to spend	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-7354	ahorrar	to save (money, time)	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-4089	cobrar	to charge, to get paid	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-7355	¿Cuánto le debo?	How much do I owe you?	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-3003	la mitad	half	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-7356	el resto	rest, remainder	A2::12._Ämter_und_Papierkram::Bank_und_Geld
+es-6637	veinticinco	twenty-five (21 to 29 are one word)	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7357	treinta y cinco	thirty-five (from 31 on with “y”)	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-5148	trescientos, -as	three hundred	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7358	cuatrocientos, -as	four hundred	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7359	seiscientos, -as	six hundred	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7360	setecientos, -as	seven hundred	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7361	ochocientos, -as	eight hundred	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7362	novecientos, -as	nine hundred	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7363	dos mil	two thousand	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7364	cien mil	a hundred thousand	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7365	un millón	a million	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-1321	tercero, -a	third	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-5151	cuarto, -a	fourth	A2::12._Ämter_und_Papierkram::Größere_Zahlen
+es-7366	¿Cómo va a estar el clima mañana?	What will the weather be like tomorrow?	A2::13._Draußen_und_Tiere::Wetter
+es-7367	Está nublado.	It's cloudy.	A2::13._Draußen_und_Tiere::Wetter
+es-7368	Está lloviendo.	It's raining.	A2::13._Draußen_und_Tiere::Wetter
+es-2618	la tormenta	storm	A2::13._Draußen_und_Tiere::Wetter
+es-7369	la neblina	fog, mist	A2::13._Draußen_und_Tiere::Wetter
+es-2629	el aire	air	A2::13._Draußen_und_Tiere::Wetter
+es-7370	la sombra	shade, shadow	A2::13._Draußen_und_Tiere::Wetter
+es-7371	el barro	mud, clay	A2::13._Draußen_und_Tiere::Wetter
+es-1393	el verano	summer, dry season (Ecuador)	A2::13._Draußen_und_Tiere::Wetter
+es-1395	el invierno	winter, rainy season (Ecuador)	A2::13._Draußen_und_Tiere::Wetter
+es-3769	húmedo, -a	damp, humid	A2::13._Draußen_und_Tiere::Wetter
+es-7372	el sendero	path, trail	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7373	¿Cuánto dura la caminata?	How long is the hike?	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7374	¿Es difícil el camino?	Is the path difficult?	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7375	¿Necesito un guía?	Do I need a guide?	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7376	la cascada	waterfall	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2602	la isla	island	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7377	el parque nacional	national park	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2603	la costa	coast	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7378	la sierra	mountain range, highlands	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7379	el Oriente	the Amazon region (Ecuador)	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2613	el cielo	sky	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2614	la estrella	star	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-1810	la luna	moon	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2609	la piedra	stone	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2606	la arena	sand	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2605	la ola	wave (sea)	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7380	¿Se puede nadar aquí?	Can you swim here?	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-1823	nadar	to swim	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7381	acampar	to camp	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-2727	la carpa	tent	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7382	la leña	firewood	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-7383	el fuego	fire	A2::13._Draußen_und_Tiere::Wandern_und_Ausflüge
+es-1798	el gato	cat	A2::13._Draußen_und_Tiere::Tiere
+es-1801	el pájaro	bird	A2::13._Draußen_und_Tiere::Tiere
+es-7384	la ballena	whale	A2::13._Draußen_und_Tiere::Tiere
+es-7385	la tortuga	turtle, tortoise	A2::13._Draußen_und_Tiere::Tiere
+es-2646	el mono	monkey	A2::13._Draußen_und_Tiere::Tiere
+es-2647	la serpiente	snake	A2::13._Draußen_und_Tiere::Tiere
+es-7386	¿Es venenosa?	Is it poisonous?	A2::13._Draußen_und_Tiere::Tiere
+es-2653	la araña	spider	A2::13._Draußen_und_Tiere::Tiere
+es-7387	la hormiga	ant	A2::13._Draußen_und_Tiere::Tiere
+es-7388	la garrapata	tick	A2::13._Draußen_und_Tiere::Tiere
+es-1707	la plaza	square (in a town)	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-1711	la iglesia	church	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-2255	el barrio	neighbourhood, district	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-2065	el edificio	building	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-4505	la obra	building site, work (of art)	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-7389	el recuerdo	memory, souvenir	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-7390	la feria	fair, market	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-7391	el desfile	parade	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-1833	el fútbol	football, soccer	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-2710	el partido	match, game	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-1821	jugar, juego	to play	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-7392	pescar	to fish	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-2701	pasear	to go for a walk, to stroll	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-7393	¿Cuánto cuesta la entrada?	How much is the ticket?	A2::13._Draußen_und_Tiere::Orte_und_Sehenswertes
+es-1816	oír, oigo	to hear	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-1487	traer, traigo	to bring	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-2350	explicar	to explain	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-7394	avisar	to let know, to warn	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-2359	contestar	to answer	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-1937	conseguir, consigo	to get, to achieve	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-1939	intentar	to try, to attempt	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-7395	lograr	to achieve, to manage	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-3168	permitir	to allow	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-1940	recordar, recuerdo	to remember, to remind	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-7396	imaginarse, me imagino	to imagine	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-3162	suponer, supongo	to suppose, to assume	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-2893	faltar	to be missing, to be left to do	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-2891	importar	to matter, to import	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-2892	interesar	to interest	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-4056	aprovechar	to make the most of	A2::14._Wörter_für_jedes_Gespräch::Verben_I
+es-1958	meter	to put in	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-7397	quitar	to take away, to remove	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-2093	cortar	to cut	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-3213	pegar	to stick, to hit	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-3989	agarrar	to grab, to hold	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-2866	tirar	to throw, to pull	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1397	levantarse, me levanto	to get up	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1408	acostarse, me acuesto	to go to bed, to lie down	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1496	sentarse, me siento	to sit down	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1822	correr	to run	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1953	caer, caigo	to fall	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1820	tocar	to touch, to play (an instrument)	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-7398	Me toca a mí.	It's my turn.	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1957	mover, muevo	to move	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-2863	guardar	to keep, to put away	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1494	limpiar	to clean	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-7399	mostrar, muestro	to show	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-2345	enseñar	to teach, to show	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-2458	morir, muero	to die	A2::14._Wörter_für_jedes_Gespräch::Verben_II
+es-1759	la palabra	word	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-1768	la idea	idea	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-1746	la clase	class, lesson, kind	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-2780	la forma	shape, form, way	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-1811	el mundo	world	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-2979	el tema	topic, subject	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-3285	la pena	pity, sorrow, embarrassment	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-2785	el punto	dot, point	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-2003	el lado	side	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-3001	la zona	area, zone	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-1587	la caja	box, cash desk	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-2152	la bolsa	bag	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-6696	el aviso	notice, ad	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-2678	la noticia	news item, piece of news	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-1744	la escuela	school	A2::14._Wörter_für_jedes_Gespräch::Dinge_und_Ideen
+es-2001	encima	on top, above	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-2000	debajo	underneath, below	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-1994	atrás	behind, back	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-1993	adelante	ahead, in front	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-5379	enfrente	opposite, across	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-7400	dentro de una hora	in an hour	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-6611	hacia	towards	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-2008	contra	against	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-1064	tuyo, -a	yours	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-2017	suyo, -a	his, hers, yours, theirs	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-2016	aquel, aquella	that (over there)	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-1974	varios, -as	several	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-1971	suficiente	enough	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-3239	un montón	loads, tons	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-3308	harto, -a	a lot of, fed up	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-3358	capaz	maybe, capable	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-7401	apenas	hardly, barely	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-7402	más bien	rather	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-3158	sobre todo	above all	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-7403	de nuevo	again	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-3146	recién	just now	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-5788	ya no	not any more	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-5370	todavía no	not yet	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-1968	aún	still, yet	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-6609	cualquier	any	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-2014	e	and (before i-)	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-2015	u	or (before o-)	A2::14._Wörter_für_jedes_Gespräch::Kleine_Wörter
+es-7404	ya mismo	in a moment (can take a while)	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-6730	ahorita	right now, in a moment	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7405	¿Qué más?	How's it going?	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7406	No sea malito.	Please, be so kind.	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7407	veci	neighbour (said to shopkeepers and customers)	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7408	mijo, mija	dear, my child (friendly)	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7409	Dios le pague.	Thank you very much. (literally: may God repay you)	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7410	¡Achachay!	Brr, it's cold! (highlands)	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7411	¡Arrarray!	Ouch, that's hot! (highlands)	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7412	de ley	for sure	A2::15._Das_hörst_du_in_Ecuador::Alltagssprüche nur_verstehen
+es-7413	bacán	cool, great	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7414	chévere	cool, nice	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7415	chuta	oh no, damn (mild)	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7416	el pana	mate, friend	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7417	el ñaño, la ñaña	brother, sister	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7418	el guagua, la guagua	baby, small child (highlands)	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7419	la farra	party, night out	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7420	chiro, -a	broke (without money)	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7421	el chuchaqui	hangover	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7422	el gringo, la gringa	foreigner (mostly from the US or Europe)	A2::15._Das_hörst_du_in_Ecuador::Slang_zum_Verstehen nur_verstehen
+es-7423	¿Quién vivía aquí antes?	Who lived here before?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7424	¿Hace cuánto está en venta?	How long has it been for sale?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7425	¿Qué hay en los alrededores?	What is there in the surrounding area?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7426	¿Hay problemas con los vecinos?	Are there problems with the neighbours?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7427	¿Hay problemas con los linderos?	Are there problems with the boundaries?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7428	¿Alguien más usa este camino?	Does anyone else use this road?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7429	¿Pasa el bus por aquí?	Does the bus come by here?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7430	¿Cuánto se demora hasta el pueblo?	How long does it take to the village?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7431	¿Qué tan segura es la zona?	How safe is the area?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7432	¿Cómo es la tierra aquí?	What is the soil like here?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7433	¿Me manda la ubicación?	Can you send me the location?	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7434	la ubicación	location	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-2250	la vista	view, sight	A2::16._Ein_Grundstück_besichtigen::Fragen_vor_Ort
+es-7435	¿De quién es el agua?	Who does the water belong to?	A2::16._Ein_Grundstück_besichtigen::Wasser
+es-7436	¿El agua es de pozo o de la red?	Is the water from a well or from the mains?	A2::16._Ein_Grundstück_besichtigen::Wasser
+es-7437	¿Cuántas horas al día hay agua?	How many hours a day is there water?	A2::16._Ein_Grundstück_besichtigen::Wasser
+es-7438	la junta de agua	local water association (Ecuador)	A2::16._Ein_Grundstück_besichtigen::Wasser
+es-7439	el derecho de agua	water right	A2::16._Ein_Grundstück_besichtigen::Wasser
+es-7440	la tubería	pipes	A2::16._Ein_Grundstück_besichtigen::Wasser
+es-7441	el medidor	meter (water, electricity)	A2::16._Ein_Grundstück_besichtigen::Wasser
+es-7442	la arcilla	clay	A2::16._Ein_Grundstück_besichtigen::Land_und_Boden
+es-7443	inundarse, se inunda	to flood	A2::16._Ein_Grundstück_besichtigen::Land_und_Boden
+es-7444	el riesgo	risk	A2::16._Ein_Grundstück_besichtigen::Land_und_Boden
+es-7445	la altura	height, altitude	A2::16._Ein_Grundstück_besichtigen::Land_und_Boden
+es-7446	¿A qué altura estamos?	What altitude are we at?	A2::16._Ein_Grundstück_besichtigen::Land_und_Boden
+es-7447	la ladera	hillside	A2::16._Ein_Grundstück_besichtigen::Land_und_Boden
+es-7448	¿La casa está en buen estado?	Is the house in good condition?	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7449	¿Cuántos años tiene la casa?	How old is the house?	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7450	el ladrillo	brick	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7451	el cemento	cement	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7452	el zinc	corrugated metal (roof)	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7453	la gotera	leak (in the roof)	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7454	el albañil, la albañil	bricklayer, builder	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7455	¿Cuánto costaría construir?	How much would it cost to build?	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7456	el baño seco	dry toilet	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7457	el panel solar	solar panel	A2::16._Ein_Grundstück_besichtigen::Das_Haus_darauf
+es-7458	Le ofrezco …	I'll offer you …	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7459	Es mi última oferta.	That's my final offer.	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7460	¿Me puede bajar el precio?	Can you lower the price?	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7461	Es más de lo que puedo pagar.	That's more than I can pay.	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7462	¿Qué incluye el precio?	What does the price include?	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7463	¿Los animales están incluidos?	Are the animals included?	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7464	¿Cuánto hay que dar de entrada?	How much is the down payment?	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7465	¿Se puede pagar en partes?	Can I pay in parts?	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-2155	la oferta	offer	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7466	negociar	to negotiate	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7467	Necesito tiempo para pensarlo.	I need time to think about it.	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7468	No quiero apurarme.	I don't want to rush.	A2::17._Sich_über_den_Kauf_einigen::Ein_Angebot_machen
+es-7469	¿Quién paga los gastos?	Who pays the costs?	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7470	¿Están de acuerdo todos los dueños?	Do all the owners agree?	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7471	¿Están todos los herederos?	Are all the heirs here?	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7472	¿Qué dice aquí?	What does it say here?	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7473	¿Qué significa esta palabra?	What does this word mean?	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7474	Quiero una copia de todo.	I want a copy of everything.	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7475	¿Cuándo queda a mi nombre?	When will it be in my name?	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7476	¿Está inscrito en el registro?	Is it registered?	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7477	¿Puede revisar los papeles?	Can you check the papers? (formal)	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-2882	revisar	to check, to look through	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-4085	el comprador, la compradora	buyer	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-2165	el vendedor, la vendedora	seller, salesperson	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7478	el testigo, la testigo	witness	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7479	el poder	power of attorney, power	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-3759	el plano	plan (of a plot), floor plan	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-4617	la medida	measurement, measure	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7480	los gastos	costs, expenses	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7481	No firmo sin mi abogado.	I won't sign without my lawyer.	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7482	No pago nada antes de ver los papeles.	I won't pay anything before I see the papers.	A2::17._Sich_über_den_Kauf_einigen::Beim_Anwalt_und_beim_Notar
+es-7483	¿Cuándo se siembra?	When do you plant?	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7484	¿Cuándo se cosecha?	When do you harvest?	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7485	¿Cada cuánto hay que regar?	How often do you have to water?	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7486	¿Cuánto produce por hectárea?	How much does it produce per hectare?	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7487	¿A cómo se vende en el mercado?	What price does it sell for at the market?	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-3864	el cultivo	crop, farming	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-3870	la raíz	root	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-3871	la rama	branch	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7488	el fruto	fruit (result)	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7489	maduro, -a	ripe, mature	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7490	el quintal	quintal, 100 pounds	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-7491	el veneno	poison	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-6580	podar	to prune	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-6605	el invernadero	greenhouse	A2::18._Auf_der_Finca_arbeiten::Pflanzen_und_ernten
+es-6592	dar de comer	to feed (animals)	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-6593	ordeñar	to milk	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-3624	el ternero, la ternera	calf	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-2641	el toro	bull	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-2644	el pato	duck	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-7492	la abeja	bee	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-7493	la miel	honey	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-6413	el veterinario, la veterinaria	vet	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-7494	La vaca está enferma.	The cow is ill.	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-4561	montar a caballo	to ride a horse	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-7495	la trucha	trout	A2::18._Auf_der_Finca_arbeiten::Tiere
+es-7496	¿Conoce a alguien que pueda ayudar?	Do you know anyone who can help? (formal)	A2::18._Auf_der_Finca_arbeiten::Helfer_anstellen
+es-7497	¿Puede venir el lunes?	Can you come on Monday? (formal)	A2::18._Auf_der_Finca_arbeiten::Helfer_anstellen
+es-7498	¿A qué hora empezamos?	What time do we start?	A2::18._Auf_der_Finca_arbeiten::Helfer_anstellen
+es-7499	Le pago al final del día.	I'll pay you at the end of the day.	A2::18._Auf_der_Finca_arbeiten::Helfer_anstellen
+es-7500	¿Qué necesitamos?	What do we need?	A2::18._Auf_der_Finca_arbeiten::Helfer_anstellen
+es-7501	¿Me enseña cómo se hace?	Can you show me how it's done?	A2::18._Auf_der_Finca_arbeiten::Helfer_anstellen
+es-6585	la minga	community work day (Ecuador)	A2::18._Auf_der_Finca_arbeiten::Helfer_anstellen
+es-3683	el martillo	hammer	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-3684	el clavo	nail (for wood)	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-6598	el alambre	wire	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7502	la cuerda	rope, string	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-6597	la carretilla	wheelbarrow	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7503	el hacha (fem.)	axe	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7504	el serrucho	handsaw	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7505	la motosierra	chainsaw	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7506	el balde	bucket	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7507	los guantes	gloves	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7508	la cerca eléctrica	electric fence	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7509	el hueco	hole, pothole	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7510	cavar	to dig	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7511	cortar el pasto	to cut the grass	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen
+es-7512	cargar	to load, to charge	A2::18._Auf_der_Finca_arbeiten::Werkzeug_und_Reparaturen

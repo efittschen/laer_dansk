@@ -1,0 +1,15 @@
+These files hold the spoken words and conversations as MP3s. For the words there
+is one file per voice and speed ("slow" = half speed); the app downloads only the
+voice picked in the settings. The conversations are one file, downloaded when the
+first one is opened (see LANG.voices, LANG.talks and loadPack in index.html).
+
+The speech is computer generated with Microsoft Azure Speech:
+  andrea-*, luis-*   all words of book A1 and some of A2: es-EC-AndreaNeural and es-EC-LuisNeural (Ecuador)
+  talks-*            the lines of talks.txt with the voices named there, normal speed;
+                     "Slow" plays the same recording more slowly
+
+Words that are not recorded (most of A2) are read by the voice of the device.
+The word "y" is recorded as "i", because the voices read it as the name of the letter.
+
+File format: 4 bytes length (little endian), JSON {text:[start,length]}, MP3s.
+The keys in talks-* are "voice|line".
