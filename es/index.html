@@ -15,6 +15,11 @@ const LANG={
   name:'Spanisch', /* auch für „Auf Spanisch …“ */
   code:'es',region:['es-CL','es-EC','es-CO','es-PE','es-MX','es-US','es-419','es-AR'], /* für die Stimme des Geräts, nach Vorliebe: südamerikanisch vor Spanien */
   from:{name:'Englisch',adj:'Englische',code:'en',lead:['the','a','an','to'],typed:[],each:true, /* die Übersetzungen sind englisch */
+    nums:['zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty','thirty forty fifty sixty seventy eighty ninety'],
+    same:[[/\b(two|three|four|five|six|seven|eight|nine) hundred\b/g,(m,n)=>'two three four five six seven eight nine'.split(' ').indexOf(n)+2+'00'],[/\b(?:one )?hundred\b/g,'100'],[/\b(?:one )?thousand\b/g,'1000'],[/\btwenty ?one\b/g,'21'],
+      [/\bcan ?t\b|\bcannot\b/g,'can not'],[/\bwon ?t\b/g,'will not'],[/\b(do|does|did|is|are|was|have|has|could|should|would)n ?t\b/g,'$1 not'],[/\bi ?m\b/g,'i am'],[/\b(you|we|they) ?re\b/g,'$1 are'],[/\b(it|that|what|there|where|he|she|who|how) s\b|\b(that|what|there)s\b/g,'$1$2 is'],
+      [/\b(i|you|we|they) ve\b/g,'$1 have'],[/\b(i|you|he|she|it|we|they) ll\b/g,'$1 will'],[/\b(i|you|he|she|we|they) d\b/g,'$1 would'],[/\blet ?s\b/g,'let us'],[/\bo ?clock\b/g,''],[/\bo ?k\b/g,'okay']],
+    ends:'s es d ed ing er n y t',loose:'the a an to of in on at for from with and is it',
     flag:'<clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g transform="scale(.6167 .9334)"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path stroke="#c8102e" stroke-width="4" clip-path="url(#ukc)" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></g>'}, /* britische Flagge, im Eingabefeld */
   ui:['en','de'], /* Sprachen der Oberfläche, wählbar in den Einstellungen. Die erste ist voreingestellt */
   /* Speicherorte und Kennungen: in jeder Sprach-App anders, sonst überschreiben sie sich gegenseitig den Fortschritt. Später nie ändern. */
@@ -25,6 +30,8 @@ const LANG={
   small:{el:'m',un:'m',los:'m',unos:'m',la:'f',una:'f',las:'f',unas:'f'}, /* Wörtchen davor, die man weglassen darf. Mit Geschlecht gilt ein falscher Artikel als kleiner Fehler */
   accents:/[\u0301\u0308]/g, /* Akzente, die man vergessen darf (zählt als Tippfehler): á é í ó ú ü. Das ñ ist ein eigener Buchstabe */
   fold:{'á':'a','í':'i','ó':'o','ú':'u','ü':'u','ñ':'n'}, /* so findet die Suche Wörter auch ohne Sonderzeichen */
+  words:'words.txt', /* echte Wörter, die einer Antwort ähnlich sehen und deshalb kein Tippfehler sind */
+  ends:'',loose:'el la los las un una al a del de', /* siehe kin(). Keine Endungen: hablo und habla sind verschiedene Antworten */
   /* Aufgenommene Stimmen, die erste ist voreingestellt: Name, Datei normal, Datei „Langsam“. Leer = nur die Stimme des Geräts */
   voices:{andrea:{n:'Andrea',f:['voice/andrea-7d070008.bin','voice/andrea-slow-5403e48d.bin']},luis:{n:'Luis',f:['voice/luis-1a41c466.bin','voice/luis-slow-c37a1199.bin']}},
   voicesLater:true, /* bis 31.12.2026 gab es nur die Stimme des Geräts */
@@ -446,6 +453,9 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .sol .da .spk{width:38px;height:38px}
 .sol .de{font-size:calc(16px*var(--fs,1));margin-top:2px}
 .sol .de.only{font-size:calc(21px*var(--fs,1));font-weight:600}
+.also{font-size:calc(14px*var(--fs,1));line-height:1.45;font-weight:400;color:var(--mut);margin-top:6px}
+.also span{color:var(--ink)}
+.also .hit{color:var(--ok);font-weight:600}
 .mine{font-size:calc(14px*var(--fs,1));margin-top:6px;color:var(--mut)}
 .mine s{color:var(--red)}
 .fb .bbtn{display:block;margin:10px 0 2px;padding:4px 16px;min-height:44px}
@@ -557,7 +567,7 @@ const EN={
   'noch {0}':'{0} left','Nochmal: {0}':'Again: {0}','Neues Wort':'New word','Zum Stapel hinzugefügt':'Added to your pile','Wie gut kennst du das Wort?':'How well do you know this word?','Nicht':'Not at all','Okay':'Okay','Gut':'Good','Zum ersten Mal gefragt':'Asked for the first time','Neue Abfrageart':'New question type','Üben':'Practice','Nochmal':'Again',
   'Auf {0} …':'In {0} …','Anhören':'Listen','Langsam':'Slow','Antwort zeigen':'Show answer','Weiß nicht':'Don’t know','Vergleichen':'Compare','Prüfen':'Check','Selbst vergleichen.':'Compare it yourself.','Deine Antwort: {0}':'Your answer: {0}','Gemerkt – deine Antwort zählt ab jetzt als richtig.':'Noted – your answer counts as right from now on.',
   'Richtig abtippen …':'Type the right answer …','Kommt nochmal.':'It will come again.','Meine Antwort stimmt':'My answer is right','Weiter':'Next','Wieder in {0}.':'Again in {0}.','Schwer':'Hard','Leicht':'Easy','Wusstest du es?':'Did you know it?','Falsch':'Wrong','nochmal':'again','Richtig':'Right','weiter':'next',
-  'Noch nicht richtig.':'Not right yet.','Richtig!':'Right!','Vergleiche selbst:':'Compare it yourself:','Antwort eingeben oder „Weiß nicht“.':'Type an answer or tap “Don’t know”.','Auch richtig! Im Buch steht hier:':'Also right! The book has:','Richtig, nur der Artikel stimmt nicht:':'Right, only the article is wrong:','Richtig – kleiner Tippfehler.':'Right – a small typo.','Richtig – kleiner Tippfehler. So schreibt man es:':'Right – a small typo. This is the spelling:','Das ist ein anderes Wort: {0} = {1}. Gesucht war:':'That is a different word: {0} = {1}. The answer was:','Kein Problem – so heißt es:':'No problem – here it is:','Leider falsch. Richtig ist:':'Not quite. The right answer is:',
+  'Noch nicht richtig.':'Not right yet.','Richtig!':'Right!','Auch richtig:':'Also right:','Vergleiche selbst:':'Compare it yourself:','Antwort eingeben oder „Weiß nicht“.':'Type an answer or tap “Don’t know”.','Auch richtig! Im Buch steht hier:':'Also right! The book has:','Richtig, nur der Artikel stimmt nicht:':'Right, only the article is wrong:','Richtig – kleiner Tippfehler.':'Right – a small typo.','Richtig – kleiner Tippfehler. So schreibt man es:':'Right – a small typo. This is the spelling:','Das ist ein anderes Wort: {0} = {1}. Gesucht war:':'That is a different word: {0} = {1}. The answer was:','Kein Problem – so heißt es:':'No problem – here it is:','Leider falsch. Richtig ist:':'Not quite. The right answer is:',
   'Tage in Folge':'days in a row','Neue Stufe: {0}':'New level: {0}','Übung beendet':'Practice finished','Für heute geschafft!':'Done for today!','Noch etwas offen':'Still something left','{0} von {1} für heute':'{0} of {1} for today','{0} Wiederholung':'{0} repeat','{0} Wiederholungen':'{0} repeats','{0} % richtig':'{0}% right',
   /* listening tests */
   'Hörtest':'Listening test','Hörtest: {0}':'Listening test: {0}','Hören: {0}':'Listening: {0}','{0}/{1} richtig':'{0}/{1} right','noch {0} Wörter':'{0} words to go','noch 1 Wort':'1 word to go','Abspielen':'Play','Anhalten':'Stop','Der Text kommt, wenn alle Fragen beantwortet sind.':'The text appears once all questions are answered.','{0} von {1} richtig':'{0} of {1} right','Eine Zeile antippen, um sie nochmal zu hören':'Tap a line to hear it again',
@@ -573,26 +583,30 @@ function noWords(e){console.error('vocab.txt:',e);document.body.className='';
 VOCAB.then(start,noWords);
 function start(TXT){
 /* The language you already know: German, unless LANG.from says otherwise.
-   lead: small words in front that may be left out, typed: only ignored in what you type, each: long answers (deSentence) are measured per meaning, not over the whole list */
-const FROM=Object.assign({name:'Deutsch',adj:'Deutsche',code:'de',lead:['der','die','das','ein','eine'],typed:['einen','zu'],each:false,flag:'<rect width="37" height="28" fill="#111"/><rect y="9.33" width="37" height="18.67" fill="#d00"/><rect y="18.67" width="37" height="9.33" fill="#ffce00"/>'},LANG.from&&{flag:''},LANG.from);
+   lead: small words in front that may be left out, typed: only ignored in what you type, each: long answers (deSentence) are measured per meaning, not over the whole list,
+   caps: nouns have a capital letter („Essen“ is not „essen“), nums: number words from 0 on and then the tens, so that digits count too, same: [pattern, replacement], other ways to write the same (I'm = I am),
+   ends and loose: see kin() */
+const FROM=Object.assign({name:'Deutsch',adj:'Deutsche',code:'de',lead:['der','die','das','ein','eine'],typed:['einen','zu'],each:false,caps:true,
+  nums:['null - zwei drei vier fuenf sechs sieben acht neun zehn elf zwoelf dreizehn vierzehn fuenfzehn sechzehn siebzehn achtzehn neunzehn zwanzig','dreissig vierzig fuenfzig sechzig siebzig achtzig neunzig'],same:[[/\bo k\b/g,'ok'],[/\bokay\b/g,'ok']],
+  ends:'e en er es em n r s t st et te ten ter tes est',loose:'der die das den dem des ein eine einen einem einer im in ins am an ans zu zum zur vom von auf bei',flag:'<rect width="37" height="28" fill="#111"/><rect y="9.33" width="37" height="18.67" fill="#d00"/><rect y="18.67" width="37" height="9.33" fill="#ffce00"/>'},LANG.from&&{flag:'',caps:false,nums:[],same:[],ends:'',loose:''},LANG.from);
 /* ---------------- data: vocab.txt ---------------- */
 /* „da“ stands for the language being learned, whichever it is (the first app was Danish, and saved progress uses that name), „de“ for the one you already know (FROM, German by default).
-   W: [Lernsprache, bekannte Sprache, Lektion, Abschnitt, nur verstehen], sorted by lesson and section; IDS: the number of each word's ID */
+   W: [Lernsprache, bekannte Sprache, Lektion, Abschnitt, nur verstehen, weitere Antworten bekannte Sprache, Lernsprache], sorted by lesson and section; IDS: the number of each word's ID */
 /* BOOKS: the word list can be split into several books (tag Book::Lesson::Section instead of Lesson::Section), BOF: the book of each lesson */
 const LES=[],BOOKS=[],BOF=[],W=[],IDS=[],BAD=[],IDRE=new RegExp(`^${LANG.id}-(\\d+)$`);
 {const rows=[],seen=new Set(),secs=[];
 TXT.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((line,n)=>{
   if(line[0]==='#'){const m=/^# ([a-z]{2}): (.+?) = (.+?)\s*$/.exec(line);if(m)NAMES[m[1]+m[2]]=m[3];return}
   if(!line.trim())return;
-  const [id,da,de,tg='']=line.split('\t').map(x=>x.trim()),tags=tg.split(/\s+/),num=+(IDRE.exec(id)||[])[1];
+  const [id,da,de,tg='',xe,xa]=line.split('\t').map(x=>x.trim()),tags=tg.split(/\s+/),num=+(IDRE.exec(id)||[])[1];
   const [sec,les,bk='']=(tags.find(t=>t.includes('::'))||'').replace(/_/g,' ').split('::').reverse();
   const free=!tags.some(t=>t&&t!=='nur_verstehen'),p=tags.includes('nur_verstehen')?1:0; /* no lesson tag = belongs to no lesson */
   const err=!num?T('ID fehlt oder ist ungültig'):seen.has(num)?T('ID gibt es schon'):!da||!de?T('{0} oder {1} fehlt',T(LANG.name),T(FROM.name)):!free&&(!les||!sec)?T('Lektion::Abschnitt fehlt'):'';
   if(err){BAD.push(T('Zeile {0}: {1}',n+1,err));return}
-  seen.add(num);if(free){rows.push({num,l:1e9,s:0,w:[da,de,1e9,'',p]});return}
+  seen.add(num);if(free){rows.push({num,l:1e9,s:0,w:[da,de,1e9,'',p,xe,xa]});return}
   let l=LES.indexOf(les);if(l<0){l=LES.push(les)-1;secs.push([]);let b=BOOKS.indexOf(bk);if(b<0)b=BOOKS.push(bk)-1;BOF[l]=b}
   let s=secs[l].indexOf(sec);if(s<0)s=secs[l].push(sec)-1;
-  rows.push({num,l,s,w:[da,de,l,sec,p]})});
+  rows.push({num,l,s,w:[da,de,l,sec,p,xe,xa]})});
 rows.sort((a,b)=>a.l-b.l||a.s-b.s).forEach(r=>{r.w[2]=Math.min(r.l,LES.length);IDS.push(r.num);W.push(r.w)})}
 /* NL: the last "lesson", for words that belong to none. Own words store it as l:-1. */
 const NL=LES.push('Ohne Lektion')-1,lx=l=>l<0?NL:l;
@@ -640,24 +654,35 @@ function daAlts(da){
 }
 function deClean(de){return de.replace(/(?:^|\s+)\([^()]*\)(?!\p{L})/gu,'').replace(/[„“]/g,'').trim()}
 const LEAD=new RegExp(`^(${FROM.lead.join('|')}) `),LEADT=new RegExp(`^(${FROM.lead.concat(FROM.typed).join('|')}) `);
-function deSoft(de){const out=[];for(const m of de.matchAll(/(?:^|\s)\(([^()]*)\)(?!\p{L})/gu)){const n=normDe(m[1].replace(/[„“]/g,''));if(n)out.push(n,n.replace(LEAD,''))}return out}
+/* without the small word in front, unless nothing but such words would be left („at the“, „das“) */
+const LEADS=new Set(FROM.lead),cutLead=(s,re)=>{const r=s.replace(re,'');return LEADS.has(r)?s:r},unlead=s=>cutLead(s,LEADT);
+/* What is in brackets explains or tells words apart, it is no answer by itself. Only „…“ (the literal translation) and something like (Tschüss!) are. Together with the rest it counts: „sonst (noch)“ = sonst noch */
+function deSoft(de){const out=[],add=s=>{for(const q of mix(s.replace(/[„“]/g,''))){const n=normDe(q);if(n)out.push(n,cutLead(n,LEAD))}};
+  for(const m of de.matchAll(/(?:^|\s)\(([^()]*)\)(?!\p{L})/gu))if(/^„|[!?.]$/.test(m[1]))add(m[1]);
+  for(const p of de.split(/[,;]\s+(?![^()]*\))/)){const m=/^([^()]+?)\s+\(([^()„]*[^()„!?.])\)([^()]*)$/.exec(p.replace(/\s*\(„[^()]*\)/g,''));if(m)for(const x of m[2].split(/,\s+/))add(m[1].replace(/^[\p{L}]+:\s*/u,'')+' '+x+m[3])}
+  return out}
+/* „sein/e/en“, „jede/r/n“, „Lehrer/in“ */
+function slashed(q){const [base,...suf]=q.split('/');return [base,...suf.map(x=>{x=x.replace(/^-/,'');return base.endsWith('e')&&/^[aeiou]/.test(x)&&suf.length?base.slice(0,-1)+x:(!base.endsWith('e')&&/^[mnrs]$/.test(x)?base+'e':base)+x})]}
+const mix=q=>q.split(' ').reduce((a,w)=>a.flatMap(s=>(w.length>1&&w.includes('/')?slashed(w):[w]).map(x=>s?s+' '+x:x)),['']);
+/* „zur Arbeit gehen / fahren“, „da / dort unten“: the shorter side stands for that many words of the longer one */
+function sides(p){
+  const a=p.split(' / ').map(x=>x.trim());if(a.length<2)return a;
+  const full=a.filter(x=>!/^-|-$/.test(x)),n=x=>x.split(' ').length,last=full[full.length-1],first=full[0];
+  return full.map(x=>{const k=n(x);if(n(first)>k)return first.split(' ').slice(0,n(first)-k).join(' ')+' '+x;if(n(last)>k)return x+' '+last.split(' ').slice(k).join(' ');return x});
+}
 function deAlts(de){
-  const s=deClean(de);
-  const out=[s];
-  for(let p of s.split(/;\s*|,\s+/)){
-    p=p.trim().replace(/^[\p{L}]+:\s*/u,'');
-    for(let q of p.split(' / ')){
-      q=q.trim();
-      if(q.includes('/')&&!q.includes(' ')){
-        const [base,...suf]=q.split('/');out.push(base);
-        for(const x of suf) out.push((base.endsWith('e')&&x.startsWith('-')?base.slice(0,-1):base)+x.replace(/^-/,''));
-      } else out.push(q);
-    }
-  }
+  const s=deClean(de),out=[s];
+  /* in a sentence the comma is part of it: „Stop here, please.“ is not „please“. Several sentences: „Sorry?, What was that?“ */
+  for(let p of s.split(/[.?!]$/.test(s)?/;\s*|(?<=[.?!…])\s*,\s+/:/;\s*|,\s+/))for(const q of sides(p.trim().replace(/^[\p{L}]+:\s*/u,'')))out.push(...mix(q));
   const res=new Set();
-  for(const o of out) for(const e of expandOpt(o)){const n=normDe(e);if(n){res.add(n);res.add(n.replace(LEAD,''))}}
+  for(const o of out) for(const e of expandOpt(o)){const n=normDe(e);if(n){res.add(n);res.add(cutLead(n,LEAD))}}
   return [...res];
 }
+/* more right answers, columns 5 (known language) and 6 (learned language) of vocab.txt: „a; b | c“. a and b also stand on the card, c only counts */
+const xtra=s=>(s||'').split('|').map(p=>p.split(';').map(x=>x.trim()).filter(Boolean));
+const xnorm=(s,f)=>xtra(s).flat().flatMap(expandOpt).map(f);
+/* the nouns of a translation, for FROM.caps */
+function deCaps(de){const r=new Set();if(FROM.caps&&!/[.?!]$/.test(deClean(de)))for(const p of deClean(de).split(/[;,]\s*|\s+\/\s*/)){const w=p.trim().replace(/^[\p{L}]+:\s*/u,'').replace(new RegExp(LEAD.source,'i'),'');if(/^\p{Lu}/u.test(w)&&!w.includes(' '))for(const x of [normDe(w),...deAlts(w)])r.add(x)}return r}
 function deSentence(de){
   let core=deClean(de).replace(/(^|,\s*|;\s*)[\p{L}]+:\s*/gu,'$1');
   const count=s=>s.replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/).length,words=count(core);
@@ -673,13 +698,17 @@ function speakText(da){
 /* leading words that may be left out, „en kop“ = „kop“ */
 const SMALL=new RegExp(`^(${Object.keys(LANG.small).join('|')}) `),bare=s=>s.replace(SMALL,''),gen=s=>LANG.small[(SMALL.exec(s)||[])[1]]||'';
 const plain=s=>LANG.accents?s.normalize('NFD').replace(LANG.accents,'').normalize('NFC'):s;
-const mkD=([da,de,l,sec,p])=>({da:daAlts(da),de:deAlts(de),ds:deSoft(de),sent:deSentence(de),spk:speakText(da),p:!!p});
+/* tells: a bracket says which word is meant, as in „to be (where, how)“ */
+const tells=de=>[...de.matchAll(/(?:^|\s)\(([^()]*)\)(?!\p{L})/gu)].some(m=>!/^„|[!?.]$/.test(m[1]));
+const mkD=([da,de,l,sec,p,xe,xa])=>({da:daAlts(da),de:deAlts(de),ds:deSoft(de),xe:xnorm(xe,normDe),xa:xnorm(xa,norm),show:{de:xtra(xe)[0],da:xtra(xa)[0]},tells:tells(de),caps:deCaps(de),stop:/[.?!]$/.test(deClean(de)),sent:deSentence(de),spk:speakText(da),p:!!p});
 const D=W.map(mkD);
 const DAIDX=new Map(),DEIDX=new Map();
 const addIdx=(m,k,i)=>{if(!m.has(k))m.set(k,new Set());m.get(k).add(i)};
 const idxWord=(d,i)=>{d.da.forEach(a=>{addIdx(DAIDX,a,i);addIdx(DAIDX,bare(a),i)});d.de.forEach(a=>addIdx(DEIDX,a,i))};
 D.forEach(idxWord);
-function sameMeaning(i){const s=new Set([i]);for(const a of D[i].de){if(a.length<3)continue;for(const j of DEIDX.get(a)||[])s.add(j)}return s}
+/* Other words with the same translation. None if the question tells them apart: by a bracket, or by a capital letter (FROM.caps) */
+function sameMeaning(i){const s=new Set([i]),q=D[i];if(q.tells)return s;
+  for(const a of q.de){if(a.length<3)continue;for(const j of DEIDX.get(a)||[]){const o=D[j];if(!FROM.caps||q.stop||o.stop||a.includes(' ')||q.caps.has(a)===o.caps.has(a))s.add(j)}}return s}
 /* Damerau-Levenshtein: Einfügen, Löschen, Ersetzen und ein Buchstabendreher (danahc statt danach) zählen je 1 */
 function lev(a,b){
   if(Math.abs(a.length-b.length)>3) return 9;
@@ -689,26 +718,74 @@ function lev(a,b){
 }
 function tol(a){const L=a.replace(/ /g,'').length;if(a.includes(' '))return Math.max(1,Math.floor(L/6));return L<=3?0:L<=7?1:2}
 const accN=(i,l)=>((((typeof S!=='undefined'&&S&&S.acc)||{})[i]||{})[l]||[]).map(x=>x.n||x);
-function check(i,input,lang){
+/* Different ways to write the same: digits, and what FROM.same says. Only to compare, never shown */
+const NUM=new Map();FROM.nums.forEach((l,k)=>l.split(' ').forEach((w,n)=>NUM.set(w,k?(n+3)*10:n)));
+function sameAs(s){for(const [a,b] of FROM.same)s=s.replace(a,b);return s.split(' ').map(w=>NUM.has(w)?NUM.get(w):w).join(' ').replace(/\s+/g,' ').trim()}
+/* WORDS: real words that look like an answer (LANG.words). „hotel“ is no typo of „hostel“. Without the file every near miss is a typo */
+const WORDS={da:new Set(),de:new Set()};
+const real=(w,l)=>WORDS[l].has(w)||/^\d/.test(w);
+/* The same word in another form, or a slip: two letters swapped, or only the ending differs (ends). loose: small words that may be mixed up, like „im“ and „ins“ */
+const ENDS={da:new Set((LANG.ends||'').split(' ')),de:new Set(FROM.ends.split(' '))},LOOSE={da:new Set((LANG.loose||'').split(' ')),de:new Set(FROM.loose.split(' '))};
+function kin(a,b,l){
+  if(LOOSE[l].has(a)&&LOOSE[l].has(b))return true;
+  if(a.length===b.length){let k=0;while(a[k]===b[k])k++;if(a[k]===b[k+1]&&a[k+1]===b[k]&&a.slice(k+2)===b.slice(k+2))return true}
+  let k=0;while(k<a.length&&a[k]===b[k])k++;
+  for(;k>2;k--){const x=a.slice(k),y=b.slice(k);if((!x||ENDS[l].has(x))&&(!y||ENDS[l].has(y)))return true}
+  return false;
+}
+/* the forms that stand behind a word: „cansado, -a“, „spise, -te, -t“ */
+function daForms(da){const [h,...r]=da.split(', '),s=new Set(),w=norm(h).split(' ').pop();for(const e of r)for(const x of e.split(' / '))if(/^[-–]\p{L}/u.test(x)){const n=norm(x.slice(1));s.add(w+n);s.add(w.slice(0,-1)+n);s.add(w.slice(0,-2)+n);s.add(w.slice(0,-1)+w.slice(-1)+w.slice(-1)+n)}return s}
+/* noun: a plural -s is still the same word */
+function otherWord(a,x,i,l,noun){
+  const A=a.split(' '),B=x.split(' ');if(A.length!==B.length)return false;
+  return A.some((w,k)=>w!==B[k]&&real(B[k],l)&&!kin(w,B[k],l)&&!(l==='da'&&(daForms(W[i][0]).has(B[k])||noun&&k===A.length-1&&(B[k]===w+'s'||B[k]===w+'es'))));
+}
+/* one word, two entries („i“ = in, „i“ = vor). Written, other endings tell them apart; heard, nothing does */
+const sound=s=>plain(norm(s));
+function sameWord(i,j,heard){
+  if(heard)return sound(D[i].spk)===sound(D[j].spk);
+  const c=s=>{const k=s.indexOf(', ');return k<0?[s,'']:[s.slice(0,k),s.slice(k)]},[a,x]=c(W[i][0]),[b,y]=c(W[j][0]);
+  return a.split(' / ').some(w=>b.split(' / ').includes(w))&&(x===y||!x||!y);
+}
+const ownAns=(i,l)=>(l==='da'?D[i].da.concat(D[i].xa):D[i].de.concat(D[i].ds,D[i].xe)).concat(accN(i,l));
+/* the gap of „Me llamo …“ may be filled in: up to three words in its place */
+function filled(i,x,l){
+  const nf=l==='da'?norm:s=>sameAs(normDe(s)),n=s=>s?s.split(' ').length:0;if(l==='de')x=sameAs(x);
+  return W[i][l==='da'?0:1].replace(/\([^()]*\)/g,'').split(/,\s+|\s+\/\s+/).some(s=>{
+    const p=s.split('…').map(nf),[u,v]=p,m=n(x)-n(u)-n(v);
+    return p.length===2&&(u||v)&&m>0&&m<4&&(!u||x.startsWith(u+' '))&&(!v||x.endsWith(' '+v))})
+}
+/* heard: the question was only played, not written */
+function check(i,input,lang,heard){
   const da=lang==='da';
   const x=da?norm(input):normDe(input);
   if(!x) return {res:'wrong'};
-  const strip=s=>da?bare(s):s.replace(LEADT,'');
-  const xs=strip(x);
-  const own=(da?D[i].da:D[i].de.concat(D[i].ds)).concat(accN(i,lang));
+  const strip=da?bare:unlead;
+  const xs=strip(x),xk=da?'':unlead(sameAs(x));
+  const own=ownAns(i,lang);
   /* right word, wrong gender („el casa“) */
   const art=a=>da&&gen(x)&&gen(a)&&gen(x)!==gen(a);
-  let wa=false;for(const a of own) if(a===x||strip(a)===xs){if(!art(a)) return {res:'ok'};wa=true}
+  const same=a=>a===x||strip(a)===xs||!da&&unlead(sameAs(a))===xk;
+  let wa=false;for(const a of own) if(same(a)){if(!art(a)) return {res:'ok'};wa=true}
   if(wa) return {res:'typo',art:true};
+  if(filled(i,x,lang)) return {res:'ok'};
+  /* several answers at once, in any order: „his, her“, „niño/niña“ */
+  const ps=input.split(/\s*[,;/+]\s*|\s+(?:or|and|oder|und|o|y|og|eller)\s+/i).filter(p=>p.trim());
+  if(ps.length>1&&ps.every(p=>check(i,p,lang,heard).res==='ok')) return {res:'ok'};
+  /* only an accent is missing, even if that makes another word („si“) */
+  if(da&&LANG.accents&&own.some(a=>plain(strip(a))===plain(xs)&&!art(a))) return {res:'typo'};
   if(da){for(const j of sameMeaning(i)){if(j===i)continue;for(const a of D[j].da) if((a===x||strip(a)===xs)&&!art(a)) return {res:'ok',alt:j}}}
+  else for(let j=0;j<W.length;j++) if(j!==i&&!isDel(j)&&sameWord(i,j,heard)&&D[j].de.concat(D[j].ds,D[j].xe).some(same)) return {res:'ok',alt:j};
   const idx=da?DAIDX:DEIDX;
   const hit=idx.get(x)||idx.get(xs);
   if(hit){for(const j of hit) if(j!==i) return {res:'other',j}}
-  let bd=99;for(const a of own){const d=Math.min(lev(x,a),lev(xs,strip(a)));if(d<bd&&d<=tol(a))bd=d}
-  if(bd<99||da&&LANG.accents&&own.some(a=>plain(strip(a))===plain(xs))) return {res:'typo'};
+  for(const a of own) for(const [u,v] of [[a,x],[strip(a),xs]]) if(lev(v,u)<=tol(a)&&!otherWord(u,v,i,lang,da&&gen(a))) return {res:'typo'};
   return {res:'wrong'};
 }
 
+/* LANG.words: file with two lines, „da: …“ and „de: …“, see WORDS. The words of the list itself count as well */
+D.forEach(d=>{for(const a of d.da)a.split(' ').forEach(w=>WORDS.da.add(w));for(const a of d.de)a.split(' ').forEach(w=>WORDS.de.add(w))});
+if(LANG.words)fetch(LANG.words,{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject(new Error('HTTP '+r.status))).then(x=>{for(const m of x.matchAll(/^(da|de): (.*)$/gm))m[2].trim().split(' ').forEach(w=>WORDS[m[1]].add(w))}).catch(e=>console.warn('words:',e));
 /* ---------------- state ---------------- */
 const KEY=LANG.key,VOICES=LANG.voices,VDEF=Object.keys(VOICES)[0]||'phone'; /* VDEF: preset voice */
 const DEF={v:2,w:{},log:{},set:{goal:50,max:200,newMax:20,passive:true,flip:false,ping:true,auto:false,rate:0.9,voice:VDEF,fs:1.3,hc:false,theme:'auto',use3:false,u3:3,u2:7,u4:21,ret:21,dr:0.95},nd:null,best:0,acc:{},custom:[],next:[],hold:{},pr:{}};
@@ -1331,7 +1408,7 @@ function showCard(){
   const inp=$('ans'),chip=$('chip');$('fbBox').innerHTML='';$('hint').textContent='';$('firstBar').innerHTML='';
   if(t==='info'){
     phase='info';chip.className='chip ok';chip.textContent=T('Neues Wort');chip.hidden=false;
-    $('promptBox').innerHTML=`<div class="info"><div class="infot">${T('Zum Stapel hinzugefügt')}</div><div class="prompt"><div class="big">${esc(da)}<div class="sub">${esc(de)}</div></div><button type="button" class="spk" data-say="${i}" aria-label="${T('Vorlesen')}">${SPK}</button></div><div class="sm mut">${esc(secName(sec))}${D[i].p?' · '+T('nur zum Verstehen'):''}</div></div><div class="know">${T('Wie gut kennst du das Wort?')}</div>`;
+    $('promptBox').innerHTML=`<div class="info"><div class="infot">${T('Zum Stapel hinzugefügt')}</div><div class="prompt"><div class="big">${esc(da)}<div class="sub">${esc(de)}</div>${also(i,'de')}</div><button type="button" class="spk" data-say="${i}" aria-label="${T('Vorlesen')}">${SPK}</button></div>${D[i].p?`<div class="sm mut">${T('nur zum Verstehen')}</div>`:''}</div><div class="know">${T('Wie gut kennst du das Wort?')}</div>`;
     typing(false);
     setActs(`<button type="submit" class="btn pri">${T('Nicht')}</button><button type="button" class="btn" data-know="1">${T('Okay')}</button><button type="button" class="btn" data-know="2">${T('Gut')}</button>`);
     autoSay(i);
@@ -1359,14 +1436,17 @@ function showCard(){
 /* Nur die Antwort, die Frage steht ja noch oben. Beim Hören auch das Wort selbst, es steht sonst nirgends */
 function solutionHTML(i,mine,cls){
   const [da,de]=W[i],t=cur.t,ansDe=TYPES[t].ans==='de';
-  return `<div class="sol">${t==='t1'?'':`<div class="da">${esc(da)}${t==='t4'?`<button type="button" class="spk" data-say="${i}" aria-label="${T('Vorlesen')}">${SPK}</button>`:''}</div>${accChips(i,'da').replace('class="alts"','class="alts big"')}`}${ansDe?`<div class="de${t==='t1'?' only':''}">${esc(de)}</div>${accChips(i,'de')}`:''}${mine?`<div class="mine">${T('Deine Antwort: {0}',cls==='bad'?'<s>'+esc(mine)+'</s>':esc(mine))}</div>`:''}</div>`;
+  return `<div class="sol">${t==='t1'?'':`<div class="da">${esc(da)}${t==='t4'?`<button type="button" class="spk" data-say="${i}" aria-label="${T('Vorlesen')}">${SPK}</button>`:''}</div>${ansDe?'':also(i,'da',$('ans').value)}${accChips(i,'da').replace('class="alts"','class="alts big"')}`}${ansDe?`<div class="de${t==='t1'?' only':''}">${esc(de)}</div>${also(i,'de',$('ans').value)}${accChips(i,'de')}`:''}${mine?`<div class="mine">${T('Deine Antwort: {0}',cls==='bad'?'<s>'+esc(mine)+'</s>':esc(mine))}</div>`:''}</div>`;
 }
 function feedback(cls,msg,i,mine){$('fbBox').innerHTML=`<div class="fb ${cls}" aria-live="polite"><b>${msg}</b>${solutionHTML(i,mine,cls)}</div>`}
 const kindOf=tr=>cur.rep?'rep':tr.st==='new'?'first':'rev';
 function addAcc(i,lang,val){val=(val||'').trim();const n=(lang==='da'?norm:normDe)(val);if(!n)return false;S.acc=S.acc||{};const a=S.acc[i]||(S.acc[i]={});const l=a[lang]||(a[lang]=[]);if(l.some(x=>(x.n||x)===n))return false;l.push({t:val,n});save();return true}
 function rmAcc(i,lang,n){const a=(S.acc||{})[i];if(!a||!a[lang])return;a[lang]=a[lang].filter(x=>(x.n||x)!==n);if(!a[lang].length)delete a[lang];if(!a.de&&!a.da)delete S.acc[i];save()}
+/* More right answers, apart from the translation. hit: what was typed */
+function also(i,lang,hit){const l=D[i].show[lang],f=s=>lang==='da'?bare(norm(s)):unlead(sameAs(normDe(s))),h=hit&&f(hit);
+  return l.length?`<div class="also">${T('Auch richtig:')} ${l.map(a=>`<span${h&&f(a)===h?' class="hit"':''}>${esc(a)}</span>`).join(' · ')}</div>`:''}
 function accChips(i,lang){const l=((S.acc||{})[i]||{})[lang]||[];return l.length?`<div class="alts">${l.map(x=>`<span class="alt">${esc(x.t||x)}<em>${(lang==='de'?FROM:LANG).code.toUpperCase()}</em><button type="button" class="chipx" data-rmi="${i}" data-rml="${lang}" data-rmn="${esc(x.n||x)}" aria-label="${T('Entfernen')}">×</button></span>`).join('')}</div>`:''}
-function sentExact(i,val){const x=normDe(val);return !!x&&[normDe(deClean(W[i][1]))].concat(D[i].ds,accN(i,'de')).includes(x)}
+function sentExact(i,val){const x=sameAs(normDe(val));return !!x&&ownAns(i,'de').some(a=>sameAs(a)===x)}
 /* Nach einem Fehler: erst weiter, wenn die richtige Antwort abgetippt ist. wrongVal = falsche Antwort, für „Meine Antwort stimmt“ */
 let wrongVal='';const NOTED='Gemerkt – deine Antwort zählt ab jetzt als richtig.';
 function showWrong(canOverride){
@@ -1384,7 +1464,7 @@ function retyped(i,val,lang){
   /* auch genau wie angezeigt, z. B. „grøn(t)sag“ oder „navn, -et, -e“ */
   if(x===nf(full)||(lang==='da'&&!/[.?!]$/.test(full)&&x===nf(full.split(', ')[0])))return true;
   if(lang==='de'&&D[i].sent){const a=normDe(deClean(full));return sentExact(i,val)||lev(x,a)<=Math.min(8,tol(a))}
-  const r=check(i,val,lang).res;return r==='ok'||r==='typo';
+  const r=check(i,val,lang,cur.t==='t2').res;return r==='ok'||r==='typo';
 }
 function applyWrong(){if(cur.prac){logPractice(cur.i,false,cur.t,cur.rep);Q.push({i:cur.i,t:cur.t,prac:true,rep:true});return}const {i,t}=cur;const tr=S.w[i][t];const kind=kindOf(tr);fsrs(tr,1);logAnswer(false,!cur.rep,i,kind);save();Q.push({i,t,rep:true})}
 function logPractice(i,ok,t,isRep){const k=dkey(today());const e=S.log[k]||(S.log[k]={n:0,c:0,a:0});e.p=(e.p||0)+1;if(t){const key=i+':'+t;S.pr=S.pr||{};if(!ok)delete S.pr[key];else if(!isRep)S.pr[key]=Date.now()}e.k=e.k||{};e.k.prac=(e.k.prac||0)+1;e.w=e.w||{};e.w[i]=(e.w[i]||0)+1;if(!ok){e.x=e.x||{};e.x[i]=(e.x[i]||0)+1}S.best=Math.max(S.best||0,streak().cur);save()}
@@ -1428,7 +1508,7 @@ function submit(dontKnow,know){
     setActs(`<button type="button" class="btn" data-self="0">${T('Falsch')}</button><button type="button" class="btn pri" data-self="1">${T('Richtig')}</button>`);return;
   }
   if(!val&&!dontKnow){$('hint').textContent=T('Antwort eingeben oder „Weiß nicht“.');return}
-  const r=dontKnow?{res:'wrong'}:check(i,val,lang);
+  const r=dontKnow?{res:'wrong'}:check(i,val,lang,t==='t2');
   if(t==='t2'||t==='t4')autoSay(i);
   if(r.res==='ok'){const alt=r.alt!==undefined;feedback('ok',T(alt?'Auch richtig! Im Buch steht hier:':'Richtig!'),i,alt?val:'');return correct()}
   if(r.res==='typo'){
