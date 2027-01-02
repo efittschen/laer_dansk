@@ -7,4 +7,5 @@
 # The tags are Lesson::Section, or Book::Lesson::Section for several books to choose from, plus nur_verstehen for words you only need to understand.
 # Every lesson name may exist only once, in all books together.
 # Leave the lesson tag out for a word that belongs to no lesson.
+# Two more columns may follow - more right answers in the language of the translations, then more in the language being learned. Written "a; b | c": a and b also stand on the card, c only counts.
 # New word: add a line anywhere and give it the next free ID. Never change or reuse an ID, learning progress is tied to it.
