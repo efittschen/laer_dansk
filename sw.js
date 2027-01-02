@@ -6,7 +6,7 @@
    Learning progress is in localStorage; nothing here touches it. */
 /* SPRACHE-ANFANG: in jeder Sprache ein anderer Name, später nie ändern */
 const APP = 'laer-dansk';
-const MORE = []; // weitere Textdateien der Sprache, z. B. 'talks.txt'
+const MORE = ['words.txt']; // weitere Textdateien der Sprache, z. B. 'talks.txt'
 /* SPRACHE-ENDE */
 const CACHE = APP + '-v1';
 const PAGE = './';

@@ -22,6 +22,8 @@ const LANG={
   small:{at:'',en:'',et:''}, /* Wörtchen davor, die man weglassen darf. Mit Geschlecht (z. B. 'm', 'f') gilt ein falscher Artikel als kleiner Fehler */
   accents:null, /* Akzente, die man vergessen darf (zählt als Tippfehler), z. B. /[\u0301\u0308]/g */
   fold:{'æ':'ae','ø':'oe','å':'aa'}, /* so findet die Suche Wörter auch ohne Sonderzeichen */
+  words:'words.txt', /* echte Wörter, die einer Antwort ähnlich sehen und deshalb kein Tippfehler sind */
+  ends:'e en er et r t n ne ene erne s de te ede',loose:'en et den det de i på at og', /* für die Tippfehler, siehe kin() */
   /* Aufgenommene Stimmen, die erste ist voreingestellt: Name, Datei normal, Datei „Langsam“. Leer = nur die Stimme des Geräts */
   voices:{christel:{n:'Christel HD',f:['voice/christel-c5a18a26.bin','voice/christel-langsam-a7780c57.bin']},jeppe:{n:'Jeppe',f:['voice/jeppe-3259c728.bin','voice/jeppe-langsam-45dbd101.bin']}},
   /* Texte */
