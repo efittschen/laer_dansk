@@ -942,7 +942,7 @@ ld-0931	morgenbuffet, -en, -er	Frühstücksbüfett	Lektion_8::4
 ld-0932	hotel, -let, -ler	Hotel	Lektion_8::4
 ld-0933	egen, eget, egne	eigen	Lektion_8::4
 ld-0934	bad, -et, -e	Bad	Lektion_8::4
-ld-0935	Der er du heldig.	Da haben Sie / hast du Glück.	Lektion_8::4
+ld-0935	Der er du heldig.	Da haben Sie / hast du Glück.	Lektion_8::4	| Da hast du Glück; Da haben Sie Glück
 ld-0936	ledig, -t, -e	frei, unbesetzt	Lektion_8::4
 ld-0937	værelse, -t, -r	Zimmer	Lektion_8::4
 ld-0938	periode, -n, -r	Zeitraum	Lektion_8::4	Periode
